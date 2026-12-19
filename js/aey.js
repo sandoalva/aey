@@ -1,6 +1,6 @@
 // AEY · comportamiento del sitio: filtros, precios, formulario y aparición suave.
 // ENDPOINT: URL /exec de la implementación de Apps Script (apps-script/). Vacío = el formulario abre WhatsApp con los datos.
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxR0JzeDgT5mHG7qcDeeCs_yUZGFRI0j-596kkWpEeRRnzccS_difB-rknLGs-hVwyoQA/exec';
 const WA = 'https://wa.me/593995370855';
 
 // Filtro de soluciones

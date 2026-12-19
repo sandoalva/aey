@@ -31,7 +31,7 @@ y abrir http://localhost:8795.
 
 ## Publicar
 
-1. **Formulario (Apps Script):** `cd apps-script && clasp create --type webapp --title "AEY · Sitio web" && clasp push && clasp deploy`. Abrir el editor, ejecutar `probar` una vez para autorizar y crear la hoja. Copiar la URL `/exec` de la implementación en `ENDPOINT` de `js/aey.js`.
+1. **Formulario (Apps Script):** `cd apps-script && clasp create --type webapp --title "AEY · Sitio web" && clasp push && clasp deploy`. Abrir el editor, ejecutar `probar` una vez para autorizar y crear la hoja. Copiar la URL `/exec` de la implementación en `ENDPOINT` de `js/aey.js`. Si la URL responde «Acceso denegado», crear la implementación desde el editor (Implementar → Nueva implementación → Aplicación web → Cualquier usuario): la creada con `clasp deploy` puede quedar sin acceso público.
 2. **Sitio (GitHub Pages):** subir esta carpeta a un repositorio y activar Pages en la rama `main`, carpeta raíz.
 
 Precios en dólares, más impuestos de ley.
