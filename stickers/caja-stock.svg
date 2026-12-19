@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="AEY Stock">
+  <g stroke="#fff" stroke-width="14" stroke-linejoin="round" paint-order="stroke">
+    <path d="M80 18 140 48 80 78 20 48Z" fill="#ff8f4d"/>
+    <path d="M20 48 80 78v66L20 114Z" fill="#ff5a3c"/>
+    <path d="M140 48 80 78v66l60-30Z" fill="#ff3331"/>
+  </g>
+  <path d="M80 18 140 48 80 78 20 48Z M20 48 80 78v66L20 114Z M140 48 80 78v66l60-30Z" fill="none" stroke="#0e2552" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 33l60 30v22" fill="none" stroke="#0e2552" stroke-width="4" stroke-linejoin="round" opacity=".55"/>
+</svg>

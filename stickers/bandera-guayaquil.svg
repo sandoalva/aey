@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Bandera de Guayaquil">
+  <path d="M24 22 L24 160" stroke="#0e2552" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="24" cy="18" r="6" fill="#5cdee5" stroke="#0e2552" stroke-width="3"/>
+  <path d="M30 34 C70 22 110 46 186 30 L186 50 C110 66 70 42 30 54 Z" fill="#4fb4e8"/><path d="M30 54 C70 42 110 66 186 50 L186 70 C110 86 70 62 30 74 Z" fill="#fff"/><path d="M30 74 C70 62 110 86 186 70 L186 90 C110 106 70 82 30 94 Z" fill="#4fb4e8"/><path d="M30 94 C70 82 110 106 186 90 L186 110 C110 126 70 102 30 114 Z" fill="#fff"/><path d="M30 114 C70 102 110 126 186 110 L186 130 C110 146 70 122 30 134 Z" fill="#4fb4e8"/>
+  <polygon points="78.0,75.0 79.7,79.6 84.7,79.8 80.8,82.9 82.1,87.7 78.0,84.9 73.9,87.7 75.2,82.9 71.3,79.8 76.3,79.6" fill="#fff"/><polygon points="108.0,77.0 109.7,81.6 114.7,81.8 110.8,84.9 112.1,89.7 108.0,86.9 103.9,89.7 105.2,84.9 101.3,81.8 106.3,81.6" fill="#fff"/><polygon points="138.0,73.0 139.7,77.6 144.7,77.8 140.8,80.9 142.1,85.7 138.0,82.9 133.9,85.7 135.2,80.9 131.3,77.8 136.3,77.6" fill="#fff"/>
+  <path d="M30 34 C70 22 110 46 186 30 L186 126 C110 146 70 122 30 134 Z" fill="none" stroke="#0e2552" stroke-width="4" stroke-linejoin="round"/>
+</svg>
