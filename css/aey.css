@@ -326,3 +326,156 @@ form.lead.sent .ok { display: block; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; }
 }
+
+/* Menú: página actual */
+.top nav a[aria-current="page"]:not(.btn) { font-weight: 700; }
+.top.float nav a[aria-current="page"]:not(.btn) { background: #eef3fa; }
+.island a[aria-current="page"] { background: rgba(255,255,255,.16); }
+.top.light nav { gap: 26px; }
+@media (max-width: 1100px) { .top.light nav { gap: 16px; } .top.light nav a:not(.btn) { font-size: 15px; } }
+@media (max-width: 860px) { .island a { padding: 8px 9px; } }
+
+/* Capturas: navegador y celular */
+.mock { position: relative; margin-top: 56px; padding: 0 9% 48px 0; }
+.browser { margin: 0; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid #e3e8f0; box-shadow: 0 30px 70px rgba(14,37,82,.18); }
+.browser .bar { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #eef2f7; }
+.browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #cfd8e4; }
+.browser .bar span { margin-left: 12px; font-size: 12px; color: #5b6b84; background: #fff; border-radius: 99px; padding: 4px 16px; }
+.browser img { width: 100%; height: auto; }
+.phone { margin: 0; border-radius: 46px; padding: 9px; background: #0e1730; box-shadow: 0 30px 60px rgba(14,37,82,.32); }
+.phone img { width: 100%; height: auto; border-radius: 38px; }
+.mock .phone { position: absolute; right: 0; bottom: 0; width: 23%; min-width: 150px; rotate: 3deg; }
+@media (max-width: 860px) {
+  .mock { padding: 0 0 70px; margin-top: 36px; }
+  .mock .phone { width: 40%; right: -4px; border-radius: 30px; padding: 6px; } .mock .phone img { border-radius: 25px; }
+  .browser .bar { height: 28px; } .browser .bar span { display: none; }
+}
+
+/* Galería de pantallas */
+.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 16px 0 0; }
+.galeria { --borde: max(24px, calc((100vw - var(--wrap)) / 2 + 24px)); display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--borde); padding: 36px var(--borde) 30px; scrollbar-width: thin; }
+.galeria figure { margin: 0; flex: 0 0 236px; scroll-snap-align: start; }
+.galeria figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.galeria figcaption b { display: block; color: var(--navy); font: 700 13px var(--body); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+.galeria .phone { box-shadow: 0 18px 36px rgba(14,37,82,.22); }
+@media (max-width: 860px) { .galeria figure { flex-basis: 200px; } }
+
+/* Professional en la portada */
+.pro-band { background: var(--navy); color: #fff; overflow: hidden; }
+.pro-band .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.pro-band .kicker { color: var(--turq); }
+.pro-band h2 { color: #fff; }
+.pro-band h2 em { font-style: normal; color: var(--turq); }
+.pro-band p:not(.kicker) { font-size: 18px; opacity: .9; margin: 20px 0 28px; }
+.pro-band .acts { display: flex; flex-wrap: wrap; gap: 14px; }
+.pro-band .mock { margin-top: 0; }
+@media (max-width: 1000px) { .pro-band .wrap { grid-template-columns: 1fr; } }
+
+/* Precios: cuatro tarjetas y banda a medida */
+.prices.cuatro { grid-template-columns: repeat(4, 1fr); margin-top: 32px; }
+@media (max-width: 1150px) { .prices.cuatro { grid-template-columns: repeat(2, 1fr); max-width: none; } }
+@media (max-width: 640px) { .prices.cuatro { grid-template-columns: 1fr; } }
+.prices.cuatro .price .amt { font-size: 54px; }
+.price.pro .head { background: linear-gradient(90deg, #ff5a3c, #014cae); color: #fff; }
+.medida { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; background: var(--navy); color: #fff; border-radius: 24px; padding: 24px 28px; text-decoration: none; font-size: 17px; }
+.medida > span:first-child { flex: 1 1 420px; opacity: .95; }
+.medida b { display: block; font: 700 22px var(--title); margin-bottom: 4px; }
+.fine a { color: var(--navy); }
+
+/* Nosotros en la portada */
+.quien { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+.quien img, .fundador img { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 10px solid #fff; box-shadow: 0 24px 50px rgba(14,37,82,.18); }
+blockquote { margin: 0; font: 800 clamp(30px, 3.6vw, 48px)/1.08 var(--title); letter-spacing: -0.025em; color: var(--navy); }
+.quien .firma { margin: 18px 0 26px; color: var(--muted); font-size: 17px; }
+.quien .firma b { color: var(--navy); }
+@media (max-width: 860px) { .quien { grid-template-columns: 1fr; gap: 28px; } .quien img { width: 220px; } }
+
+/* Páginas nuevas: Professional, Precios, Nosotros */
+.line.pro { --c: #014cae; --g: linear-gradient(90deg, #ff5a3c, #014cae); --soft: #eef3fa; }
+.line.aey { --c: #1f6fb0; --g: linear-gradient(90deg, #5cdee5, #1e7fe0); --gt: linear-gradient(90deg, #1e7fe0, #014cae); --soft: #eef3fa; }
+.line > .galeria { padding-top: 12px; }
+.bloque { margin-top: 88px; }
+.bloque > h2, .fundador h2 { font-size: clamp(34px, 4.4vw, 56px); }
+.bloque .feats { margin-top: 32px; }
+.modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 32px; }
+.mod { border-radius: 26px; padding: 26px; color: #fff; text-decoration: none; display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+.mod.stock { background: var(--stock); } .mod.corp { background: var(--corp); } .mod.con { background: var(--navy); } .mod.med { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 2px #d6deea; }
+.mod .tag { align-self: flex-start; font: 700 12px var(--body); letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.2); padding: 6px 12px; border-radius: 99px; margin-bottom: auto; }
+.mod.med .tag { background: #eef3fa; }
+.mod h3 { color: inherit; font-size: 28px; margin-top: 28px; }
+.mod p { font-size: 16px; opacity: .95; }
+.modos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.modo { background: #fff; border-radius: 28px; padding: 30px; box-shadow: 0 1px 0 #ece6dc; display: flex; flex-direction: column; gap: 12px; }
+.modo h3 { font-size: 34px; }
+.modo p { font-size: 17px; color: var(--muted); }
+.modo .cifra { margin-top: auto; padding-top: 10px; font: 800 26px/1.2 var(--title); color: var(--navy); }
+.modo .cifra small { display: block; font: 500 15px var(--body); color: var(--muted); margin-top: 4px; }
+.modo.lic { background: var(--navy); }
+.modo.lic h3, .modo.lic .cifra { color: #fff; } .modo.lic p { color: #d7e0ef; } .modo.lic .kicker { color: var(--turq); } .modo.lic .cifra small { color: #c3cee3; }
+@media (max-width: 860px) { .modos { grid-template-columns: 1fr; } }
+.tabla { margin-top: 20px; overflow-x: auto; border-radius: 24px; }
+.compara { width: 100%; min-width: 640px; border-collapse: collapse; background: #fff; font-size: 16px; }
+.compara caption { text-align: left; padding: 0 0 12px; font-weight: 600; color: var(--navy); }
+.compara th, .compara td { text-align: left; vertical-align: top; padding: 16px 20px; border-bottom: 1px solid #eef1f5; }
+.compara thead th { font: 800 20px var(--title); color: var(--navy); background: #f4f7fa; }
+.compara thead th small { display: block; font: 500 13px var(--body); color: var(--muted); margin-top: 2px; }
+.compara tbody th { font-weight: 700; color: var(--navy); width: 22%; }
+.compara td { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tarifas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 32px; }
+.tarifas > div { background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 1px 0 #ece6dc; }
+.tarifas h3 { font-size: 19px; letter-spacing: -0.01em; }
+.tarifas .monto { font: 800 38px/1.05 var(--title); color: var(--navy); margin: 14px 0 10px; letter-spacing: -0.02em; }
+.tarifas .monto small { display: block; font: 600 14px var(--body); color: var(--c); letter-spacing: 0; margin-top: 4px; }
+.tarifas p:last-child { font-size: 15px; color: var(--muted); }
+.pasos { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.pasos > div { display: flex; gap: 14px; align-items: flex-start; background: var(--soft); border-radius: 20px; padding: 18px; font-size: 15px; }
+.pasos b { flex: none; width: 36px; height: 36px; border-radius: 12px; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 18px var(--title); }
+.pasos strong { color: var(--navy); }
+.bloque .extras { box-shadow: 0 1px 0 #ece6dc; }
+.fundador { margin-top: 64px; display: grid; grid-template-columns: 320px 1fr; gap: 56px; align-items: center; background: #fff; border-radius: 36px; padding: 40px; box-shadow: 0 1px 0 #ece6dc; }
+.fundador p:not(.kicker) { font-size: 18px; color: var(--muted); margin-top: 16px; max-width: 720px; }
+.fundador blockquote { margin-top: 26px; font-size: clamp(26px, 2.8vw, 36px); }
+@media (max-width: 900px) { .fundador { grid-template-columns: 1fr; padding: 28px; gap: 24px; } .fundador img { width: 220px; } }
+.gye { position: relative; display: flex; align-items: center; gap: 32px; background: var(--navy); color: #fff; border-radius: 32px; padding: 36px 40px; overflow: hidden; }
+.gye h2 { color: #fff; } .gye p { font-size: 18px; opacity: .9; margin-top: 8px; }
+.gye .sello-gye { flex: none; width: 140px; height: 140px; animation: gira 28s linear infinite; }
+.gye .band-gye { margin-left: auto; flex: none; width: 120px; height: 100px; rotate: 8deg; }
+@media (max-width: 760px) { .gye { flex-wrap: wrap; padding: 28px; } .gye .sello-gye { width: 100px; height: 100px; } .gye .band-gye { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gye .sello-gye { animation: none; } }
+.prices.cuatro .price .head { font-size: 28px; padding-right: 76px; }
+.prices.cuatro .stk.en-head { width: 56px; height: 56px; }
+.tarifas .monto { font-size: 32px; }
+@media (max-width: 860px) { .island { max-width: calc(100vw - 16px); } .island a { padding: 8px 7px; font-size: 10.5px; min-width: 58px; } }
+@media (max-width: 380px) { .island a { min-width: 0; padding: 8px 5px; } }
+.quien img, .fundador img { height: auto; }
+
+/* Portada: textos a la izquierda, la app a la derecha (en el celular, debajo) */
+.p-index .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; align-items: end; padding-bottom: 72px; }
+.hero-vis { position: relative; height: 520px; align-self: stretch; }
+.hero-vis .phone { position: absolute; width: 228px; }
+.hero-vis .ph1 { right: 168px; bottom: -150px; rotate: -7deg; }
+.hero-vis .ph2 { right: 6px; bottom: -110px; rotate: 5deg; z-index: 2; }
+.hero-vis .stk { position: absolute; z-index: 3; }
+.hero-vis .hv-sello { width: 140px; height: 140px; left: -10px; top: 40px; animation: gira 28s linear infinite; }
+.hero-vis .hv-band { width: 96px; height: 82px; right: -6px; top: 6px; rotate: 10deg; }
+.hero-vis .hv-graf { width: 96px; height: 96px; right: 196px; bottom: 40px; rotate: -8deg; }
+@media (max-width: 1100px) { .hero-vis .ph1 { right: 130px; } .hero-vis .phone { width: 200px; } .hero-vis .hv-graf { display: none; } }
+@media (max-width: 860px) {
+  .p-index .hero { min-height: 0; padding-top: 92px; }
+  .p-index .hero .wrap { grid-template-columns: 1fr; gap: 8px; padding-bottom: 0; }
+  .hero-vis { height: 330px; margin: 0 -24px; overflow: hidden; }
+  .hero-vis .phone { width: 168px; border-radius: 32px; padding: 6px; } .hero-vis .phone img { border-radius: 27px; }
+  .hero-vis .ph1 { right: auto; left: calc(50% - 168px); bottom: -80px; }
+  .hero-vis .ph2 { right: auto; left: calc(50% - 6px); bottom: -50px; }
+  .hero-vis .hv-sello { width: 92px; height: 92px; left: 12px; top: 6px; }
+  .hero-vis .hv-band { width: 70px; height: 60px; right: 14px; top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-vis .hv-sello { animation: none; } }
+
+/* Pie: ícono oficial; en el celular la barra de menú no tapa el crédito */
+.mark img.sq { padding: 0; background: none; object-fit: contain; }
+@media (max-width: 860px) {
+  .foot { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+  .how-head > img { display: none; }
+}

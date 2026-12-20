@@ -36,7 +36,8 @@ LINEAS = {
                          ("Caducidades", "Avisos antes de que un lote venza."),
                          ("Informes", "Consumo, rotación y valor de bodega, siempre con su periodo.")],
                   precio="Desde $89 al mes por sede",
-                  precio_det="Implementación desde $450 · o licencia perpetua desde $3.500, con mantenimiento anual opcional del 20 %.",
+                  precio_det="Implementación desde $100. ¿Lo quiere diseñado para su empresa? Se hace a medida, con licencia perpetua.",
+                  capturas=("stock-escritorio", "Pantalla de AEY Stock en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "stock.aey · inicio", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender"),
                   precio_cta="Cotizar AEY Stock", precio_msg="Hola AEY, quiero cotizar AEY Stock.",
                   faq=[("¿Sirve si tengo varias sedes?", "Sí. Cada sede lleva su stock y sus mínimos; usted ve todas juntas o una por una. El precio es por sede."),
                        ("¿Puedo cargar lo que ya tengo en Excel?", "Sí. En la implementación cargamos sus productos y existencias. Si los datos están muy desordenados, la migración se cotiza aparte."),
@@ -53,7 +54,8 @@ LINEAS = {
                              ("Pendientes", "Con semáforo, para que nada quede olvidado."),
                              ("A su medida", "Áreas, cargos y permisos los ajusta su empresa.")],
                       precio="Desde $249 al mes",
-                      precio_det="Implementación desde $1.200 · o licencia perpetua desde $7.500, con mantenimiento anual opcional del 20 %.",
+                      precio_det="Implementación desde $200. ¿La quiere diseñada para su empresa? Se hace a medida, con licencia perpetua.",
+                      capturas=("corp-escritorio", "Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia, pendientes y cierres por revisar", "corporate.aey · portada", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia"),
                       precio_cta="Cotizar AEY Corporate", precio_msg="Hola AEY, quiero cotizar AEY Corporate.",
                       faq=[("¿Cuántos usuarios incluye?", "Los que su empresa necesite. Cada cargo tiene sus pestañas y permisos, y se ajustan sin tocar el código."),
                            ("¿Se conecta con AEY Stock?", "Sí. Las compras y facturas de bodega pasan a Administración para su seguimiento y pago."),
@@ -70,23 +72,33 @@ LINEAS = {
                         ("Compras", "Anote lo que compra y a quién."),
                         ("Hecho para el celular", "Sin computadora ni instalaciones.")],
                  precio="$19 al mes", precio_det="Sin costo de implementación · se activa en minutos.",
+                 capturas=("go-escritorio", "AEY Go en la computadora: productos a la izquierda y la venta por cobrar a la derecha", "go.aey · vender", "go-vender", "AEY Go en el celular: nueva venta con productos y botón Cobrar"),
                  precio_cta="Empezar con Go", precio_msg="Hola AEY, quiero empezar con AEY Go ($19 al mes).",
                  faq=[("¿Necesito computadora?", "No. AEY Go funciona en el celular; si tiene computadora, también la puede usar."),
                       ("¿Hay contrato de permanencia?", "No. Se paga mes a mes y puede dejarlo cuando quiera."),
                       ("¿Y si mi negocio crece?", "Pasa a AEY Stock con sus datos, sin empezar de cero.")]),
 }
 
-NAV = [("Soluciones", "index.html#soluciones", "grid"), ("Precios", "index.html#precios", "tag"),
-       ("Cómo trabajamos", "index.html#como", "steps"), ("Contacto", "index.html#contacto", "wa")]
+ICON["pro"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>'
+ICON["user"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
+
+NAV = [("Soluciones", "index.html#soluciones", "grid"), ("Professional", "professional.html", "pro"),
+       ("Precios", "precios.html", "tag"), ("Nosotros", "nosotros.html", "user"), ("Contacto", "index.html#contacto", "wa")]
+
+
+def enlace(h, pagina):
+    """En la portada, «index.html#x» se vuelve «#x»; la página actual se marca."""
+    return h[10:] if pagina == "index" and h.startswith("index.html#") else h
 
 
 def cabecera(pagina, clase="", boton="btn-hot"):
     en_inicio = pagina == "index"
-    enlaces = "".join(f'<a href="{h[10:] if en_inicio else h}">{t}</a>' for t, h, _ in NAV)
+    cur = lambda h: ' aria-current="page"' if h == f"{pagina}.html" else ""
+    enlaces = "".join(f'<a href="{enlace(h, pagina)}"{cur(h)}>{t}</a>' for t, h, _ in NAV)
     wa_cls = ' class="wa"'
     isla = "".join(
-        f'<a href="{(h[10:] if en_inicio else h)}"{wa_cls if i == "wa" else ""}>{ICON[i]}<span>{t.split()[0]}</span></a>'
-        for t, h, i in ([("Inicio", "index.html#top", "home")] if not en_inicio else []) + NAV)
+        f'<a href="{enlace(h, pagina)}"{wa_cls if i == "wa" else ""}{cur(h)}>{ICON[i]}<span>{t.split()[0]}</span></a>'
+        for t, h, i in NAV)
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <header class="top {clase}" id="top">
   <div class="wrap">
@@ -97,15 +109,32 @@ def cabecera(pagina, clase="", boton="btn-hot"):
 <nav class="island" aria-label="Menú">{isla}</nav>'''
 
 
+# Capturas reales de los sistemas (img/sistema/, renderizadas desde el canvas de diseño)
+TAM = {"stock-escritorio": (2880, 1640), "corp-escritorio": (2880, 1680), "go-escritorio": (2880, 1340)}
+
+
+def telefono(img, alt, clase=""):
+    return f'<figure class="phone {clase}"><img src="img/sistema/{img}.jpg" alt="{alt}" width="780" height="1688" loading="lazy"></figure>'
+
+
+def navegador(img, alt, url):
+    w, h = TAM[img]
+    return f'<figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{url}</span></div><img src="img/sistema/{img}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
+
+
+def maqueta(esc, alt_esc, url, tel, alt_tel):
+    return f'<div class="mock rise">{navegador(esc, alt_esc, url)}{telefono(tel, alt_tel)}</div>'
+
+
 def pie(pagina):
     pre = "" if pagina == "index" else "index.html"
     return f'''<footer class="foot">
   <div class="wrap">
     <nav class="links" aria-label="Pie">
-      <a href="{pre}#soluciones">Soluciones</a><a href="stock.html">AEY Stock</a><a href="corporate.html">AEY Corporate</a><a href="go.html">AEY Go</a><a href="{pre}#precios">Precios</a><a href="{pre}#contacto">Contacto</a>
+      <a href="{pre}#soluciones">Soluciones</a><a href="stock.html">AEY Stock</a><a href="corporate.html">AEY Corporate</a><a href="go.html">AEY Go</a><a href="professional.html">AEY Professional</a><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="{pre}#contacto">Contacto</a>
     </nav>
     <div class="mid">
-      <a class="mark" href="{pre or '#top'}" aria-label="AEY, inicio"><span class="sq">AEY</span><span class="txt">The<br>Business<br>Engineering<br>Company.</span></a>
+      <a class="mark" href="{pre or '#top'}" aria-label="AEY, inicio"><img class="sq" src="logos/aey-icono-azul.png" alt="" width="448" height="446"><span class="txt">The<br>Business<br>Engineering<br>Company.</span></a>
       <p class="who"><b>AEY Enterprise Management Solutions</b>The Business Engineering Company · Guayaquil</p>
       <div class="tel">
         <a href="{wa()}" target="_blank" rel="noopener">{ICON['wa']}{WA_VISIBLE}</a>
@@ -169,12 +198,249 @@ def tarjeta(clave, l):
       </article>'''
 
 
+GALERIA = [
+    ("stock-inicio", "AEY Stock: inicio con el valor en bodega", "AEY Stock", "Valor en bodega y lo que hay que atender"),
+    ("stock-producto", "AEY Stock: producto con su nivel y su kárdex", "AEY Stock", "Cada producto con su kárdex"),
+    ("stock-listo", "AEY Stock: despacho registrado con su comprobante", "AEY Stock", "Despacho registrado, con comprobante"),
+    ("corp-portada", "AEY Corporate: portada con ventas del mes y mensaje de Gerencia", "AEY Corporate", "La portada de Gerencia"),
+    ("corp-mensaje", "AEY Corporate: mensaje de Gerencia con botón Enterado", "AEY Corporate", "Mensajes con «Enterado»"),
+    ("corp-cierre", "AEY Corporate: cierre diario por forma de pago", "AEY Corporate", "Cierre diario, por forma de pago"),
+    ("go-main", "AEY Go: inicio con la venta del día", "AEY Go", "La caja del día en el celular"),
+    ("go-vender", "AEY Go: nueva venta", "AEY Go", "Vender en segundos"),
+]
+
+# Suscripción: usar AEY tal como está. (clave, cabecera, clase, sticker, desde, monto, periodo, detalle, botón, enlace)
+PRECIOS = {
+    "go": ("Go", "lite", "celular-go", "Para empezar", "$19", "al mes", "Sin costo de implementación. Se activa en minutos.", "Empezar con Go", "go.html"),
+    "stock": ("Stock", "stock", "caja-stock", "Desde", "$89", "al mes por sede", "+ implementación desde $100.", "Cotizar Stock", wa("Hola AEY, quiero cotizar AEY Stock.")),
+    "corporate": ("Corporate", "corp", "organigrama-corporate", "Desde", "$249", "al mes", "+ implementación desde $200.", "Cotizar Corporate", wa("Hola AEY, quiero cotizar AEY Corporate.")),
+    "professional": ("Professional", "pro", "grafica", "Desde", "$299", "al mes", "Stock y Corporate conectados en una intranet. + implementación desde $200.", "Conocer Professional", "professional.html"),
+}
+
+# Licencia perpetua: un sistema diseñado para su empresa.
+TARIFAS = [("Horas de diseño y desarrollo", "$35", "la hora", "Lo que lleve construir lo que su empresa necesita. Se estima antes de empezar."),
+           ("Arranque del proyecto", "desde $300", "pago único", "Levantamiento de su operación, diseño de pantallas y puesta en marcha."),
+           ("Licencia perpetua", "desde $3.500", "pago único", "Usa el sistema en su empresa para siempre, sin mensualidad."),
+           ("Mantenimiento", "20 %", "de la licencia al año", "Opcional: soporte, arreglos y actualizaciones. El sistema sigue funcionando aunque no lo renueve."),
+           ("Capacitaciones", "$60", "por sesión", "Para su equipo, aparte, cuantas necesite.")]
+
+MODOS = [("Qué recibe", "AEY tal como está: Stock, Corporate, Go o Professional.", "Un sistema diseñado para su operación, con sus pantallas y sus reglas."),
+         ("Quién se adapta", "Su empresa a AEY. Podemos quitar o sumar alguna pantalla.", "El sistema a su empresa."),
+         ("Cómo se paga", "Mensualidad + implementación desde $100.", "Horas de trabajo + arranque + licencia perpetua."),
+         ("Después", "La mensualidad incluye soporte y actualizaciones.", "Sin mensualidad: solo el mantenimiento anual, si lo quiere."),
+         ("Capacitación", "Le enseñamos a usar AEY en la implementación.", "Se cotiza aparte, por sesión."),
+         ("De quién es el sistema", "De AEY; usted lo usa mientras esté suscrito.", "De AEY; usted tiene la licencia para usarlo en su empresa sin plazo."),
+         ("Sus datos", "Son suyos, en la cuenta de Google de su empresa.", "Son suyos, en la cuenta de Google de su empresa.")]
+
+
+def precio_card(k):
+    head, clase, sticker, desde, monto, per, det, boton, href = PRECIOS[k]
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return f'''<article class="price {clase} rise">
+        <div class="head">{head}{stk(sticker, "en-head")}</div>
+        <div class="body">
+          <p class="from">{desde}</p>
+          <p class="amt">{monto}</p><p class="per">{per}</p>
+          <p class="det">{det}</p>
+          <a class="btn btn-navy" href="{href}"{ext}>{boton}</a>
+        </div>
+      </article>'''
+
+
+def tabla_modos():
+    filas = "".join(f"<tr><th scope=\"row\">{q}</th><td>{a}</td><td>{b}</td></tr>" for q, a, b in MODOS)
+    return f'''<div class="tabla"><table class="compara">
+      <caption>Suscripción o licencia perpetua: en qué se diferencian</caption>
+      <thead><tr><th scope="col"><span class="sr">Tema</span></th><th scope="col">Suscripción<small>Use AEY</small></th><th scope="col">Licencia perpetua<small>Diseñado para usted</small></th></tr></thead>
+      <tbody>{filas}</tbody></table></div>'''
+
+
+def pagina(clave, clase, titulo, desc, cuerpo):
+    html = f'''{cabecera(clave, 'light', 'btn-navy')}
+<main id="main" class="line {clase}">
+  <div class="wrap">
+{cuerpo}
+  </div>
+</main>
+{pie(clave)}'''
+    return documento(clave, titulo, desc, html, "#fbf8f3")
+
+
+def professional():
+    modulos = [("stock", "AEY Stock", "La bodega", "Stock por sede, ingresos, despachos, kárdex, compras y caducidades."),
+               ("corp", "AEY Corporate", "La administración", "Portada por cargo, documentos, mensajes de Gerencia, cierres y finanzas."),
+               ("con", "Conectados", "Un solo flujo", "Lo que bodega compra pasa a Administración: cada compra, su factura y su egreso, sin escribirlo dos veces."),
+               ("med", "A su medida", "Lo que solo usted necesita", "Módulos que no están en la línea AEY, diseñados para su empresa: el control que hoy lleva en una hoja.")]
+    alcance = [("Varias sedes y bodegas", "Cada una con su stock, sus mínimos y su gente; Gerencia las ve juntas."),
+               ("Cada cargo ve lo suyo", "Cajera, bodega, jefaturas y Gerencia entran a su propia portada, con sus permisos."),
+               ("Cifras con su periodo", "Cada número dice qué mide, de qué fecha a qué fecha y de dónde sale."),
+               ("Todo deja huella", "Qué se hizo, quién lo hizo y cuándo, con comprobante."),
+               ("Celular y computadora", "La misma información, pensada para cada pantalla."),
+               ("Sus datos son suyos", "Viven en la cuenta de Google de su empresa, aunque un día deje AEY.")]
+    cuerpo = f'''    <p class="kicker">AEY Professional</p>
+    <h1>Toda su empresa, <em>en una sola intranet.</em></h1>
+    <p class="sub">AEY Professional es la serie para empresas que ya no caben en un cuaderno: Stock y Corporate trabajando juntos, y las soluciones que su operación necesite, conectadas en una sola intranet.</p>
+    <div class="acts">
+      <a class="btn btn-line" href="{wa('Hola AEY, quiero conocer AEY Professional.')}" target="_blank" rel="noopener">Quiero AEY Professional</a>
+      <a class="btn btn-outline" href="precios.html">Ver precios</a>
+    </div>
+    {maqueta("stock-escritorio", "AEY Stock en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "intranet.aey · bodega", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia")}
+
+    <section class="bloque" aria-labelledby="que">
+      <h2 id="que">Qué trae</h2>
+      <p class="lead">Dos sistemas probados y un espacio para lo que es solo suyo.</p>
+      <div class="modulos">{''.join(f'<div class="mod {c} rise"><span class="tag">{n}</span><h3>{t}</h3><p>{d}</p></div>' for c, n, t, d in modulos)}</div>
+    </section>
+
+    <section class="bloque" aria-labelledby="hasta">
+      <h2 id="hasta">Hasta dónde llega</h2>
+      <p class="lead">Empieza con lo que necesita hoy y crece con usted, pantalla por pantalla.</p>
+      <div class="feats">{''.join(f'<div class="rise"><h3>{t}</h3><p>{d}</p></div> ' for t, d in alcance)}</div>
+    </section>
+
+    <section class="bloque" aria-labelledby="dos">
+      <h2 id="dos">Dos maneras de tenerlo</h2>
+      <p class="lead">Puede usar AEY Professional tal como está, por suscripción, o pedirnos que diseñemos su sistema desde cero, con licencia perpetua.</p>
+      <div class="modos">
+        <div class="modo rise"><p class="kicker">Suscripción</p><h3>Use AEY</h3><p>Su empresa se adapta a un sistema ya hecho y probado. Lo configuramos, quitamos o sumamos alguna pantalla, cargamos sus datos y le enseñamos a usarlo.</p><p class="cifra">Desde $299 al mes <small>+ implementación desde $200</small></p></div>
+        <div class="modo lic rise"><p class="kicker">Licencia perpetua</p><h3>Diseñado para usted</h3><p>Nos sentamos con usted, entendemos su operación y diseñamos su sistema. Usted paga las horas de trabajo, un arranque y la licencia; después, solo el mantenimiento.</p><p class="cifra">Horas + arranque + licencia <small>Licencia desde $3.500 · capacitación aparte</small></p></div>
+      </div>
+      {tabla_modos()}
+    </section>
+
+    <section class="bloque" aria-labelledby="pant">
+      <h2 id="pant">Así se ve</h2>
+      <p class="lead">Pantallas reales de AEY, con datos de ejemplo.</p>
+    </section>
+  </div>
+  <div class="galeria" tabindex="0" role="region" aria-label="Pantallas de AEY, desplazable">
+    {''.join(f'<figure>{telefono(i, a)}<figcaption><b>{n}</b>{c}</figcaption></figure>' for i, a, n, c in GALERIA[:6])}
+  </div>
+  <div class="wrap">
+    <div class="priceband rise">
+      <div><b>¿Conversamos sobre su empresa?</b><span>Le mostramos AEY Professional con datos parecidos a los suyos.</span></div>
+      <a class="btn btn-line" href="{wa('Hola AEY, quiero una demostración de AEY Professional.')}" target="_blank" rel="noopener">Agendar una demostración</a>
+    </div>'''
+    return pagina("professional", "pro", "AEY Professional · Toda su empresa, en una sola intranet",
+                  "AEY Professional: AEY Stock y AEY Corporate conectados en una intranet, más soluciones a medida. Por suscripción o con licencia perpetua.", cuerpo)
+
+
+def precios():
+    faq = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. Arranca desde $100 en Stock y desde $200 en Corporate y Professional."),
+           ("¿Con licencia perpetua el sistema es mío?", "El sistema es parte de AEY y le pertenece a AEY. Usted recibe la licencia para usarlo en su empresa sin plazo ni mensualidad. Sus datos sí son suyos, siempre."),
+           ("¿Puedo pasar de suscripción a un sistema a medida?", "Sí. Lo que ya tiene en AEY sirve de punto de partida, y sus datos se mantienen."),
+           ("¿Hay permanencia?", "No. La suscripción se paga mes a mes."),
+           ("¿Los precios incluyen impuestos?", "No. Son más impuestos de ley.")]
+    cuerpo = f'''    <p class="kicker">Precios</p>
+    <h1>Tarifas <em>claras.</em></h1>
+    <p class="sub">Dos maneras de trabajar con AEY: usar nuestros sistemas por suscripción, con una implementación que arranca baja, o pedir uno diseñado para su empresa, con licencia perpetua.</p>
+    <div class="acts">
+      <a class="btn btn-line" href="#suscripcion">Suscripción</a>
+      <a class="btn btn-outline" href="#licencia">Licencia perpetua a medida</a>
+    </div>
+
+    <section class="bloque" id="suscripcion" aria-labelledby="h-sus">
+      <p class="kicker">Suscripción</p>
+      <h2 id="h-sus">Use AEY tal como está</h2>
+      <p class="lead">Su empresa se adapta a un sistema ya hecho. Podemos quitar o sumar alguna pantalla para que le calce, pero no lo diseñamos de cero: le enseñamos a usar AEY.</p>
+      <div class="prices cuatro">{''.join(precio_card(k) for k in PRECIOS)}</div>
+    </section>
+
+    <section class="bloque" id="licencia" aria-labelledby="h-lic">
+      <p class="kicker">Licencia perpetua</p>
+      <h2 id="h-lic">Un sistema diseñado para usted</h2>
+      <p class="lead">Cuando lo que necesita no es AEY tal como está, lo diseñamos con usted. El sistema es parte de AEY, pero usted tiene la licencia para usarlo en su empresa sin mensualidad, y solo le da mantenimiento.</p>
+      <div class="tarifas">{''.join(f'<div class="rise"><h3>{t}</h3><p class="monto">{m}<small>{p}</small></p><p>{d}</p></div>' for t, m, p, d in TARIFAS)}</div>
+      <div class="pasos">
+        <div><b>1</b><span><strong>Levantamiento.</strong> Entendemos su operación y estimamos las horas.</span></div>
+        <div><b>2</b><span><strong>Diseño.</strong> Le mostramos las pantallas antes de construirlas.</span></div>
+        <div><b>3</b><span><strong>Construcción.</strong> Avances que usted prueba por etapas.</span></div>
+        <div><b>4</b><span><strong>Entrega.</strong> Licencia, capacitación y mantenimiento.</span></div>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="h-comp">
+      <h2 id="h-comp">Lado a lado</h2>
+      {tabla_modos()}
+    </section>
+
+    <section class="bloque" aria-labelledby="h-otros">
+      <h2 id="h-otros">Otros cargos</h2>
+      <div class="extras"><h3>Aparte</h3><ul>
+        <li>Desarrollo adicional: $35 la hora.</li>
+        <li>Capacitación adicional: $60 por sesión.</li>
+        <li>Visitas fuera de Guayaquil, más viáticos.</li>
+        <li>Migración de datos complejos: se cotiza aparte.</li>
+      </ul></div>
+      <p class="fine">Precios en dólares de los Estados Unidos de América, más impuestos de ley. El costo de Google Workspace, si lo tiene, lo paga su empresa.</p>
+    </section>
+
+    <section class="faq" aria-label="Preguntas frecuentes"><h2>Preguntas frecuentes</h2>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)}</section>
+    <div class="priceband rise">
+      <div><b>Pida su cotización</b><span>Le respondemos por WhatsApp con un número, no con un folleto.</span></div>
+      <a class="btn btn-line" href="{wa('Hola AEY, quiero una cotización.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>'''
+    return pagina("precios", "aey", "Precios · AEY Enterprise Solutions",
+                  "Precios de AEY: suscripción a AEY Go, Stock, Corporate y Professional con implementación desde $100, o sistemas diseñados a medida con licencia perpetua.", cuerpo)
+
+
+def nosotros():
+    principios = [("Medir primero", "Cada cifra dice qué mide, de qué fecha a qué fecha y de dónde sale. Sin eso, no hay decisión."),
+                  ("Diseñar para quien lo usa", "La cajera, la bodega y la gerente ven lo suyo, con botones que dicen lo que hacen."),
+                  ("Lo simple, bien hecho", "Pocas pantallas, claras, que su equipo entiende el primer día."),
+                  ("Sus datos son suyos", "Viven en la cuenta de Google de su empresa. Si un día se va, se los lleva."),
+                  ("Cerca de usted", "Soporte por WhatsApp, en Guayaquil, con nombre y apellido."),
+                  ("Crecer por etapas", "Empiece con lo que necesita hoy; el resto se suma cuando haga falta.")]
+    cuerpo = f'''    <p class="kicker">Nosotros</p>
+    <h1>Somos <em>AEY.</em></h1>
+    <p class="sub">AEY Enterprise Management Solutions es The Business Engineering Company: ingeniería aplicada a que su negocio funcione. Diseñamos sistemas de gestión para empresas, emprendimientos y la economía popular y solidaria, desde Guayaquil.</p>
+
+    <section class="fundador rise" aria-labelledby="h-fun">
+      <img src="img/christian.jpg" alt="Christian Sandoval Alvarado, fundador de AEY" width="720" height="720">
+      <div>
+        <p class="kicker">Fundador</p>
+        <h2 id="h-fun">Christian Sandoval Alvarado</h2>
+        <p>AEY fue fundada por Christian Sandoval Alvarado, que diseña soluciones de gestión para empresas con una mirada transversal: los números, los procesos y las personas que hacen el trabajo todos los días.</p>
+        <p>Antes de escribir una sola pantalla, se sienta a entender cómo funciona la operación: qué entra, qué sale, quién decide y dónde se pierde el tiempo. Recién entonces diseña. Así nacen sistemas sobrios, claros y medibles, que se usan en el celular o en la computadora y que crecen con la empresa.</p>
+        <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="h-hac">
+      <h2 id="h-hac">Lo que hacemos</h2>
+      <div class="modulos">
+        <a class="mod stock rise" href="stock.html"><span class="tag">Sistemas listos</span><h3>Stock, Corporate y Go</h3><p>Inventario, intranet y ventas desde el celular, por suscripción.</p></a>
+        <a class="mod con rise" href="professional.html"><span class="tag">AEY Professional</span><h3>Su intranet</h3><p>Stock y Corporate conectados, con lo que su empresa necesite.</p></a>
+        <a class="mod med rise" href="precios.html#licencia"><span class="tag">A medida</span><h3>Su propio sistema</h3><p>Diseñado para su operación, con licencia perpetua.</p></a>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="h-pri">
+      <h2 id="h-pri">Cómo pensamos</h2>
+      <div class="feats">{''.join(f'<div class="rise"><h3>{t}</h3><p>{d}</p></div>' for t, d in principios)}</div>
+    </section>
+
+    <section class="bloque gye rise" aria-label="Hecho en Guayaquil">
+      {stk('sello-guayaquil', 'sello-gye')}
+      <div><h2>Hecho en Guayaquil.</h2><p>Aquí diseñamos, aquí damos soporte y aquí nos encuentra.</p></div>
+      {stk('bandera-guayaquil', 'band-gye')}
+    </section>
+
+    <div class="priceband rise">
+      <div><b>Hablemos de su negocio</b><span>Cuéntenos qué quiere ordenar y le decimos cómo.</span></div>
+      <a class="btn btn-line" href="{wa('Hola AEY, quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>'''
+    return pagina("nosotros", "aey", "Nosotros · AEY Enterprise Solutions",
+                  "AEY, The Business Engineering Company, fundada en Guayaquil por Christian Sandoval Alvarado: sistemas de gestión para empresas y emprendimientos.", cuerpo)
+
+
 def inicio():
     L = LINEAS
     cuerpo = f'''{cabecera('index', 'float')}
 <main id="main">
 <section class="hero">
   <div class="wrap">
+    <div class="hero-txt">
     <p class="tag">Engineering Business Success.</p>
     <h1>Somos sus aliados para la gestión de su <span class="sticker">negocio.</span></h1>
     <p>Sistemas que ordenan su inventario, su empresa y sus ventas. Hechos en Guayaquil para crecer con usted.</p>
@@ -182,11 +448,12 @@ def inicio():
       <a class="btn btn-white" href="#soluciones">Ver soluciones</a>
       <a class="btn btn-turq" href="{wa('Hola AEY, quiero agendar una demostración.')}" target="_blank" rel="noopener">Agendar una demostración</a>
     </div>
-  </div>
-  <div class="hero-stk">{stk('sello-guayaquil', 'sello')}{stk('grafica', 'graf')}{stk('bandera-guayaquil', 'band')}</div>
-  <div class="chat">
-    <a class="btn btn-white" href="{wa('Hola AEY, quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener">Conversemos sobre su empresa</a>
-    <a class="circle-wa" href="{wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{ICON['wa']}</a>
+    </div>
+    <div class="hero-vis">
+      {telefono('corp-portada', 'AEY Corporate en el celular: ventas del mes y mensaje de Gerencia', 'ph1')}
+      {telefono('stock-inicio', 'AEY Stock en el celular: valor en bodega y productos por atender', 'ph2')}
+      {stk('sello-guayaquil', 'hv-sello')}{stk('bandera-guayaquil', 'hv-band')}{stk('grafica', 'hv-graf')}
+    </div>
   </div>
 </section>
 
@@ -236,53 +503,51 @@ def inicio():
   </div>
 </section>
 
+<section class="section pro-band" id="professional">
+  <div class="wrap">
+    <div class="pro-txt">
+      <p class="kicker">AEY Professional</p>
+      <h2>Toda su empresa, <em>en una sola intranet.</em></h2>
+      <p>Stock y Corporate conectados: lo que entra a bodega llega a Administración, Gerencia ve las cifras del día y cada cargo trabaja en lo suyo. Y si su empresa necesita algo que no está en la línea AEY, lo diseñamos solo para usted.</p>
+      <div class="acts"><a class="btn btn-turq" href="professional.html">Conocer AEY Professional</a><a class="btn btn-ghost" href="precios.html#licencia">Sistemas a medida</a></div>
+    </div>
+    {maqueta("corp-escritorio", "Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia y cierres por revisar", "intranet.aey · portada", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender")}
+  </div>
+</section>
+
+<section class="section" id="pantallas">
+  <div class="wrap">
+    <p class="kicker">Así se ve</p>
+    <h2>Pantallas claras, <span class="marcado">en el celular{stk("circulo", "ronda")}</span> y en la computadora</h2>
+    <p class="lead">Lo que necesita a la vista, botones que dicen lo que hacen y cada cifra con su fecha. Datos de ejemplo.</p>
+  </div>
+  <div class="galeria" tabindex="0" role="region" aria-label="Pantallas de los sistemas AEY, desplazable">
+    {''.join(f'<figure>{telefono(i, a)}<figcaption><b>{n}</b>{c}</figcaption></figure>' for i, a, n, c in GALERIA)}
+  </div>
+</section>
+
 <section class="section soft" id="precios">
   <div class="wrap">
     <p class="kicker">Precios</p>
     <h2>Precios <span class="marcado">claros{stk("circulo", "ronda")}</span></h2>
-    <div class="toggle" role="group" aria-label="Forma de pago">
-      <button type="button" data-plan="mes" aria-pressed="true">Suscripción</button>
-      <button type="button" data-plan="licencia" aria-pressed="false">Licencia perpetua</button>
+    <p class="lead">Use AEY tal como está, con una suscripción mensual y una implementación que arranca baja. O pida un sistema diseñado para su empresa, con licencia perpetua.</p>
+    <div class="prices cuatro">
+      {''.join(precio_card(k) for k in ("go", "stock", "corporate", "professional"))}
     </div>
-    <div class="prices">
-      <article class="price lite rise">
-        <div class="head">Go{stk("celular-go", "en-head")}</div>
-        <div class="body">
-          <p class="from">Para empezar</p>
-          <p class="amt">$19</p><p class="per">al mes</p>
-          <p class="det" data-mes="Sin costo de implementación. Se activa en minutos." data-licencia="AEY Go se ofrece solo por suscripción: sin implementación ni permanencia.">Sin costo de implementación. Se activa en minutos.</p>
-          <a class="btn btn-navy" href="go.html">Empezar con Go</a>
-        </div>
-      </article>
-      <article class="price stock rise">
-        <div class="head">Stock{stk("caja-stock", "en-head")}</div>
-        <div class="body">
-          <p class="from">Desde</p>
-          <p class="amt" data-mes="$89" data-licencia="$3.500">$89</p><p class="per" data-mes="al mes por sede" data-licencia="pago único">al mes por sede</p>
-          <p class="det" data-mes="+ implementación desde $450." data-licencia="Mantenimiento anual opcional del 20 % ($700). El sistema sigue funcionando aunque no lo renueve.">+ implementación desde $450.</p>
-          <a class="btn btn-navy" href="{wa(L['stock']['precio_msg'])}" target="_blank" rel="noopener">Cotizar Stock</a>
-        </div>
-      </article>
-      <article class="price corp rise">
-        <div class="head">Corporate{stk("organigrama-corporate", "en-head")}</div>
-        <div class="body">
-          <p class="from">Desde</p>
-          <p class="amt" data-mes="$249" data-licencia="$7.500">$249</p><p class="per" data-mes="al mes" data-licencia="pago único">al mes</p>
-          <p class="det" data-mes="+ implementación desde $1.200." data-licencia="Mantenimiento anual opcional del 20 % ($1.500). El sistema sigue funcionando aunque no lo renueve.">+ implementación desde $1.200.</p>
-          <a class="btn btn-navy" href="{wa(L['corporate']['precio_msg'])}" target="_blank" rel="noopener">Cotizar Corporate</a>
-        </div>
-      </article>
+    <a class="medida rise" href="precios.html#licencia"><span><b>¿Quiere un sistema hecho para su empresa?</b> Lo diseñamos con usted: horas de trabajo, un costo de arranque y una licencia perpetua. Sin mensualidad, solo mantenimiento.</span><span class="btn btn-turq">Ver tarifas a medida</span></a>
+    <p class="fine">Precios en dólares de los Estados Unidos de América, más impuestos de ley. Detalle completo en <a href="precios.html">Precios</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="nosotros">
+  <div class="wrap quien">
+    <img src="img/christian.jpg" alt="Christian Sandoval Alvarado, fundador de AEY" width="720" height="720" loading="lazy">
+    <div>
+      <p class="kicker">Nosotros</p>
+      <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
+      <p class="firma"><b>Christian Sandoval Alvarado</b> · Fundador de AEY</p>
+      <a class="btn btn-navy" href="nosotros.html">Conozca AEY</a>
     </div>
-    <div class="extras rise">
-      <h3>Otros cargos</h3>
-      <ul>
-        <li>Desarrollo a medida: $35 la hora.</li>
-        <li>Capacitación adicional: $60 por sesión.</li>
-        <li>Visitas fuera de Guayaquil, más viáticos.</li>
-        <li>Migración de datos complejos: se cotiza aparte.</li>
-      </ul>
-    </div>
-    <p class="fine">Precios en dólares de los Estados Unidos de América, más impuestos de ley. Con licencia perpetua, el sistema sigue funcionando aunque no renueve el mantenimiento. El costo de Google Workspace, si lo tiene, lo paga su empresa.</p>
   </div>
 </section>
 
@@ -302,7 +567,7 @@ def inicio():
       <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
       <label>Empresa o negocio<input name="empresa" autocomplete="organization" maxlength="100"></label>
       <label>WhatsApp o correo<input name="contacto" autocomplete="tel" required maxlength="100" inputmode="text"></label>
-      <label>¿Qué le interesa?<select name="solucion"><option>AEY Stock</option><option>AEY Corporate</option><option>AEY Go</option><option>Aún no sé</option></select></label>
+      <label>¿Qué le interesa?<select name="solucion"><option>AEY Stock</option><option>AEY Corporate</option><option>AEY Go</option><option>AEY Professional</option><option>Un sistema a medida</option><option>Aún no sé</option></select></label>
       <label>Cuéntenos de su negocio<textarea name="mensaje" maxlength="1000"></textarea></label>
       <input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-navy" type="submit">Enviar mis datos</button>
@@ -333,7 +598,7 @@ def linea(clave):
       <a class="btn btn-line" href="{wa(l['cta_msg'])}" target="_blank" rel="noopener">{l['cta']}</a>
       <a class="btn btn-outline" href="{wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.')}" target="_blank" rel="noopener">Agendar una demostración</a>
     </div>
-    <div class="shot"><img src="img/{l['foto']}.jpg" alt="" width="1600" height="900"></div>
+    {maqueta(*l['capturas'])}
     <div class="feats">{feats}</div>
     <div class="priceband rise">
       <div><b>{l['precio']}</b><span>{l['precio_det']} Más impuestos de ley.</span></div>
@@ -351,4 +616,6 @@ if __name__ == "__main__":
     (AQUI / "index.html").write_text(inicio(), encoding="utf-8")
     for k in LINEAS:
         (AQUI / f"{k}.html").write_text(linea(k), encoding="utf-8")
-    print("Listo: index, stock, corporate, go")
+    for nombre, f in (("professional", professional), ("precios", precios), ("nosotros", nosotros)):
+        (AQUI / f"{nombre}.html").write_text(f(), encoding="utf-8")
+    print("Listo: index, stock, corporate, go, professional, precios, nosotros")
