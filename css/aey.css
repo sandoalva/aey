@@ -479,3 +479,56 @@ blockquote { margin: 0; font: 800 clamp(30px, 3.6vw, 48px)/1.08 var(--title); le
   .foot { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
   .how-head > img { display: none; }
 }
+
+/* ===== Manual de marca v2 (dic 2026): Switzer, colores de logo solo en logos, degradados suaves en la interfaz ===== */
+@font-face { font-family: "Switzer"; src: url(../fonts/Switzer-Extralight.otf) format("opentype"); font-weight: 200; font-display: swap; }
+:root {
+  --body: "Switzer", system-ui, sans-serif;
+  --azul: #1F7AE0; --btn-azul: linear-gradient(180deg, #5AA8F7 0, #2C83EC 100%);
+  --stock: linear-gradient(160deg, #FFE9DD 0, #FFF4EE 100%);
+  --corp: linear-gradient(160deg, #DFF5F7 0, #EAF3FB 100%);
+  --corp-head: var(--corp);
+  --lite: linear-gradient(160deg, #EAF7DF 0, #F5FAE6 100%);
+  --pro: linear-gradient(160deg, #FFEDEE 0, #EFE9FF 100%);
+  --pro-dark: linear-gradient(160deg, #2A1E5C 0, #15112E 100%);
+  --turq: #9CC8F8;
+}
+.card.stock, .card.corp, .card.lite, .mod.stock, .mod.corp, .price .head, .others .o-stock, .others .o-corp, .others .o-lite { color: var(--navy); }
+.card { box-shadow: 0 14px 36px -18px rgba(19,44,97,.25); }
+.card.stock .ph::after, .card.corp .ph::after, .card.lite .ph::after { opacity: 0; }
+.card.stock .btn, .card.corp .btn, .card.lite .btn { background: var(--btn-azul); color: #fff; }
+.price.pro .head { background: var(--pro-dark); color: #fff; }
+.mod .tag { background: rgba(255,255,255,.7); }
+.mod.con .tag { background: rgba(255,255,255,.16); }
+.btn-hot, .btn-stock, .btn-corp, .btn-lite, .btn-turq, .btn-line { background: var(--btn-azul); color: #fff; }
+.top.float nav .btn { background: var(--btn-azul); }
+.dolores i.s { background: #FFB892; } .dolores i.c { background: #7FCFE0; } .dolores i.g { background: #A9DC7E; }
+.manifesto .kicker, .manifesto h2 em, .pro-band .kicker, .pro-band h2 em { color: #B9A3FF; }
+.manifesto .kicker, .manifesto h2 em { color: var(--turq); }
+
+/* Las dos series */
+.series h2 em { font-style: normal; color: var(--azul); }
+.series .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 36px; }
+.serie { border-radius: 32px; padding: 34px; text-decoration: none; display: flex; flex-direction: column; gap: 12px; min-height: 340px; transition: transform .2s; }
+.serie:hover { transform: translateY(-4px); }
+.serie .tag { align-self: flex-start; font: 700 13px var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; }
+.serie h3 { font-size: clamp(34px, 4vw, 48px); margin-top: 18px; color: inherit; }
+.serie p { font-size: 18px; max-width: 520px; }
+.serie .logos { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 22px 30px; align-items: center; }
+.serie .logos img { height: 34px; width: auto; }
+.serie.home { background: linear-gradient(160deg, #EAF3FB 0, #F7F9FC 100%); color: var(--navy); box-shadow: inset 0 0 0 1px #DCE4EE; }
+.serie.home .tag { background: #fff; color: var(--navy); }
+.serie.home p { color: var(--muted); }
+.serie.pro { background: var(--pro-dark); color: #fff; }
+.serie.pro .tag { background: rgba(255,255,255,.12); color: #fff; }
+.serie.pro p { color: #CFC8EA; }
+.serie.pro .logos img { height: 40px; }
+
+/* Professional: marca propia, oscura y coral–violeta */
+.pro-band { background: var(--pro-dark); }
+.pro-band .logo-serie { width: min(420px, 90%); height: auto; margin-bottom: 26px; display: block; }
+.medida { background: var(--pro-dark); }
+.line.pro { --c: #6B3FD8; --g: linear-gradient(90deg, #FF5757, #8C52FF); --gt: linear-gradient(90deg, #E2474F, #7A45F0); --soft: #F3EEFF; background: #F8F6FD; }
+.line.pro .logo-serie { width: min(460px, 90%); height: auto; display: block; margin-bottom: 28px; }
+.compara.planes td, .compara.planes th { white-space: normal; }
+.serie.home .logos { background: #fff; border-radius: 22px; padding: 18px 22px; margin-top: auto; }

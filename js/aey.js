@@ -58,3 +58,22 @@ const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es
   if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); }
 }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.rise').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+
+// Frase que se revela palabra por palabra
+document.querySelectorAll('.revela').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+
+// Portada: cabecera transparente sobre la apertura, sólida al bajar
+const apertura = document.querySelector('.apertura');
+if (apertura) {
+  const nav = document.querySelector('.nav');
+  const marcar = () => nav.classList.toggle('solida', scrollY > apertura.offsetHeight - 90);
+  addEventListener('scroll', marcar, { passive: true }); marcar();
+}
+
+// Apertura: luz de color en movimiento (CSS); este botón la pausa y la reanuda
+const pausa = document.querySelector('.apertura .pausa');
+if (pausa) pausa.addEventListener('click', () => {
+  const quieta = apertura.classList.toggle('quieta');
+  pausa.setAttribute('aria-pressed', quieta);
+  pausa.setAttribute('aria-label', quieta ? 'Reanudar la animación' : 'Pausar la animación');
+});

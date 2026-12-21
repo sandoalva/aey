@@ -3,246 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AEY Enterprise Solutions · The Business Engineering Company</title>
-<meta name="claude:search" content="Sitio web de AEY Enterprise Solutions, empresa de Guayaquil que ofrece sistemas de gestión: AEY Stock para inventario, AEY Corporate para intranet y AEY Go para ventas desde el celular. Muestra soluciones, precios, pasos de trabajo y un formulario de contacto por WhatsApp, con fotos del Malecón, stickers y tarjetas de color.">
-<meta name="description" content="Sistemas de gestión para empresas y emprendimientos en Guayaquil: AEY Stock (inventario), AEY Corporate (intranet) y AEY Go (ventas desde el celular).">
-<meta name="theme-color" content="#1e7fe0">
-<meta property="og:title" content="AEY Enterprise Solutions · The Business Engineering Company">
-<meta property="og:description" content="Sistemas de gestión para empresas y emprendimientos en Guayaquil: AEY Stock (inventario), AEY Corporate (intranet) y AEY Go (ventas desde el celular).">
+<title>AEY Enterprise Solutions · Engineering Business Success.</title>
+<meta name="claude:search" content="Sitio web de AEY Enterprise Solutions, que ofrece sistemas de gestión en dos series: Home (AEY Go, AEY Stock y AEY Corporate, por suscripción) y AEY Professional (sistemas a medida con licencia perpetua). Muestra precios, el fundador y contacto por WhatsApp.">
+<meta name="description" content="Sistemas de gestión en dos series: Home (AEY Go, Stock y Corporate, por suscripción) y AEY Professional (a medida, con licencia perpetua).">
+<meta name="theme-color" content="#132C61">
+<meta property="og:title" content="AEY Enterprise Solutions · Engineering Business Success.">
+<meta property="og:description" content="Sistemas de gestión en dos series: Home (AEY Go, Stock y Corporate, por suscripción) y AEY Professional (a medida, con licencia perpetua).">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/malecon.jpg">
 <link rel="icon" type="image/png" href="iconos/aey-64.png">
 <link rel="apple-touch-icon" href="iconos/aey-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/aey.css">
+<link rel="preload" href="fonts/Switzer-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 </head>
 <body class="p-index">
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="top float" id="top">
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="AEY Enterprise Solutions, inicio"><b>AEY</b><span>Enterprise Solutions</span></a>
-    <nav aria-label="Principal"><a href="#soluciones">Soluciones</a><a href="professional.html">Professional</a><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="#contacto">Contacto</a><a class="btn btn-hot" href="https://wa.me/593995370855?text=Hola%20AEY%2C%20quiero%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Cotizar</a></nav>
+    <a class="marca" href="index.html" aria-label="AEY Enterprise Solutions, inicio"><b>AEY</b><span>Enterprise Solutions</span></a>
+    <nav aria-label="Principal"><a href="#series">Series</a><a href="home.html">Home</a><a href="professional.html">Professional</a><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a></nav>
+    <a class="btn" href="https://wa.me/593995370855?text=Hola%20AEY%2C%20quiero%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Cotizar</a>
   </div>
 </header>
-<nav class="island" aria-label="Menú"><a href="#soluciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Soluciones</span></a><a href="professional.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>Professional</span></a><a href="precios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Precios</span></a><a href="nosotros.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Nosotros</span></a><a href="#contacto" class="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span>Contacto</span></a></nav>
+<nav class="isla" aria-label="Menú"><a href="#series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Series</span></a><a href="home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/></svg><span>Home</span></a><a href="professional.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>Professional</span></a><a href="precios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Precios</span></a><a href="nosotros.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Nosotros</span></a><a class="wa" href="https://wa.me/593995370855" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span>WhatsApp</span></a></nav>
 <main id="main">
-<section class="hero">
+<section class="apertura" aria-label="Engineering Business Success.">
+  <div class="luz" aria-hidden="true"></div>
+  <h1>Engineering<br>Business Success.</h1>
+  <button class="pausa" type="button" aria-label="Pausar la animación" aria-pressed="false"><span></span></button>
+  <a class="bajar" href="#series" aria-label="Bajar a las series">↓</a>
+</section>
+
+<section class="series-full" id="series" aria-label="Las dos series de AEY">
+  <a class="mitad home" href="home.html">
+    <p class="tag">Serie Home · suscripción</p>
+    <h2>El terno hecho.</h2>
+    <p class="mitad-txt">Go, Stock y Corporate vienen listos. Les ajustamos las mangas y el ancho, y arrancan en días.</p>
+    <span class="serie-logos"><span class="plogo go"><b>AEY</b>Go</span><span class="plogo stock"><b>AEY</b>Stock</span><span class="plogo corporate"><b>AEY</b>Corporate</span></span>
+    <span class="flecha">Ver la serie Home</span>
+  </a>
+  <a class="mitad pro grano" href="professional.html">
+    <p class="tag claro">Serie Professional · licencia</p>
+    <h2>El sastre.</h2>
+    <p class="mitad-txt">Stock, Corporate o un software a medida, con su logo, sus colores y sus funciones. Licencia perpetua, sin suscripción.</p>
+    <span class="serie-logos"><span class="plogo professional claro"><b>AEY</b>Professional</span></span>
+    <span class="flecha">Conocer Professional</span>
+  </a>
+</section>
+
+<section class="manifiesto" aria-label="Quiénes somos">
+  <div class="wrap"><p class="revela"><span style="--i:0">Su</span> <span style="--i:1">empresa</span> <span style="--i:2">no</span> <span style="--i:3">necesita</span> <span style="--i:4">que</span> <span style="--i:5">alguien</span> <span style="--i:6">lo</span> <span style="--i:7">haga</span> <span style="--i:8">todo.</span> <span style="--i:9">Necesita</span> <span style="--i:10">que</span> <span style="--i:11">todo</span> <span style="--i:12">funcione</span> <span style="--i:13">como</span> <span style="--i:14">un</span> <span style="--i:15">mismo</span> <span style="--i:16">sistema:</span> <span style="--i:17">procesos</span> <span style="--i:18">definidos,</span> <span style="--i:19">responsables</span> <span style="--i:20">claros</span> <span style="--i:21">y</span> <span style="--i:22">espacio</span> <span style="--i:23">para</span> <span style="--i:24">crecer.</span></p></div>
+</section>
+
+<section class="sec terno" aria-labelledby="h-plat">
   <div class="wrap">
-    <div class="hero-txt">
-    <p class="tag">Engineering Business Success.</p>
-    <h1>Somos sus aliados para la gestión de su <span class="sticker">negocio.</span></h1>
-    <p>Sistemas que ordenan su inventario, su empresa y sus ventas. Hechos en Guayaquil para crecer con usted.</p>
-    <div class="acts">
-      <a class="btn btn-white" href="#soluciones">Ver soluciones</a>
-      <a class="btn btn-turq" href="https://wa.me/593995370855?text=Hola%20AEY%2C%20quiero%20agendar%20una%20demostraci%C3%B3n." target="_blank" rel="noopener">Agendar una demostración</a>
-    </div>
-    </div>
-    <div class="hero-vis">
-      <figure class="phone ph1"><img src="img/sistema/corp-portada.jpg" alt="AEY Corporate en el celular: ventas del mes y mensaje de Gerencia" width="780" height="1688" loading="lazy"></figure>
-      <figure class="phone ph2"><img src="img/sistema/stock-inicio.jpg" alt="AEY Stock en el celular: valor en bodega y productos por atender" width="780" height="1688" loading="lazy"></figure>
-      <span class="stk hv-sello"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
-  <defs><path id="ruedo" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/></defs>
-  <circle cx="100" cy="100" r="96" fill="#fff"/>
-  <circle cx="100" cy="100" r="88" fill="#0e2552"/>
-  <text font-family="Switzer, Poppins, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="1.2" fill="#5cdee5"><textPath href="#ruedo">HECHO EN GUAYAQUIL ✦ HECHO EN GUAYAQUIL ✦</textPath></text>
-  <path d="M100 66c2.6 19 13.6 30 34 34-20.4 4-31.4 15-34 34-2.6-19-13.6-30-34-34 20.4-4 31.4-15 34-34Z" fill="#fff"/>
-</svg>
-</span><img class="stk hv-band" src="stickers/bandera-guayaquil.svg" alt="" width="160" height="160" loading="lazy"><img class="stk hv-graf" src="stickers/grafica.svg" alt="" width="160" height="160" loading="lazy">
-    </div>
+    <div class="titulo"><p class="tag ">Serie Home · suscripción</p><h2 id="h-plat">El terno hecho. <span class="gris">Listo para usar, ajustado a usted.</span></h2></div>
+    <div class="prods"><a class="prod stock rise" href="stock.html">
+        <div class="prod-vis"><figure class="phone "><img src="img/sistema/stock-inicio.jpg" alt="AEY Stock en el celular: valor en bodega y productos por atender" width="780" height="1688" loading="lazy"></figure><img class="charm" src="charms/stock.svg" alt="" width="140" height="145" loading="lazy"></div>
+        <div class="prod-txt"><span class="plogo stock"><b>AEY</b>Stock</span><h3>Cada unidad, en su lugar.</h3><p>Inventario, ingresos, despachos, kárdex, compras y caducidades por sede.</p><span class="prod-pie"><b>$49 al mes</b><span class="flecha">Conocer</span></span></div>
+      </a><a class="prod corporate rise" href="corporate.html">
+        <div class="prod-vis"><figure class="phone "><img src="img/sistema/corp-portada.jpg" alt="AEY Corporate en el celular: ventas del mes y mensaje de Gerencia" width="780" height="1688" loading="lazy"></figure><img class="charm" src="charms/corporate.svg" alt="" width="140" height="145" loading="lazy"></div>
+        <div class="prod-txt"><span class="plogo corporate"><b>AEY</b>Corporate</span><h3>La empresa, en orden.</h3><p>Intranet por cargo, documentos y manuales, mensajes de Gerencia con confirmación de lectura, finanzas, cierres y pendientes.</p><span class="prod-pie"><b>desde $29 al mes</b><span class="flecha">Conocer</span></span></div>
+      </a><a class="prod go rise" href="go.html">
+        <div class="prod-vis"><figure class="phone "><img src="img/sistema/go-main.jpg" alt="AEY Go en el celular: la caja del día" width="780" height="1688" loading="lazy"></figure><img class="charm" src="charms/go.svg" alt="" width="140" height="145" loading="lazy"></div>
+        <div class="prod-txt"><span class="plogo go"><b>AEY</b>Go</span><h3>Lo simple, bien hecho.</h3><p>Ventas y stock desde el celular para la economía popular y solidaria, tiendas y emprendimientos.</p><span class="prod-pie"><b>$19 al mes</b><span class="flecha">Conocer</span></span></div>
+      </a></div>
   </div>
 </section>
 
-<section class="manifesto">
-  <div class="wrap rise">
-    <ul class="dolores" aria-label="Lo que resolvemos">
-      <li class="d1"><i class="s"></i><b>Inventario en hojas sueltas</b><span>Nadie sabe cuánto hay ni dónde está.</span></li>
-      <li class="d2"><i class="c"></i><b>Comunicados que nadie leyó</b><span>Gerencia escribe y no sabe quién se enteró.</span></li>
-      <li class="d3"><i class="s"></i><b>Productos que vencen en bodega</b><span>El aviso llega cuando ya no hay remedio.</span></li>
-      <li class="d4"><i class="g"></i><b>La caja que no cuadra</b><span>Ventas anotadas en un cuaderno, al final del día.</span></li>
-    </ul>
-    <p class="kicker">Quiénes somos</p>
-    <h2>Ordenamos.<br>Medimos.<br>Anticipamos.<em>Crecemos con usted.</em></h2>
-    <p>Sistemas de gestión para empresas, emprendimientos y la economía popular y solidaria. AEY es The Business Engineering Company: ingeniería aplicada a que su negocio funcione.</p>
-  </div>
-</section>
-
-<section class="section soft" id="soluciones">
+<section class="pantallas grano" aria-label="AEY Professional en uso">
   <div class="wrap">
-    <p class="kicker">Soluciones</p>
-    <h2>Una familia, tres soluciones</h2>
-    <div class="chips" role="group" aria-label="Filtrar soluciones">
-      <button class="chip" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-      <button class="chip" type="button" data-filtro="empresas" aria-pressed="false">Empresas</button>
-      <button class="chip" type="button" data-filtro="emprendimientos" aria-pressed="false">Emprendimientos</button>
-    </div>
-    <div class="cards">
-      <article class="card stock rise" data-tipo="empresas">
-        <div class="ph"><span class="badge">Más vendido</span><img src="img/bodega.jpg" alt="" loading="lazy" width="732" height="460"><img class="stk en-card" src="stickers/caja-stock.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="in">
-          <h3>AEY Stock</h3>
-          <p class="lema">«Cada unidad, en su lugar.»</p>
-          <p>Inventario, ingresos, despachos, kárdex, compras y caducidades por sede.</p>
-          <a class="btn btn-white" href="stock.html">Quiero ordenar mi inventario</a>
-        </div>
-      </article>
-      <article class="card corp rise" data-tipo="empresas">
-        <div class="ph"><span class="badge">Para gerencia</span><img src="img/oficina.jpg" alt="" loading="lazy" width="732" height="460"><img class="stk en-card" src="stickers/organigrama-corporate.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="in">
-          <h3>AEY Corporate</h3>
-          <p class="lema">«La empresa, en orden.»</p>
-          <p>Intranet por cargo, documentos y manuales, mensajes de Gerencia con confirmación de lectura, finanzas, cierres y pendientes.</p>
-          <a class="btn btn-white" href="corporate.html">Quiero mi intranet</a>
-        </div>
-      </article>
-      <article class="card lite rise" data-tipo="emprendimientos">
-        <div class="ph"><span class="badge">Para la EPS</span><img src="img/tienda.jpg" alt="" loading="lazy" width="732" height="460"><img class="stk en-card" src="stickers/celular-go.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="in">
-          <h3>AEY Go</h3>
-          <p class="lema">«Lo simple, bien hecho.»</p>
-          <p>Ventas y stock desde el celular para la economía popular y solidaria, tiendas y emprendimientos.</p>
-          <a class="btn btn-navy" href="go.html">Empezar con Go</a>
-        </div>
-      </article>
-    </div>
+    <div class="pant-txt rise"><h2>Una sola intranet. <span class="gris">Cada cargo ve lo suyo.</span></h2><p>AEY Professional reúne inventario, administración, órdenes y documentos en un solo lugar, con la marca de su empresa.</p><a class="btn claro" href="professional.html">Conocer AEY Professional</a></div>
+    <div class="rise"><div class="mock rise"><figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>intranet.suempresa · inicio</span></div><img src="img/sistema/pro-escritorio.jpg" alt="AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención" width="2880" height="1720" loading="lazy"></figure><figure class="phone "><img src="img/sistema/pro-inicio.jpg" alt="AEY Professional en el celular: ventas del mes y avisos de todos los sistemas" width="780" height="1688" loading="lazy"></figure></div></div>
   </div>
 </section>
 
-<section class="section" id="como">
+<section class="sec" id="servicios">
   <div class="wrap">
-    <div class="how-head">
-      <div><p class="kicker">Cómo trabajamos</p><h2><span class="sticker">Tres pasos</span> para empezar bien.<img class="stk dest-h2" src="stickers/destello.svg" alt="" width="160" height="160" loading="lazy"></h2></div>
-      <img src="img/oficina.jpg" alt="Equipo reunido revisando documentos" loading="lazy" width="1600" height="900">
-    </div>
-    <div class="steps">
-      <div class="step rise"><div class="n">1</div><h3>Conversamos</h3><p>Entendemos su operación: qué vende, cómo lo almacena y dónde pierde tiempo.</p></div>
-      <div class="step rise"><div class="n">2</div><h3>Implementamos</h3><p>Configuramos el sistema, cargamos sus datos y capacitamos a su equipo.</p></div>
-      <div class="step rise"><div class="n">3</div><h3>Lo acompañamos</h3><p>Soporte por WhatsApp y correo, y actualizaciones del sistema.</p></div>
-    </div>
-    <p class="note">Su información vive en la cuenta de Google de su empresa. Sus datos son suyos.</p>
-  </div>
-</section>
-
-<section class="section pro-band" id="professional">
-  <div class="wrap">
-    <div class="pro-txt">
-      <p class="kicker">AEY Professional</p>
-      <h2>Toda su empresa, <em>en una sola intranet.</em></h2>
-      <p>Stock y Corporate conectados: lo que entra a bodega llega a Administración, Gerencia ve las cifras del día y cada cargo trabaja en lo suyo. Y si su empresa necesita algo que no está en la línea AEY, lo diseñamos solo para usted.</p>
-      <div class="acts"><a class="btn btn-turq" href="professional.html">Conocer AEY Professional</a><a class="btn btn-ghost" href="precios.html#licencia">Sistemas a medida</a></div>
-    </div>
-    <div class="mock rise"><figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>intranet.aey · portada</span></div><img src="img/sistema/corp-escritorio.jpg" alt="Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia y cierres por revisar" width="2880" height="1680" loading="lazy"></figure><figure class="phone "><img src="img/sistema/stock-inicio.jpg" alt="AEY Stock en el celular: valor en bodega y productos por atender" width="780" height="1688" loading="lazy"></figure></div>
-  </div>
-</section>
-
-<section class="section" id="pantallas">
-  <div class="wrap">
-    <p class="kicker">Así se ve</p>
-    <h2>Pantallas claras, <span class="marcado">en el celular<img class="stk ronda" src="stickers/circulo.svg" alt="" width="160" height="160" loading="lazy"></span> y en la computadora</h2>
-    <p class="lead">Lo que necesita a la vista, botones que dicen lo que hacen y cada cifra con su fecha. Datos de ejemplo.</p>
-  </div>
-  <div class="galeria" tabindex="0" role="region" aria-label="Pantallas de los sistemas AEY, desplazable">
-    <figure><figure class="phone "><img src="img/sistema/stock-inicio.jpg" alt="AEY Stock: inicio con el valor en bodega" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Stock</b>Valor en bodega y lo que hay que atender</figcaption></figure><figure><figure class="phone "><img src="img/sistema/stock-producto.jpg" alt="AEY Stock: producto con su nivel y su kárdex" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Stock</b>Cada producto con su kárdex</figcaption></figure><figure><figure class="phone "><img src="img/sistema/stock-listo.jpg" alt="AEY Stock: despacho registrado con su comprobante" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Stock</b>Despacho registrado, con comprobante</figcaption></figure><figure><figure class="phone "><img src="img/sistema/corp-portada.jpg" alt="AEY Corporate: portada con ventas del mes y mensaje de Gerencia" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Corporate</b>La portada de Gerencia</figcaption></figure><figure><figure class="phone "><img src="img/sistema/corp-mensaje.jpg" alt="AEY Corporate: mensaje de Gerencia con botón Enterado" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Corporate</b>Mensajes con «Enterado»</figcaption></figure><figure><figure class="phone "><img src="img/sistema/corp-cierre.jpg" alt="AEY Corporate: cierre diario por forma de pago" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Corporate</b>Cierre diario, por forma de pago</figcaption></figure><figure><figure class="phone "><img src="img/sistema/go-main.jpg" alt="AEY Go: inicio con la venta del día" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Go</b>La caja del día en el celular</figcaption></figure><figure><figure class="phone "><img src="img/sistema/go-vender.jpg" alt="AEY Go: nueva venta" width="780" height="1688" loading="lazy"></figure><figcaption><b>AEY Go</b>Vender en segundos</figcaption></figure>
-  </div>
-</section>
-
-<section class="section soft" id="precios">
-  <div class="wrap">
-    <p class="kicker">Precios</p>
-    <h2>Precios <span class="marcado">claros<img class="stk ronda" src="stickers/circulo.svg" alt="" width="160" height="160" loading="lazy"></span></h2>
-    <p class="lead">Use AEY tal como está, con una suscripción mensual y una implementación que arranca baja. O pida un sistema diseñado para su empresa, con licencia perpetua.</p>
-    <div class="prices cuatro">
-      <article class="price lite rise">
-        <div class="head">Go<img class="stk en-head" src="stickers/celular-go.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="body">
-          <p class="from">Para empezar</p>
-          <p class="amt">$19</p><p class="per">al mes</p>
-          <p class="det">Sin costo de implementación. Se activa en minutos.</p>
-          <a class="btn btn-navy" href="go.html">Empezar con Go</a>
-        </div>
-      </article><article class="price stock rise">
-        <div class="head">Stock<img class="stk en-head" src="stickers/caja-stock.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="body">
-          <p class="from">Desde</p>
-          <p class="amt">$89</p><p class="per">al mes por sede</p>
-          <p class="det">+ implementación desde $100.</p>
-          <a class="btn btn-navy" href="https://wa.me/593995370855?text=Hola%20AEY%2C%20quiero%20cotizar%20AEY%20Stock." target="_blank" rel="noopener">Cotizar Stock</a>
-        </div>
-      </article><article class="price corp rise">
-        <div class="head">Corporate<img class="stk en-head" src="stickers/organigrama-corporate.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="body">
-          <p class="from">Desde</p>
-          <p class="amt">$249</p><p class="per">al mes</p>
-          <p class="det">+ implementación desde $200.</p>
-          <a class="btn btn-navy" href="https://wa.me/593995370855?text=Hola%20AEY%2C%20quiero%20cotizar%20AEY%20Corporate." target="_blank" rel="noopener">Cotizar Corporate</a>
-        </div>
-      </article><article class="price pro rise">
-        <div class="head">Professional<img class="stk en-head" src="stickers/grafica.svg" alt="" width="160" height="160" loading="lazy"></div>
-        <div class="body">
-          <p class="from">Desde</p>
-          <p class="amt">$299</p><p class="per">al mes</p>
-          <p class="det">Stock y Corporate conectados en una intranet. + implementación desde $200.</p>
-          <a class="btn btn-navy" href="professional.html">Conocer Professional</a>
-        </div>
-      </article>
-    </div>
-    <a class="medida rise" href="precios.html#licencia"><span><b>¿Quiere un sistema hecho para su empresa?</b> Lo diseñamos con usted: horas de trabajo, un costo de arranque y una licencia perpetua. Sin mensualidad, solo mantenimiento.</span><span class="btn btn-turq">Ver tarifas a medida</span></a>
-    <p class="fine">Precios en dólares de los Estados Unidos de América, más impuestos de ley. Detalle completo en <a href="precios.html">Precios</a>.</p>
-  </div>
-</section>
-
-<section class="section" id="nosotros">
-  <div class="wrap quien">
-    <img src="img/christian.jpg" alt="Christian Sandoval Alvarado, fundador de AEY" width="720" height="720" loading="lazy">
-    <div>
-      <p class="kicker">Nosotros</p>
-      <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
-      <p class="firma"><b>Christian Sandoval Alvarado</b> · Fundador de AEY</p>
-      <a class="btn btn-navy" href="nosotros.html">Conozca AEY</a>
+    <div class="titulo"><p class="tag ">Qué hacemos</p><h2>Todo lo que su gestión necesita. <span class="gris">De un sistema listo a uno hecho para usted.</span></h2></div>
+    <div class="tres">
+      <div class="panel  rise"><h3>Sistemas listos</h3><span class="num">01</span><p>Inventario, intranet y ventas desde el celular, por suscripción: la serie Home.</p></div>
+      <div class="panel  rise"><h3>Sistemas a medida</h3><span class="num">02</span><p>Stock, Corporate o software nuevo, con su marca y sus reglas: la serie Professional.</p></div>
+      <div class="panel  rise"><h3>Implementación</h3><span class="num">03</span><p>Procesos definidos y responsables claros: configuramos, cargamos sus datos y dejamos a su equipo trabajando.</p></div>
+      <div class="panel  rise"><h3>Capacitación</h3><span class="num">04</span><p>Sesiones para que cada cargo use lo suyo con confianza.</p></div>
+      <div class="panel  rise"><h3>Acompañamiento</h3><span class="num">05</span><p>Soporte por WhatsApp, con nombre y apellido.</p></div>
+      <div class="panel  rise"><h3>Cifras con su periodo</h3><span class="num">06</span><p>Cada número dice qué mide, de qué fecha a qué fecha y de dónde sale.</p></div>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contacto">
+<section class="sec" id="nosotros">
+  <div class="wrap cita rise">
+    <p class="tag ">Fundador</p>
+    <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
+    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval Alvarado</b>Fundador de AEY</span></p>
+    <a class="btn borde" href="nosotros.html">Conozca AEY</a>
+  </div>
+</section>
+
+<section class="sec contacto gris-fondo" id="contacto">
   <div class="wrap">
     <div>
-      <h2>Hablemos de su negocio.</h2><img class="stk flecha-form" src="stickers/flecha.svg" alt="" width="160" height="160" loading="lazy">
-      <p class="sub">¿Listo para experimentar la diferencia?</p>
-      <div class="acts">
-        <a class="btn btn-wa" href="https://wa.me/593995370855" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Escribir por WhatsApp</a>
-        <a class="btn btn-turq" href="https://wa.me/593995370855?text=Hola%20AEY%2C%20quiero%20agendar%20una%20demostraci%C3%B3n." target="_blank" rel="noopener">Agendar una demostración</a>
-      </div>
+      <p class="tag ">Contacto</p>
+      <h2>Hablemos de su negocio. <span class="gris">Le respondemos por WhatsApp, con un número y no con un folleto.</span></h2>
+      <div class="acts"><a class="btn " href="https://wa.me/593995370855" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Escribir por WhatsApp</a></div>
     </div>
     <form class="lead" novalidate>
-      <img class="stk orden-form" src="stickers/en-orden.svg" alt="" width="160" height="160" loading="lazy">
       <h3>Le escribimos nosotros</h3>
       <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
       <label>Empresa o negocio<input name="empresa" autocomplete="organization" maxlength="100"></label>
       <label>WhatsApp o correo<input name="contacto" autocomplete="tel" required maxlength="100" inputmode="text"></label>
-      <label>¿Qué le interesa?<select name="solucion"><option>AEY Stock</option><option>AEY Corporate</option><option>AEY Go</option><option>AEY Professional</option><option>Un sistema a medida</option><option>Aún no sé</option></select></label>
+      <label>¿Qué le interesa?<select name="solucion"><option>AEY Go</option><option>AEY Stock</option><option>AEY Corporate</option><option>AEY Professional</option><option>Aún no sé</option></select></label>
       <label>Cuéntenos de su negocio<textarea name="mensaje" maxlength="1000"></textarea></label>
       <input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-navy" type="submit">Enviar mis datos</button>
+      <button class="btn" type="submit">Enviar mis datos</button>
       <p class="ok" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 </main>
-<footer class="foot">
+<footer class="pie">
   <div class="wrap">
-    <nav class="links" aria-label="Pie">
-      <a href="#soluciones">Soluciones</a><a href="stock.html">AEY Stock</a><a href="corporate.html">AEY Corporate</a><a href="go.html">AEY Go</a><a href="professional.html">AEY Professional</a><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="#contacto">Contacto</a>
-    </nav>
-    <div class="mid">
-      <a class="mark" href="#top" aria-label="AEY, inicio"><img class="sq" src="logos/aey-icono-azul.png" alt="" width="448" height="446"><span class="txt">The<br>Business<br>Engineering<br>Company.</span></a>
-      <p class="who"><b>AEY Enterprise Management Solutions</b>The Business Engineering Company · Guayaquil</p>
-      <div class="tel">
-        <a href="https://wa.me/593995370855" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>099 537 0855</a>
-        <a href="tel:+593995370855"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>Llamar</a>
+    <div class="pie-a">
+      <div class="firma-aey"><img src="logos/aey-icono-azul.png" alt="AEY" width="448" height="446" loading="lazy"><p>The<br>Business<br>Engineering<br>Company.</p></div>
+      <div class="pie-id">
+        <p class="pie-lema"><b>AEY Enterprise Management Solutions</b>Engineering Business Success.</p>
+        <div class="pie-tel"><a href="https://wa.me/593995370855" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>099 537 0855</a><a href="tel:+593995370855"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>Llamar</a></div>
       </div>
     </div>
-    <p class="legal">© 2026 Christian N. Sandoval Alvarado, con el nombre comercial AEY Enterprise Management Solutions.</p>
+    <nav class="pie-links" aria-label="Pie">
+      <div><b>Serie Home</b><a href="home.html">La serie</a><a href="go.html">AEY Go</a><a href="stock.html">AEY Stock</a><a href="corporate.html">AEY Corporate</a></div>
+      <div><b>Serie Professional</b><a href="professional.html">AEY Professional</a><a href="precios.html#licencia">Licencia y proyecto</a></div>
+      <div><b>AEY</b><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a></div>
+    </nav>
+    <p class="legal">© 2026 Christian N. Sandoval Alvarado, con el nombre comercial AEY Enterprise Management Solutions · Guayaquil.</p>
   </div>
 </footer>
 <script src="js/aey.js" defer></script>
