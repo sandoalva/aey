@@ -138,30 +138,52 @@ PARA_CORP = [("Lite", "El negocio con su primer equipo: un local, el dueño y ha
              ("Pro", "La empresa con áreas y sucursales: hasta 3 sedes y 15 personas que se coordinan."),
              ("Frontier", "El grupo de empresas: muchas sedes, directorio y control de cada movimiento.")]
 FUNC_CORP = [
-    ("Lo de todos los días", [
-        ("Portada por cargo", "S", "S", "S"),
+    ("Comunicación y documentos", [
+        ("Portada por cargo, con fotos de la empresa", "S", "S", "S"),
+        ("Mensajes de Gerencia con «Enterado», por cargo y con archivos", "S", "S", "S"),
+        ("Manuales y documentos por cargo, siempre la versión vigente", "S", "S", "S"),
+        ("Directorio de la empresa", "S", "S", "S"),
+        ("Memorandos y cartas numerados, con firma interna", "", "S", "S"),
+        ("Organigrama y mapas de procesos", "", "S", "S"),
+        ("Control de documentos: versiones, aprobación y difusión con acta", "", "", "S")]),
+    ("Caja y finanzas", [
         ("Cierre diario por forma de pago", "1 caja", "Por sede", "Por sede y empresa"),
-        ("Pendientes con semáforo y recordatorios", "S", "S", "S"),
-        ("Documentos y manuales, siempre la versión vigente", "S", "S", "S"),
-        ("Mensajes de Gerencia con «Enterado»", "S", "S", "S"),
+        ("Caja chica y vales", "S", "S", "S"),
+        ("Facturas por pagar, con el XML del SRI", "S", "S", "S"),
+        ("Cuentas por cobrar: antigüedad y gestiones", "S", "S", "S"),
+        ("Calendario de obligaciones: impuestos, IESS, permisos y seguros", "S", "S", "S"),
         ("Finanzas del mes: ventas, gastos, por cobrar y por pagar", "S", "S", "S"),
-        ("Personal: fichas, contratos y vencimientos", "S", "S", "S"),
-        ("Imprimibles en PDF", "S", "Con su logo", "Con su logo")]),
-    ("Para crecer", [
+        ("Comprobantes de egreso e impresión de cheques", "", "S", "S"),
+        ("Crédito con proveedores: cupo y vencimientos", "", "S", "S"),
+        ("Contratos con clientes y su vigencia", "", "S", "S"),
+        ("Análisis financiero: punto de equilibrio, liquidez y flujo de caja", "", "S", "S"),
+        ("Control del gasto por cuenta", "", "S", "S"),
+        ("Activos de la empresa: custodio, mantenimiento y etiquetas", "", "S", "S")]),
+    ("Personal", [
+        ("Fichas y documentos del personal, con vencimientos", "S", "S", "S"),
+        ("Nómina y roles de pago", "S", "S", "S"),
+        ("Asistencia: atrasos, faltas, vacaciones y horas extra", "", "S", "S"),
+        ("Solicitudes del personal: vacaciones y permisos", "", "S", "S")]),
+    ("Gestión y control", [
+        ("Pendientes con semáforo y recordatorios", "S", "S", "S"),
+        ("Imprimibles en PDF", "S", "Con su logo", "Con su logo"),
         ("Cargos y permisos", "3 cargos", "Los que necesite", "Con organigrama"),
         ("Sedes", "1", "Hasta 3, comparadas", "Según uso"),
         ("Aprobaciones de cierres, gastos y compras", "", "Un nivel", "Varios niveles"),
         ("Tablero de tareas por proyecto", "", "S", "S"),
         ("Metas e indicadores por sede", "", "S", "S"),
-        ("Solicitudes del personal: vacaciones y permisos", "", "S", "S"),
-        ("Conexión con AEY Stock", "", "S", "S"),
-        ("Exportar a Excel y Google Sheets", "", "S", "S")]),
-    ("Para grupos", [
-        ("Varias empresas y consolidado del grupo", "", "", "S"),
-        ("Registro de auditoría: quién hizo qué y cuándo", "", "", "S"),
-        ("Informes para el directorio", "", "", "S"),
-        ("Conexión con otros sistemas", "", "", "S")]),
-    ("Servicio", [
+        ("Reporte semanal para la dirección, por correo", "", "S", "S"),
+        ("Encuesta de clientes: de dónde llegan", "", "S", "S"),
+        ("Mejora continua: quejas, hallazgos y acciones", "", "", "S"),
+        ("Registro de auditoría: quién hizo qué y cuándo", "", "", "S")]),
+    ("Accionistas y grupo", [
+        ("Accionistas: participaciones, juntas, actas y dividendos", "", "S", "S"),
+        ("Informes para accionistas y directorio", "", "", "S"),
+        ("Varias empresas y consolidado del grupo", "", "", "S")]),
+    ("Conexiones y servicio", [
+        ("Conexión con AEY Stock, con una sola cuenta", "", "S", "S"),
+        ("Importar ventas desde Excel y exportar a Google Sheets", "", "S", "S"),
+        ("Conexión con otros sistemas", "", "", "S"),
         ("Usuarios", "5", "15", "Según uso"),
         ("Soporte", "WhatsApp, horario laboral", "Prioritario", "Responsable asignado")])]
 
