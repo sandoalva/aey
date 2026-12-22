@@ -126,12 +126,12 @@ GALERIA = [
 PRECIOS = {
     "go": ("Go", "lite", "celular-go", "Llega en Q2 2027", "$19", "al mes", "Al lanzamiento: dos meses de prueba, sin costo de implementación.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Go.")),
     "stock": ("Stock", "stock", "caja-stock", "Próximamente · Plan Base", "$49", "al mes", "1 sede y hasta 300 productos. + implementación $100.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Stock.")),
-    "corporate": ("Corporate", "corp", "organigrama-corporate", "Próximamente", "", "", "Accesos por cargo, documentos, mensajes de Gerencia, cierres y pendientes. Precio al lanzamiento.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Corporate.")),
+    "corporate": ("Corporate", "corp", "organigrama-corporate", "ERP corporativo", "Próximamente", "precio al lanzamiento", "Accesos por cargo, documentos, mensajes de Gerencia, cierres y pendientes.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Corporate.")),
     "professional": ("Professional", "pro", "grafica", "Próximamente · licencia perpetua", "$3.500", "pago único o en cuotas", "+ arranque desde $250 y horas a $35. Sin suscripción.", "Conocer Professional", "professional.html"),
 }
 
 # Planes de Corporate (brief): nombre, mensualidad, implementación, alcance.
-# shortcut: por ahora no se muestran en el sitio (Corporate va como «próximamente»); para mostrarlos, volver a llamar planes_corp() en linea().
+# Mientras Corporate esté «próximamente», la web muestra planes y funciones sin montos.
 PLANES_CORP = [("Lite", "$29", "$100", "5 usuarios · 1 sede"), ("Pro", "$79", "$200", "15 usuarios · 3 sedes"), ("Frontier", "desde $149", "desde $350", "Según su empresa")]
 # Para quién es cada plan de Corporate y qué incluye (S = incluido, "" = no incluido; otro texto = alcance)
 PARA_CORP = [("Lite", "El negocio con su primer equipo: un local, el dueño y hasta 4 personas."),
@@ -195,12 +195,12 @@ def celda_corp(v):
 
 
 def planes_corp():
-    cards = "".join(panel(plogo_plan("corporate", n, n == "Pro"), para, f'<p class="monto">{m}<small>al mes · implementación {i}</small></p>', "plan")
-                    for (n, para), (_, m, i, _) in zip(PARA_CORP, PLANES_CORP))
+    cards = "".join(panel(plogo_plan("corporate", n, n == "Pro"), para, f'<p class="alcance">{a}</p>', "plan")
+                    for (n, para), (_, _, _, a) in zip(PARA_CORP, PLANES_CORP))
     filas = "".join(f'<tr class="grupo"><th scope="rowgroup" colspan="4">{g}</th></tr>'
                     + "".join(f'<tr><th scope="row">{f}</th>{celda_corp(a)}{celda_corp(b)}{celda_corp(c)}</tr>' for f, a, b, c in fs)
                     for g, fs in FUNC_CORP)
-    return f'''<div class="titulo planes-t">{tag('Planes')}<h2>Tres niveles. <span class="gris">Cada uno, para un tamaño de empresa.</span></h2></div>
+    return f'''<div class="titulo planes-t">{tag('Planes')}<h2>Tres planes. <span class="gris">Cada uno, para un tamaño de empresa.</span></h2></div>
     <div class="tres">{cards}</div>
     <div class="tabla funciones rise"><table>
       <caption>Qué incluye cada plan de AEY Corporate</caption>
@@ -330,7 +330,7 @@ def precio_card(k):
     head, clase, _, desde, monto, per, det, boton, href = PRECIOS[k]
     return f'''<article class="precio {clase} rise">
       {plogo(k, k == "professional")}
-      <p class="desde">{desde}</p>{f'<p class="monto">{monto}<small>{per}</small></p>' if monto else ""}
+      <p class="desde">{desde}</p><p class="monto">{monto}<small>{per}</small></p>
       <p class="det">{det}</p>
       {btn(boton, href, "claro" if k == "professional" else "")}
     </article>'''
@@ -512,10 +512,8 @@ def home():
 # AEY Go lleva su propio tema (el de la app): celular en la portada y un charm por función.
 GO_LADO = f'<div class="go-lado">{telefono("go-main", "AEY Go en el celular: la caja del día con lo vendido hoy")}{charm("go", "charm c1")}{charm("stock", "charm c2")}{charm("encebollado", "charm c3")}{charm("billete", "charm c4")}</div>'
 GO_ICONOS = ["recibo", "stock", "campana", "billete", "camion", "go"]
-# AEY Corporate lleva el tema sobrio de su app: portada navy con el motivo de planos y paneles numerados.
-CORP_LADO = '<div class="planos izq" aria-hidden="true"><i></i><i></i><i></i></div><div class="planos der" aria-hidden="true"><i></i><i></i><i></i></div>'
 CORP_TITULO = f'<div class="titulo corp-t">{tag("Qué hace")}<h2>Seis funciones. <span class="gris">Una sola empresa, en orden.</span></h2></div>'
-LADO = {"go": GO_LADO, "corporate": CORP_LADO}
+LADO = {"go": GO_LADO}
 
 
 def extra_panel(clave, i):
@@ -527,7 +525,7 @@ def extra_panel(clave, i):
 def linea(clave):
     l = LINEAS[clave]
     otras = [k for k in LINEAS if k != clave]
-    cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema'], '', l['sub'],
+    cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema_html'] if clave == "corporate" else l['lema'], '', l['sub'],
                  btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
                  LADO.get(clave, ""))}
 <section class="sec">
@@ -535,6 +533,7 @@ def linea(clave):
     <div class="vitrina {clave} rise">{maqueta(*l['capturas'])}{charm(clave)}</div>
     {CORP_TITULO if clave == "corporate" else ""}
     <div class="tres">{''.join(panel(t, d, extra_panel(clave, i)) for i, (t, d) in enumerate(l['feats']))}</div>
+    {planes_corp() if clave == "corporate" else ""}
     {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], wa(l['precio_msg']))}
     {faq(l['faq'])}
     <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{k}.html">{plogo(k)}</a>' for k in otras)}<a href="professional.html">{plogo('professional')}</a></div>
