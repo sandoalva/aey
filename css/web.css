@@ -663,13 +663,11 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .p-stock .panel .num::after { content: "."; color: var(--c-naranja); -webkit-text-fill-color: var(--c-naranja); }
 @media (min-width: 961px) { .p-stock .tres.planes-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; } }
 .p-stock .a-medida { max-width: 760px; margin: 18px auto 0; text-align: center; }
-.precio.stock .monto { font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; color: #34497A; }
+.precio.stock .monto, .precio.corp .monto { font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; color: #34497A; }
 /* Logo con plan: «AEY Corporate lite», el plan en la misma línea. Solo el plan destacado (tarjeta oscura) lleva el plan en color; los demás, en navy */
 .plogo.plan i { font-style: normal; }
 .plogo.plan.claro b { background: none; color: #fff; } .plogo.plan.claro > span { color: #fff; }
 .plogo.plan.claro i { -webkit-background-clip: text; background-clip: text; color: transparent; background-image: linear-gradient(90deg, #5DE0E6, #6FAEFF); }
 .plogo.stock.plan.claro i { background-image: var(--g-stock); }
 /* Precio sin monto: «Próximamente» toma el lugar del número */
-.precio.corp .monto { font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; background: var(--g-corp); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
-.precio.corp .monto small { -webkit-text-fill-color: var(--suave); }
 @media (max-width: 600px) { .p-corporate .funciones tbody th[scope="row"] { min-width: 150px; } .p-corporate .funciones th, .p-corporate .funciones td { padding-inline: 8px; font-size: 14px; } }
