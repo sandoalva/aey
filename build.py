@@ -36,9 +36,9 @@ LINEAS = {
                          ("Caducidades", "Avisos antes de que un lote venza."),
                          ("Informes", "Consumo, rotación y valor de bodega, siempre con su periodo.")],
                   precio="$49 al mes",
-                  precio_det="Plan Base: 1 sede y hasta 300 productos. Implementación $100. ¿Lo quiere a la medida de su empresa? Eso es la serie Professional.",
+                  precio_det="Próximamente. Plan Base: 1 sede y hasta 300 productos. Implementación $100. ¿Lo quiere a la medida de su empresa? Eso es la serie Professional.",
                   capturas=("stock-escritorio", "Pantalla de AEY Stock en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "stock.aey · inicio", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender"),
-                  precio_cta="Cotizar AEY Stock", precio_msg="Hola AEY, quiero cotizar AEY Stock.",
+                  precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Stock.",
                   faq=[("¿Sirve si tengo varias sedes?", "El plan Base cubre una sede y hasta 300 productos. Si su operación tiene varias sedes y bodegas, se arma a su medida en la serie Professional."),
                        ("¿Puedo cargar lo que ya tengo en Excel?", "Sí. En la implementación cargamos sus productos y existencias. Si los datos están muy desordenados, la migración se cotiza aparte."),
                        ("¿Qué pasa con mis datos?", "Viven en la cuenta de Google de su empresa. Son suyos, aunque deje de usar el sistema.")]),
@@ -54,9 +54,9 @@ LINEAS = {
                              ("Pendientes", "Con semáforo, para que nada quede olvidado."),
                              ("A su medida", "Áreas, cargos y permisos los ajusta su empresa.")],
                       precio="Desde $29 al mes",
-                      precio_det="Lite $29: 5 usuarios y 1 sede. Pro $79: 15 usuarios y 3 sedes. Frontier desde $149. Implementación desde $100.",
+                      precio_det="Próximamente. Lite $29: 5 usuarios y 1 sede. Pro $79: 15 usuarios y 3 sedes. Frontier desde $149. Implementación desde $100.",
                       capturas=("corp-escritorio", "Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia, pendientes y cierres por revisar", "corporate.aey · portada", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia"),
-                      precio_cta="Cotizar AEY Corporate", precio_msg="Hola AEY, quiero cotizar AEY Corporate.",
+                      precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Corporate.",
                       faq=[("¿Cuántos usuarios incluye?", "Lite incluye 5 usuarios y Pro, 15. Para más, Frontier se arma según su empresa. Cada cargo tiene sus pestañas y permisos."),
                            ("¿Se conecta con AEY Stock?", "Sí. Las compras y facturas de bodega pasan a Administración para su seguimiento y pago."),
                            ("¿Reemplaza a mi sistema contable?", "No. Corporate ordena la gestión interna y da seguimiento; la facturación electrónica y la contabilidad oficial siguen en su sistema actual.")]),
@@ -64,16 +64,16 @@ LINEAS = {
                  lema="Lo simple, bien hecho.", lema_html="Lo simple, <em>bien hecho.</em>",
                  corto="Ventas y stock desde el celular para la economía popular y solidaria, tiendas y emprendimientos.",
                  sub="Ventas y stock desde el celular para tiendas, emprendimientos y la economía popular y solidaria.",
-                 cta="Empezar con Go", cta_msg="Hola AEY, quiero empezar con AEY Go.",
+                 cta="Avíseme cuando salga", cta_msg="Hola AEY, quiero saber cuándo sale AEY Go.",
                  feats=[("Vender en segundos", "Registre cada venta desde el celular."),
                         ("Stock al día", "Se descuenta solo con cada venta."),
                         ("Por reponer", "Le avisa qué se está acabando."),
                         ("Caja del día", "Cuánto vendió hoy, sin sumar a mano."),
                         ("Compras", "Anote lo que compra y a quién."),
                         ("Hecho para el celular", "Sin computadora ni instalaciones.")],
-                 precio="$19 al mes", precio_det="Dos meses de prueba, sin costo de implementación · se activa en minutos.",
+                 precio="$19 al mes", precio_det="Llega en el segundo trimestre de 2027. Al lanzamiento: dos meses de prueba, sin costo de implementación.",
                  capturas=("go-escritorio", "AEY Go en la computadora: productos a la izquierda y la venta por cobrar a la derecha", "go.aey · vender", "go-vender", "AEY Go en el celular: nueva venta con productos y botón Cobrar"),
-                 precio_cta="Empezar con Go", precio_msg="Hola AEY, quiero empezar con AEY Go ($19 al mes).",
+                 precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Go.",
                  faq=[("¿Necesito computadora?", "No. AEY Go funciona en el celular; si tiene computadora, también la puede usar."),
                       ("¿Hay contrato de permanencia?", "No. Se paga mes a mes y puede dejarlo cuando quiera."),
                       ("¿Y si mi negocio crece?", "Pasa a AEY Stock con sus datos, sin empezar de cero.")]),
@@ -124,10 +124,10 @@ GALERIA = [
 
 # Serie Home, por suscripción, y la entrada a Professional. (cabecera, clase, sticker, desde, monto, periodo, detalle, botón, enlace)
 PRECIOS = {
-    "go": ("Go", "lite", "celular-go", "Para empezar", "$19", "al mes", "Dos meses de prueba. Sin costo de implementación.", "Empezar con Go", "go.html"),
-    "stock": ("Stock", "stock", "caja-stock", "Plan Base", "$49", "al mes", "1 sede y hasta 300 productos. + implementación $100.", "Cotizar Stock", wa("Hola AEY, quiero cotizar AEY Stock.")),
-    "corporate": ("Corporate", "corp", "organigrama-corporate", "Desde", "$29", "al mes", "Lite $29 · Pro $79 · Frontier desde $149. + implementación desde $100.", "Cotizar Corporate", wa("Hola AEY, quiero cotizar AEY Corporate.")),
-    "professional": ("Professional", "pro", "grafica", "Licencia perpetua", "$3.500", "pago único o en cuotas", "+ arranque desde $250 y horas a $35. Sin suscripción.", "Conocer Professional", "professional.html"),
+    "go": ("Go", "lite", "celular-go", "Llega en Q2 2027", "$19", "al mes", "Al lanzamiento: dos meses de prueba, sin costo de implementación.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Go.")),
+    "stock": ("Stock", "stock", "caja-stock", "Próximamente · Plan Base", "$49", "al mes", "1 sede y hasta 300 productos. + implementación $100.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Stock.")),
+    "corporate": ("Corporate", "corp", "organigrama-corporate", "Próximamente · desde", "$29", "al mes", "Lite $29 · Pro $79 · Frontier desde $149. + implementación desde $100.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Corporate.")),
+    "professional": ("Professional", "pro", "grafica", "Próximamente · licencia perpetua", "$3.500", "pago único o en cuotas", "+ arranque desde $250 y horas a $35. Sin suscripción.", "Conocer Professional", "professional.html"),
 }
 
 # Planes de Corporate (brief): nombre, mensualidad, implementación, alcance
@@ -411,8 +411,8 @@ def inicio():
 def home():
     tarjetas = tarjetas_home()
     cuerpo = f'''{encabezado(tag('Serie Home · suscripción'), 'El terno hecho.', 'Listo para usar, ajustado a usted.',
-                 'Go, Stock y Corporate vienen listos. Le ajustamos las mangas y el ancho: configuramos, cargamos sus datos y le enseñamos a usarlo. Arranca en días.',
-                 btn('Cotizar', wa('Hola AEY, quiero cotizar un sistema de la serie Home.')) + btn('Ver precios', '#precios', 'borde'))}
+                 'Go, Stock y Corporate vienen listos. Le ajustamos las mangas y el ancho: configuramos, cargamos sus datos y le enseñamos a usarlo. AEY Go llega en el segundo trimestre de 2027; Stock y Corporate, próximamente.',
+                 btn('Avíseme cuando salgan', wa('Hola AEY, quiero saber cuándo salen los sistemas de la serie Home.')) + btn('Ver precios', '#precios', 'borde'))}
 <section class="sec">
   <div class="wrap">
     <div class="prods">{tarjetas}</div>
@@ -433,7 +433,7 @@ def home():
 def linea(clave):
     l = LINEAS[clave]
     otras = [k for k in LINEAS if k != clave]
-    cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · Serie Home</p>', l['lema'], '', l['sub'],
+    cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema'], '', l['sub'],
                  btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'))}
 <section class="sec">
   <div class="wrap">
@@ -491,7 +491,7 @@ def precios():
                  ("¿Los precios incluyen impuestos?", "No. Son más impuestos de ley.")]
     planes = "".join(f'<tr><th scope="row">{n}</th><td>{m}</td><td>{i}</td><td>{a}</td></tr>' for n, m, i, a in PLANES_CORP)
     cuerpo = f'''{encabezado(tag('Precios'), 'Tarifas claras.', 'Lo que ve es lo que paga.',
-                 'Dos series que no se mezclan. Home es un terno hecho, por suscripción. Professional es ir al sastre: un proyecto con licencia perpetua.',
+                 'Dos series que no se mezclan. Home es un terno hecho, por suscripción. Professional es ir al sastre: un proyecto con licencia perpetua. AEY Go llega en el segundo trimestre de 2027; el resto, próximamente.',
                  btn('Serie Home', '#suscripcion') + btn('Serie Professional', '#licencia', 'borde'))}
 <section class="sec" id="suscripcion">
   <div class="wrap">
