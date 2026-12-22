@@ -37,7 +37,7 @@ LINEAS = {
                          ("Informes", "Valor de bodega, rotación, sin movimiento y por vencer, siempre con su periodo.")],
                   precio="Próximamente",
                   precio_det="Estamos terminando AEY Stock. Escríbanos y le avisamos por WhatsApp apenas esté listo.",
-                  capturas=("stock-escritorio", "Pantalla de AEY Stock en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "stock.aey · inicio", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender"),
+                  capturas=("stock-escritorio", "Pantalla de AEY Stock en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender"),
                   precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Stock.",
                   faq=[("¿Sirve si tengo varias sedes?", "Sí. El plan Base ordena una sede; el plan Pro maneja varias, cada una con sus bodegas y el total de la empresa."),
                        ("¿Puedo cargar lo que ya tengo en Excel?", "Sí. En la implementación cargamos sus productos y existencias. Si los datos están muy desordenados, la migración se cotiza aparte."),
@@ -55,7 +55,7 @@ LINEAS = {
                              ("A su medida", "Áreas, cargos y permisos los ajusta su empresa.")],
                       precio="Próximamente",
                       precio_det="Estamos terminando AEY Corporate. Escríbanos y le avisamos por WhatsApp apenas esté listo.",
-                      capturas=("corp-escritorio", "Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia, pendientes y cierres por revisar", "corporate.aey · portada", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia"),
+                      capturas=("corp-escritorio", "Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia, pendientes y cierres por revisar", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia"),
                       precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Corporate.",
                       faq=[("¿Cuándo sale?", "Próximamente. Escríbanos por WhatsApp y le avisamos apenas esté listo."),
                            ("¿Se conecta con AEY Stock?", "Sí. Las compras y facturas de bodega pasan a Administración para su seguimiento y pago."),
@@ -72,28 +72,38 @@ LINEAS = {
                         ("Compras", "Anote lo que compra y a quién."),
                         ("Hecho para el celular", "Sin computadora ni instalaciones.")],
                  precio="$19 al mes", precio_det="Llega en el segundo trimestre de 2027. Al lanzamiento: dos meses de prueba, sin costo de implementación.",
-                 capturas=("go-escritorio", "AEY Go en la computadora: productos a la izquierda y la venta por cobrar a la derecha", "go.aey · vender", "go-vender", "AEY Go en el celular: nueva venta con productos y botón Cobrar"),
+                 capturas=("go-escritorio", "AEY Go en la computadora: productos a la izquierda y la venta por cobrar a la derecha", "go-vender", "AEY Go en el celular: nueva venta con productos y botón Cobrar"),
                  precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Go.",
                  faq=[("¿Necesito computadora?", "No. AEY Go funciona en el celular; si tiene computadora, también la puede usar."),
                       ("¿Hay contrato de permanencia?", "No. Se paga mes a mes y puede dejarlo cuando quiera."),
                       ("¿Y si mi negocio crece?", "Pasa a AEY Stock con sus datos, sin empezar de cero.")]),
 }
 
-# Capturas reales de los sistemas (img/sistema/, renderizadas desde el canvas de diseño)
-TAM = {"stock-escritorio": (2880, 1640), "corp-escritorio": (2880, 1440), "go-escritorio": (2880, 1540), "pro-escritorio": (2880, 1720)}
+# Equipos: mockups de Canva con la captura ya puesta, fondo transparente (img/equipos/).
+# Tamaños de cada tipo de render (ancho, alto) para reservar espacio y evitar saltos.
+TAM = {"laptop": (1400, 1389), "monitor": (1400, 1368), "tel": (620, 1267), "tel-angulo": (800, 997)}
+SISTEMA = {"stock-inicio": "stock", "stock-escritorio": "stock", "corp-portada": "corp", "corp-escritorio": "corp",
+           "go-main": "go", "go-vender": "go", "go-escritorio": "go", "pro-inicio": "pro", "pro-escritorio": "pro"}
+EQUIPO = {"corp-escritorio": "monitor", "pro-escritorio": "monitor"}  # el resto, portátil
 
 
-def telefono(img, alt, clase=""):
-    return f'<figure class="phone {clase}"><img src="img/sistema/{img}.jpg" alt="{alt}" width="780" height="1688" loading="lazy"></figure>'
+def _equipo(clase, archivo, tipo, alt):
+    w, h = TAM[tipo]
+    return f'<figure class="{clase}"><img src="img/equipos/{archivo}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
 
 
-def navegador(img, alt, url):
-    w, h = TAM[img]
-    return f'<figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{url}</span></div><img src="img/sistema/{img}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
+def telefono(img, alt, clase="", tipo="tel"):
+    """iPhone con la captura del sistema (de frente, o inclinado en las maquetas)."""
+    return _equipo(f"phone {tipo} {clase}".strip(), f"{SISTEMA[img]}-{tipo}", tipo, alt)
 
 
-def maqueta(esc, alt_esc, url, tel, alt_tel):
-    return f'<div class="mock rise">{navegador(esc, alt_esc, url)}{telefono(tel, alt_tel)}</div>'
+def computadora(img, alt):
+    tipo = EQUIPO.get(img, "laptop")
+    return _equipo(f"equipo {tipo}", f"{SISTEMA[img]}-{tipo}", tipo, alt)
+
+
+def maqueta(esc, alt_esc, tel, alt_tel):
+    return f'<div class="mock rise">{computadora(esc, alt_esc)}{telefono(tel, alt_tel, tipo="tel-angulo")}</div>'
 
 
 def charm(nombre, clase="charm"):
@@ -465,7 +475,7 @@ def inicio():
 <section class="pantallas grano" aria-label="AEY Professional en uso">
   <div class="wrap">
     <div class="pant-txt rise"><h2>Una sola intranet. <span class="gris">Cada cargo ve lo suyo.</span></h2><p>AEY Professional reúne inventario, administración, órdenes y documentos en un solo lugar, con la marca de su empresa.</p>{btn('Conocer AEY Professional', 'professional.html', 'claro')}</div>
-    <div class="rise">{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención", "intranet.suempresa · inicio", "pro-inicio", "AEY Professional en el celular: ventas del mes y avisos de todos los sistemas")}</div>
+    <div class="rise">{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención", "pro-inicio", "AEY Professional en el celular: ventas del mes y avisos de todos los sistemas")}</div>
   </div>
 </section>
 
@@ -583,7 +593,7 @@ def professional():
                  btn('Conversar sobre mi proyecto', wa('Hola AEY, quiero conversar sobre un proyecto AEY Professional.')) + btn('Cómo se paga', '#paga', 'borde'))}
 <section class="sec">
   <div class="wrap">
-    <div class="vitrina professional rise">{charm("professional")}{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención", "intranet.suempresa · inicio", "pro-inicio", "AEY Professional en el celular: ventas del mes y avisos de todos los sistemas")}</div>
+    <div class="vitrina professional rise">{charm("professional")}{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención", "pro-inicio", "AEY Professional en el celular: ventas del mes y avisos de todos los sistemas")}</div>
     <div class="titulo">{tag('Qué hacemos')}<h2>Partimos de lo que AEY ya sabe hacer. <span class="gris">Y lo llevamos a su forma de trabajar.</span></h2></div>
     <div class="tres">{''.join(panel(t, d) for t, d in ofrece)}</div>
   </div>
