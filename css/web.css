@@ -501,3 +501,14 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 /* Sin espacio muerto: la tarjeta mide lo que mide su texto */
 .panel { min-height: 0; padding: 28px 30px; gap: 8px; }
 @media (max-width: 760px) { .panel { padding: 24px; } }
+
+/* AEY Go, primer lanzamiento (Q2 2027): bloque centrado tras la apertura */
+.go-llega { padding: 120px 0 0; text-align: center; background: linear-gradient(180deg, #F3FAEC 0%, #fff 70%); overflow: hidden; }
+.go-cuando { margin: 0 0 18px; font-size: 15px; font-weight: 500; color: #3D7A1C; letter-spacing: .01em; }
+.go-llega h2 .plogo { font-size: clamp(44px, 7vw, 88px); }
+.go-lema { margin: 10px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
+.go-txt { margin: 14px auto 0; max-width: 34ch; color: var(--gris); }
+.go-llega .acts { justify-content: center; margin-top: 28px; }
+.go-tel { display: flex; justify-content: center; margin-top: 56px; }
+.go-tel > * { width: min(300px, 70vw); }
+.go-resto { margin: 0; padding: 40px 0 56px; font-size: 15px; color: var(--gris); }

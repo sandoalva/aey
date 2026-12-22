@@ -288,9 +288,9 @@ def encabezado(etiqueta, h1, gris, sub, acciones, lado=""):
 
 def tarjetas_home():
     L = LINEAS
-    home = [("stock", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender", "$49 al mes"),
-            ("corporate", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia", "desde $29 al mes"),
-            ("go", "go-main", "AEY Go en el celular: la caja del día", "$19 al mes")]
+    home = [("stock", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender", "Próximamente"),
+            ("corporate", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia", "Próximamente"),
+            ("go", "go-main", "AEY Go en el celular: la caja del día", "Llega en Q2 2027")]
     return "".join(f'''<a class="prod {k} rise" href="{k}.html">
         <div class="prod-vis">{telefono(img, alt)}{charm(k)}</div>
         <div class="prod-txt">{plogo(k)}<h3>{L[k]['lema']}</h3><p>{L[k]['corto']}</p><span class="prod-pie"><b>{precio}</b><span class="flecha">Conocer</span></span></div>
@@ -316,6 +316,18 @@ def inicio():
   <h1>Engineering<br>Business Success.</h1>
   <button class="pausa" type="button" aria-label="Pausar la animación" aria-pressed="false"><span></span></button>
   <a class="bajar" href="#series" aria-label="Bajar a las series">↓</a>
+</section>
+
+<section class="go-llega" aria-labelledby="h-go">
+  <div class="wrap">
+    <p class="go-cuando">Llega en el segundo trimestre de 2027</p>
+    <h2 id="h-go">{plogo('go')}</h2>
+    <p class="go-lema">Lo simple, bien hecho.</p>
+    <p class="go-txt">Ventas y stock de su tienda, desde el celular. Nuestro primer lanzamiento.</p>
+    <div class="acts">{btn('Conocer AEY Go', 'go.html', '')}{btn('Avíseme cuando salga', wa('Hola AEY, quiero saber cuándo sale AEY Go.'), 'borde')}</div>
+    <div class="go-tel">{telefono('go-main', 'AEY Go en el celular: la caja del día')}</div>
+    <p class="go-resto">AEY Stock, AEY Corporate y AEY Professional: próximamente.</p>
+  </div>
 </section>
 
 <section class="series-full" id="series" aria-label="Las dos series de AEY">
