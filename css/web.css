@@ -512,3 +512,51 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .go-tel { display: flex; justify-content: center; margin-top: 56px; }
 .go-tel > * { width: min(300px, 70vw); }
 .go-resto { margin: 0; padding: 40px 0 56px; font-size: 15px; color: var(--gris); }
+
+/* AEY Go: la página toma el tema de la app (crema, verde oscuro y lima); cabecera y pie siguen siendo AEY */
+.p-go { --go-tinta: #0E3B2E; --go-lima: #89D957; --go-crema: #F5F9EE; background: var(--go-crema); }
+.p-go main h1, .p-go main h2, .p-go main h3 { color: var(--go-tinta); }
+.p-go main .gris { color: #6E8A74; }
+.p-go .cabeza { background: radial-gradient(50% 70% at 85% 40%, #D7F2BB, rgba(215,242,187,0) 70%); padding-bottom: 40px; }
+.p-go .cabeza .sub { color: #2C4A3D; }
+.p-go .cabeza .tag { background: #fff; }
+.p-go main .btn { background: var(--go-tinta); color: #fff; }
+.p-go main .btn:hover { background: #072419; }
+.p-go main .btn.borde { background: transparent; color: var(--go-tinta); box-shadow: inset 0 0 0 1.5px #B9D9A0; }
+.p-go main .btn.claro { background: var(--go-lima); color: var(--go-tinta); }
+.p-go .cabeza { text-align: center; background: radial-gradient(45% 55% at 50% 78%, #D7F2BB, rgba(215,242,187,0) 72%); }
+.p-go .cabeza-dos { grid-template-columns: 1fr; gap: 48px; justify-items: center; }
+.p-go .cabeza h1 { font-weight: 700; letter-spacing: -0.05em; margin-inline: auto; }
+.p-go .cabeza .tag { align-self: center; }
+.p-go .cabeza .sub { margin-inline: auto; max-width: 640px; }
+.p-go .cabeza .acts { justify-content: center; }
+.p-go main .btn { font-weight: 600; }
+.p-go main h2 { font-weight: 700; } .p-go main h3 { font-weight: 600; }
+.go-lado { position: relative; padding: 10px 120px 0; }
+.go-lado .phone { width: 280px; background: #0E1A1A; box-shadow: 0 40px 70px -24px rgba(14,59,46,.45); }
+.go-lado .charm { width: 100px; }
+.go-lado .c1 { left: 10px; right: auto; top: 40px; rotate: -12deg; }
+.go-lado .c2 { right: 10px; left: auto; top: 40px; rotate: 12deg; }
+.go-lado .c3 { left: 0; right: auto; top: auto; bottom: 60px; rotate: -8deg; width: 112px; }
+.go-lado .c4 { right: 0; left: auto; top: auto; bottom: 60px; rotate: 8deg; width: 112px; }
+.p-go .vitrina.go { background: linear-gradient(160deg, #DDF5C4, #F5F9EE 75%); }
+.p-go .vitrina .phone { background: #0E1A1A; }
+.p-go .panel { background: #fff; position: relative; }
+@media (min-width: 961px) { .p-go .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.p-go .panel .ico { position: static; order: -1; width: 64px; rotate: -6deg; margin: -6px 0 14px -4px; }
+.p-go .panel:hover .ico { rotate: 4deg; }
+.p-go .panel p { color: #55665D; }
+.p-go .banda { background: radial-gradient(60% 160% at 92% 0%, #2E7A1E, rgba(46,122,30,0) 70%), var(--go-tinta); }
+.p-go .banda b { color: #B9E58E; font-weight: 700; }
+.p-go .banda span { color: rgba(255,255,255,.75); }
+.p-go .faq details { border-color: #DCE8D0; }
+.p-go .faq summary::after { color: #2E7A1E; font-weight: 600; }
+.p-go .otras a { background: #fff; }
+@media (max-width: 960px) {
+  .p-go .cabeza-dos { grid-template-columns: 1fr; }
+  .p-go .cabeza-dos > div { order: 0; }
+  .go-lado { order: 1; padding: 10px 70px 0; }
+  .go-lado .phone { width: 220px; }
+  .go-lado .charm { width: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .p-go .panel .ico { transition: none; } }

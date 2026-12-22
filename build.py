@@ -80,7 +80,7 @@ LINEAS = {
 }
 
 # Capturas reales de los sistemas (img/sistema/, renderizadas desde el canvas de diseño)
-TAM = {"stock-escritorio": (2880, 1640), "corp-escritorio": (2880, 1680), "go-escritorio": (2880, 1340), "pro-escritorio": (2880, 1720)}
+TAM = {"stock-escritorio": (2880, 1640), "corp-escritorio": (2880, 1680), "go-escritorio": (2880, 1540), "pro-escritorio": (2880, 1720)}
 
 
 def telefono(img, alt, clase=""):
@@ -430,15 +430,21 @@ def home():
 
 
 # ---------- Productos de la serie Home ----------
+# AEY Go lleva su propio tema (el de la app): celular en la portada y un charm por función.
+GO_LADO = f'<div class="go-lado">{telefono("go-main", "AEY Go en el celular: la caja del día con lo vendido hoy")}{charm("go", "charm c1")}{charm("stock", "charm c2")}{charm("encebollado", "charm c3")}{charm("billete", "charm c4")}</div>'
+GO_ICONOS = ["recibo", "stock", "campana", "billete", "camion", "go"]
+
+
 def linea(clave):
     l = LINEAS[clave]
     otras = [k for k in LINEAS if k != clave]
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema'], '', l['sub'],
-                 btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'))}
+                 btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
+                 GO_LADO if clave == "go" else "")}
 <section class="sec">
   <div class="wrap">
     <div class="vitrina {clave} rise">{maqueta(*l['capturas'])}{charm(clave)}</div>
-    <div class="tres">{''.join(panel(t, d) for t, d in l['feats'])}</div>
+    <div class="tres">{''.join(panel(t, d, charm(GO_ICONOS[i], 'ico') if clave == "go" else "") for i, (t, d) in enumerate(l['feats']))}</div>
     {banda(l['precio'], l['precio_det'] + ' Más impuestos de ley.', l['precio_cta'], wa(l['precio_msg']))}
     {faq(l['faq'])}
     <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{k}.html">{plogo(k)}</a>' for k in otras)}<a href="professional.html">{plogo('professional')}</a></div>
