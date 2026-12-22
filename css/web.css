@@ -610,10 +610,65 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
   .p-corporate .vitrina.corporate { margin-top: -100px; }
   .p-corporate .corp-t, .p-corporate .planes-t { margin-top: 60px; }
 }
-/* Logo con plan: el nombre del plan va justo debajo del nombre del producto */
-.plogo.plan > span { display: inline-flex; flex-direction: column; }
-.plogo.plan i { font-style: normal; line-height: 1.05; background: var(--g-corp); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.plogo.plan.claro b, .plogo.plan.claro i { background: none; color: #fff; }
+/* AEY Stock: la misma estructura que Corporate, en azul pizarra; el naranja de Stock solo como acento pequeño (nunca en degradados con azul) */
+.p-stock { --c-tinta: #0B1630; --c-azul: #34497A; --c-naranja: #F2763A; --c-grad: linear-gradient(100deg, #5D74AE 0%, #4A5F95 45%, #34497A 100%); background: #F4F5F7; }
+.p-stock main h1, .p-stock main h2, .p-stock main h3 { color: var(--c-tinta); }
+.p-stock main h2 { font-weight: 700; } .p-stock main h3 { font-weight: 600; }
+.p-stock main .gris { color: #8796AE; }
+.p-stock .cabeza { text-align: center; padding: 112px 0 220px; background: radial-gradient(55% 60% at 50% 100%, rgba(52,73,122,.16), rgba(52,73,122,0) 70%), radial-gradient(30% 45% at 12% 8%, rgba(150,168,214,.22), rgba(150,168,214,0) 70%), radial-gradient(30% 45% at 88% 8%, rgba(150,168,214,.22), rgba(150,168,214,0) 70%), linear-gradient(180deg, #FFFFFF 0%, #ECEEF3 100%); }
+.p-stock .cabeza .wrap { display: flex; flex-direction: column; align-items: center; }
+.p-stock .cabeza .tag { align-self: center; background: #fff; box-shadow: inset 0 0 0 1px #DCE4EF; }
+.p-stock .cabeza h1 { font-weight: 700; font-size: clamp(48px, 8vw, 112px); letter-spacing: -0.055em; margin-inline: auto; }
+.p-stock .cabeza h1 em { font-style: normal; background: var(--c-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+.p-stock .cabeza .sub { margin-inline: auto; max-width: 640px; color: #4A5A74; }
+.p-stock .cabeza .acts { justify-content: center; }
+.p-stock .btn { background: linear-gradient(135deg, #0B1630 0%, #34497A 100%); color: #fff; font-weight: 600; }
+.p-stock .btn:hover { filter: brightness(1.12); }
+.p-stock .btn.borde { background: #fff; color: var(--c-tinta); box-shadow: inset 0 0 0 1.5px #D5DEEA; }
+.p-stock .btn.claro { background: #fff; color: var(--c-tinta); }
+.p-stock .cabeza + .sec { padding-top: 0; }
+.p-stock .vitrina.stock { margin-top: -150px; background: radial-gradient(50% 70% at 85% 0%, rgba(150,168,214,.35), rgba(150,168,214,0) 70%), linear-gradient(160deg, #0B1630 0%, #364B7E 60%, #34497A 100%); box-shadow: 0 50px 90px -45px rgba(11,22,48,.55); }
+.p-stock .vitrina .phone { background: #0B1830; }
+.p-stock .corp-t, .p-stock .planes-t { text-align: center; margin: 96px auto 36px; display: flex; flex-direction: column; align-items: center; }
+.p-stock .corp-t .tag, .p-stock .planes-t .tag { align-self: center; background: #fff; box-shadow: inset 0 0 0 1px #DCE4EF; }
+.p-stock .panel { background: #fff; border-radius: 22px; box-shadow: inset 0 0 0 1px #E3E9F1, 0 18px 40px -32px rgba(11,22,48,.35); }
+.p-stock .panel .num { font-weight: 800; background: var(--c-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p-stock .panel p { color: #5B6770; }
+@media (min-width: 961px) { .p-stock .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Planes sin montos: el alcance hace de cifra */
+.p-stock .panel.plan h3 { font-size: 22px; margin-bottom: 6px; }
+.p-stock .panel.plan .alcance { order: 9; margin-top: 14px; padding-top: 16px; border-top: 1px solid #E3E9F1; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--c-tinta); }
+.p-stock .panel.plan:nth-child(2) { background: radial-gradient(60% 80% at 100% 0%, rgba(150,168,214,.4), rgba(150,168,214,0) 70%), linear-gradient(155deg, #0B1630 0%, #34497A 100%); box-shadow: 0 30px 60px -30px rgba(52,73,122,.7); }
+.p-stock .panel.plan:nth-child(2) h3, .p-stock .panel.plan:nth-child(2) p, .p-stock .panel.plan:nth-child(2) .alcance { color: #fff; }
+.p-stock .panel.plan:nth-child(2) p { color: #CDD5E6; }
+.p-stock .panel.plan:nth-child(2) .alcance { border-color: rgba(255,255,255,.18); }
+.p-stock .funciones { margin-top: 28px; }
+.p-stock .funciones th[scope="col"]:not(:first-child), .p-stock .funciones td { text-align: center; }
+.p-stock .funciones thead th { color: var(--c-tinta); font-weight: 700; }
+.p-stock .funciones tbody th[scope="row"] { font-weight: 400; width: 42%; min-width: 220px; }
+.p-stock .funciones .grupo th { padding-top: 22px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-azul); background: #F1F3F7; }
+.p-stock .funciones .si { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #E6EAF3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334497A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; vertical-align: middle; }
+.p-stock .funciones .no { color: #B7C2CF; }
+.p-stock .banda { background: radial-gradient(55% 160% at 92% 0%, rgba(150,168,214,.4), rgba(150,168,214,0) 70%), linear-gradient(135deg, #0B1630 0%, #364B7E 100%); }
+.p-stock .banda b { color: #fff; font-weight: 700; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.04em; }
+.p-stock .faq details { border-color: #DCE4EE; }
+.p-stock .faq summary::after { color: var(--c-azul); font-weight: 600; }
+.p-stock .otras a { background: #fff; }
+@media (max-width: 960px) {
+  .p-stock .cabeza { padding: 64px 0 150px; }
+  .p-stock .vitrina.stock { margin-top: -100px; }
+  .p-stock .corp-t, .p-stock .planes-t { margin-top: 60px; }
+}
+.p-stock .cabeza .tag::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-naranja); }
+.p-stock .panel .num::after { content: "."; color: var(--c-naranja); -webkit-text-fill-color: var(--c-naranja); }
+@media (min-width: 961px) { .p-stock .tres.planes-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; } }
+.p-stock .a-medida { max-width: 760px; margin: 18px auto 0; text-align: center; }
+.precio.stock .monto { font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; color: #34497A; }
+/* Logo con plan: «AEY Corporate lite», el plan en la misma línea. Solo el plan destacado (tarjeta oscura) lleva el plan en color; los demás, en navy */
+.plogo.plan i { font-style: normal; }
+.plogo.plan.claro b { background: none; color: #fff; } .plogo.plan.claro > span { color: #fff; }
+.plogo.plan.claro i { -webkit-background-clip: text; background-clip: text; color: transparent; background-image: linear-gradient(90deg, #5DE0E6, #6FAEFF); }
+.plogo.stock.plan.claro i { background-image: var(--g-stock); }
 /* Precio sin monto: «Próximamente» toma el lugar del número */
 .precio.corp .monto { font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; background: var(--g-corp); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
 .precio.corp .monto small { -webkit-text-fill-color: var(--suave); }

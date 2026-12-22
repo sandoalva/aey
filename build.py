@@ -29,17 +29,17 @@ LINEAS = {
                   corto="Inventario, ingresos, despachos, kárdex, compras y caducidades por sede.",
                   sub="Inventario por sede para laboratorios, clínicas, distribuidoras y bodegas. Sepa qué tiene, qué falta y qué vence, sin hojas sueltas.",
                   cta="Quiero ordenar mi inventario", cta_msg="Hola AEY, quiero ordenar mi inventario con AEY Stock.",
-                  feats=[("Stock por sede", "Existencias y mínimos de cada bodega, en un vistazo."),
-                         ("Ingresos y despachos", "Cada movimiento queda registrado: qué, quién y cuándo."),
-                         ("Kárdex", "El historial completo de cada producto y lote."),
-                         ("Compras", "Pedidos según lo que de verdad se consume."),
-                         ("Caducidades", "Avisos antes de que un lote venza."),
-                         ("Informes", "Consumo, rotación y valor de bodega, siempre con su periodo.")],
-                  precio="$49 al mes",
-                  precio_det="Próximamente. Plan Base: 1 sede y hasta 300 productos. Implementación $100. ¿Lo quiere a la medida de su empresa? Eso es la serie Professional.",
+                  feats=[("Stock por bodega, percha y piso", "Cada producto con sus lotes y su estado: disponible, por agotarse o agotado."),
+                         ("Semáforo de caducidad", "Al despachar sale primero lo que vence antes."),
+                         ("Kárdex de cada producto", "Entrada, salida, saldo y quién lo hizo. En Excel y PDF."),
+                         ("Despachos con comprobante", "A cada área o punto de venta, en tránsito hasta que lo reciben."),
+                         ("Reponer", "Mínimos calculados con el consumo real y prioridad A, B y C."),
+                         ("Informes", "Valor de bodega, rotación, sin movimiento y por vencer, siempre con su periodo.")],
+                  precio="Próximamente",
+                  precio_det="Estamos terminando AEY Stock. Escríbanos y le avisamos por WhatsApp apenas esté listo.",
                   capturas=("stock-escritorio", "Pantalla de AEY Stock en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "stock.aey · inicio", "stock-inicio", "AEY Stock en el celular: valor en bodega y productos por atender"),
                   precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Stock.",
-                  faq=[("¿Sirve si tengo varias sedes?", "El plan Base cubre una sede y hasta 300 productos. Si su operación tiene varias sedes y bodegas, se arma a su medida en la serie Professional."),
+                  faq=[("¿Sirve si tengo varias sedes?", "Sí. El plan Base ordena una sede; el plan Pro maneja varias, cada una con sus bodegas y el total de la empresa."),
                        ("¿Puedo cargar lo que ya tengo en Excel?", "Sí. En la implementación cargamos sus productos y existencias. Si los datos están muy desordenados, la migración se cotiza aparte."),
                        ("¿Qué pasa con mis datos?", "Viven en la cuenta de Google de su empresa. Son suyos, aunque deje de usar el sistema.")]),
     "corporate": dict(nombre="AEY Corporate", clase="corp", foto="oficina", badge="Para gerencia",
@@ -125,7 +125,7 @@ GALERIA = [
 # Serie Home, por suscripción, y la entrada a Professional. (cabecera, clase, sticker, desde, monto, periodo, detalle, botón, enlace)
 PRECIOS = {
     "go": ("Go", "lite", "celular-go", "Llega en Q2 2027", "$19", "al mes", "Al lanzamiento: dos meses de prueba, sin costo de implementación.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Go.")),
-    "stock": ("Stock", "stock", "caja-stock", "Próximamente · Plan Base", "$49", "al mes", "1 sede y hasta 300 productos. + implementación $100.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Stock.")),
+    "stock": ("Stock", "stock", "caja-stock", "Inventario por lotes", "Próximamente", "precio al lanzamiento", "Stock por bodega y percha, caducidades, kárdex, despachos y reposición.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Stock.")),
     "corporate": ("Corporate", "corp", "organigrama-corporate", "ERP corporativo", "Próximamente", "precio al lanzamiento", "Accesos por cargo, documentos, mensajes de Gerencia, cierres y pendientes.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Corporate.")),
     "professional": ("Professional", "pro", "grafica", "Próximamente · licencia perpetua", "$3.500", "pago único o en cuotas", "+ arranque desde $250 y horas a $35. Sin suscripción.", "Conocer Professional", "professional.html"),
 }
@@ -194,18 +194,42 @@ def celda_corp(v):
     return f'<td>{v}</td>' if v else '<td><span class="no" aria-hidden="true">—</span><span class="sr">No incluido</span></td>'
 
 
-def planes_corp():
-    cards = "".join(panel(plogo_plan("corporate", n, n == "Pro"), para, f'<p class="alcance">{a}</p>', "plan")
-                    for (n, para), (_, _, _, a) in zip(PARA_CORP, PLANES_CORP))
-    filas = "".join(f'<tr class="grupo"><th scope="rowgroup" colspan="4">{g}</th></tr>'
-                    + "".join(f'<tr><th scope="row">{f}</th>{celda_corp(a)}{celda_corp(b)}{celda_corp(c)}</tr>' for f, a, b, c in fs)
-                    for g, fs in FUNC_CORP)
-    return f'''<div class="titulo planes-t">{tag('Planes')}<h2>Tres planes. <span class="gris">Cada uno, para un tamaño de empresa.</span></h2></div>
-    <div class="tres">{cards}</div>
+# Planes de Stock (sin cifras en la web): plan, para quién, alcance
+PARA_STOCK = [("Base", "La bodega que quiere orden: lotes, caducidades, kárdex, despachos y reposición.", "1 sede · hasta 300 productos"),
+              ("Pro", "La operación que decide en equipo: suma S&OP, inspección de bodegas y proveedores ISO.", "Una o varias sedes")]
+FUNC_STOCK = [(g, [(f, "S", "S") for f in fs]) for g, fs in [
+    ("Inventario", ["Stock por bodega, percha y piso, con lotes", "Semáforo de caducidad: sale primero lo que vence antes", "Productos con o sin caducidad",
+                    "Kárdex de cada producto, en Excel y PDF", "Cuarentena de lotes vencidos o dañados", "Catálogo con SKU automático"]),
+    ("Movimientos", ["Ingresos por factura, guía o sin documento", "Recepción contra el pedido: aptas, dañadas y faltantes", "Despachos con comprobante y recepción",
+                     "Pedidos de las áreas", "Traslados, egresos y bajas", "Devoluciones a bodega"]),
+    ("Reposición y compras", ["Reponer: mínimos calculados con el consumo real", "Prioridad A, B y C", "Pedido de compra por proveedor, con seguimiento", "Proveedores"]),
+    ("Control e informes", ["Cuadre de bodega con aprobación", "Informes: valor, rotación, sin movimiento, consumo y por vencer", "Aviso diario por correo",
+                            "Cargos, permisos y registro de auditoría", "Celular y computadora", "Conexión con AEY Corporate"])]] + [
+    ("Solo en Pro", [(f, "", "S") for f in ["Deliberación S&OP, con acta en PDF", "Inspección de bodegas", "Matriz ISO 9001 de proveedores", "Varias sedes"]])]
+FUERA_STOCK = "Despacho fraccionado, aduana de retenidos, cadena de frío, autorizaciones de Dirección Técnica, consumo traducido a pruebas y membretes por documento"
+
+
+def planes(clave):
+    """Planes y tabla de funciones de un producto, sin montos mientras esté «próximamente»."""
+    if clave == "corporate":
+        tarjetas = [(n, para, a) for (n, para), (_, _, _, a) in zip(PARA_CORP, PLANES_CORP)]
+        h2, func, pie = 'Tres planes. <span class="gris">Cada uno, para un tamaño de empresa.</span>', FUNC_CORP, ""
+    else:
+        tarjetas, func = PARA_STOCK, FUNC_STOCK
+        h2 = 'Base o Pro. <span class="gris">Lo demás, a medida.</span>'
+        pie = f'<p class="fino a-medida"><b>A medida, en la serie Professional:</b> {FUERA_STOCK.lower()[0] + FUERA_STOCK[1:]}.</p>'
+    cols = [n for n, _, _ in tarjetas]
+    cards = "".join(panel(plogo_plan(clave, n, n == "Pro"), para, f'<p class="alcance">{a}</p>', "plan") for n, para, a in tarjetas)
+    filas = "".join(f'<tr class="grupo"><th scope="rowgroup" colspan="{len(cols) + 1}">{g}</th></tr>'
+                    + "".join(f'<tr><th scope="row">{f}</th>{"".join(celda_corp(v) for v in vals)}</tr>' for f, *vals in fs)
+                    for g, fs in func)
+    return f'''<div class="titulo planes-t">{tag('Planes')}<h2>{h2}</h2></div>
+    <div class="tres planes-{len(cols)}">{cards}</div>
     <div class="tabla funciones rise"><table>
-      <caption>Qué incluye cada plan de AEY Corporate</caption>
-      <thead><tr><th scope="col">Función</th><th scope="col">Lite</th><th scope="col">Pro</th><th scope="col">Frontier</th></tr></thead>
-      <tbody>{filas}</tbody></table></div>'''
+      <caption>Qué incluye cada plan de {LINEAS[clave]['nombre']}</caption>
+      <thead><tr><th scope="col">Función</th>{"".join(f'<th scope="col">{c}</th>' for c in cols)}</tr></thead>
+      <tbody>{filas}</tbody></table></div>
+    {pie}'''
 
 # Licencia perpetua: un sistema diseñado para su empresa.
 TARIFAS = [("Arranque del proyecto", "desde $250", "pago único", "Levantamiento de su operación, diseño de pantallas con su marca y puesta en marcha."),
@@ -242,8 +266,9 @@ def plogo(k, claro=False):
 
 
 def plogo_plan(k, plan, claro=False):
-    """Logo de producto con el plan debajo del nombre (AEY Corporate / Lite)."""
-    return f'<span class="plogo {k} plan{" claro" if claro else ""}"><b>AEY</b><span>{NOMBRE[k]}<i>{plan}</i></span></span>'
+    """Logo de producto con el plan en la misma línea y en degradado: «AEY Corporate lite», «AEY Stock pro». Frontier va con mayúscula."""
+    nombre = plan if plan == "Frontier" else plan.lower()
+    return f'<span class="plogo {k} plan{" claro" if claro else ""}"><b>AEY</b><span>{NOMBRE[k]} <i>{nombre}</i></span></span>'
 
 
 def cabecera(pagina):
@@ -512,28 +537,29 @@ def home():
 # AEY Go lleva su propio tema (el de la app): celular en la portada y un charm por función.
 GO_LADO = f'<div class="go-lado">{telefono("go-main", "AEY Go en el celular: la caja del día con lo vendido hoy")}{charm("go", "charm c1")}{charm("stock", "charm c2")}{charm("encebollado", "charm c3")}{charm("billete", "charm c4")}</div>'
 GO_ICONOS = ["recibo", "stock", "campana", "billete", "camion", "go"]
-CORP_TITULO = f'<div class="titulo corp-t">{tag("Qué hace")}<h2>Seis funciones. <span class="gris">Una sola empresa, en orden.</span></h2></div>'
+TITULOS = {"corporate": f'<div class="titulo corp-t">{tag("Qué hace")}<h2>Seis funciones. <span class="gris">Una sola empresa, en orden.</span></h2></div>',
+           "stock": f'<div class="titulo corp-t">{tag("Qué hace")}<h2>Seis funciones. <span class="gris">Cada unidad, en su lugar.</span></h2></div>'}
 LADO = {"go": GO_LADO}
 
 
 def extra_panel(clave, i):
     if clave == "go":
         return charm(GO_ICONOS[i], 'ico')
-    return f'<span class="num">{i + 1:02d}</span>' if clave == "corporate" else ""
+    return f'<span class="num">{i + 1:02d}</span>' if clave in ("corporate", "stock") else ""
 
 
 def linea(clave):
     l = LINEAS[clave]
     otras = [k for k in LINEAS if k != clave]
-    cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema_html'] if clave == "corporate" else l['lema'], '', l['sub'],
+    cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema_html'] if clave in ("corporate", "stock") else l['lema'], '', l['sub'],
                  btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
                  LADO.get(clave, ""))}
 <section class="sec">
   <div class="wrap">
     <div class="vitrina {clave} rise">{maqueta(*l['capturas'])}{charm(clave)}</div>
-    {CORP_TITULO if clave == "corporate" else ""}
+    {TITULOS.get(clave, "")}
     <div class="tres">{''.join(panel(t, d, extra_panel(clave, i)) for i, (t, d) in enumerate(l['feats']))}</div>
-    {planes_corp() if clave == "corporate" else ""}
+    {planes(clave) if clave in ("corporate", "stock") else ""}
     {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], wa(l['precio_msg']))}
     {faq(l['faq'])}
     <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{k}.html">{plogo(k)}</a>' for k in otras)}<a href="professional.html">{plogo('professional')}</a></div>
@@ -577,7 +603,7 @@ def professional():
 
 # ---------- Precios ----------
 def precios():
-    preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. Stock: $100. Go no tiene implementación. Corporate tendrá su precio al lanzamiento."),
+    preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. Go no tiene implementación. Stock y Corporate tendrán su precio al lanzamiento."),
                  ("¿Con licencia perpetua el sistema es mío?", "El sistema es parte de AEY y le pertenece a AEY. Usted recibe la licencia para usarlo en su empresa sin plazo ni mensualidad. Sus datos sí son suyos, siempre."),
                  ("¿Puedo pasar de Home a Professional?", "Sí. Lo que ya tiene en AEY sirve de punto de partida, y sus datos se mantienen."),
                  ("¿La licencia se puede pagar en cuotas?", "Sí, mensuales o anuales. Son cuotas de la licencia, no una suscripción: cuando termina de pagarla, no hay mensualidad."),
@@ -613,7 +639,7 @@ def precios():
   </div>
 </section>'''
     return documento("precios", "Precios · AEY Enterprise Solutions",
-                     "Precios de AEY: serie Home por suscripción (Go $19, Stock $49; Corporate, próximamente) y serie Professional con licencia perpetua de $3.500, en cuotas si lo prefiere.", cuerpo)
+                     "Precios de AEY: serie Home por suscripción (Go $19; Stock y Corporate, próximamente) y serie Professional con licencia perpetua de $3.500, en cuotas si lo prefiere.", cuerpo)
 
 
 # ---------- Nosotros ----------
