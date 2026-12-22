@@ -44,20 +44,20 @@ LINEAS = {
                        ("¿Qué pasa con mis datos?", "Viven en la cuenta de Google de su empresa. Son suyos, aunque deje de usar el sistema.")]),
     "corporate": dict(nombre="AEY Corporate", clase="corp", foto="oficina", badge="Para gerencia",
                       lema="La empresa, en orden.", lema_html="La empresa, <em>en orden.</em>",
-                      corto="Intranet por cargo, documentos y manuales, mensajes de Gerencia con confirmación de lectura, finanzas, cierres y pendientes.",
-                      sub="La intranet de su empresa: cada cargo ve lo suyo, Gerencia se comunica con todos y los pendientes no se pierden.",
-                      cta="Quiero mi intranet", cta_msg="Hola AEY, quiero la intranet AEY Corporate.",
+                      corto="ERP corporativo: accesos por cargo, documentos y manuales, mensajes de Gerencia con confirmación de lectura, finanzas, cierres y pendientes.",
+                      sub="El ERP corporativo de su empresa: cada cargo ve lo suyo, Gerencia se comunica con todos y los pendientes no se pierden.",
+                      cta="Quiero AEY Corporate", cta_msg="Hola AEY, quiero el ERP AEY Corporate.",
                       feats=[("Portada por cargo", "Cada persona entra y ve lo que le toca hacer hoy."),
                              ("Documentos y manuales", "La versión vigente, en un solo lugar."),
                              ("Mensajes de Gerencia", "Con confirmación de lectura: sabe quién se enteró."),
                              ("Finanzas y cierres", "Cierres diarios y cifras del mes, ordenados."),
                              ("Pendientes", "Con semáforo, para que nada quede olvidado."),
                              ("A su medida", "Áreas, cargos y permisos los ajusta su empresa.")],
-                      precio="Desde $29 al mes",
-                      precio_det="Próximamente. Lite $29: 5 usuarios y 1 sede. Pro $79: 15 usuarios y 3 sedes. Frontier desde $149. Implementación desde $100.",
+                      precio="Próximamente",
+                      precio_det="Estamos terminando AEY Corporate. Escríbanos y le avisamos por WhatsApp apenas esté listo.",
                       capturas=("corp-escritorio", "Portada de AEY Corporate en la computadora: ventas del mes, mensaje de Gerencia, pendientes y cierres por revisar", "corporate.aey · portada", "corp-portada", "AEY Corporate en el celular: ventas del mes y mensaje de Gerencia"),
                       precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale AEY Corporate.",
-                      faq=[("¿Cuántos usuarios incluye?", "Lite incluye 5 usuarios y Pro, 15. Para más, Frontier se arma según su empresa. Cada cargo tiene sus pestañas y permisos."),
+                      faq=[("¿Cuándo sale?", "Próximamente. Escríbanos por WhatsApp y le avisamos apenas esté listo."),
                            ("¿Se conecta con AEY Stock?", "Sí. Las compras y facturas de bodega pasan a Administración para su seguimiento y pago."),
                            ("¿Reemplaza a mi sistema contable?", "No. Corporate ordena la gestión interna y da seguimiento; la facturación electrónica y la contabilidad oficial siguen en su sistema actual.")]),
     "go": dict(nombre="AEY Go", clase="lite", foto="tienda", badge="Para la EPS",
@@ -80,7 +80,7 @@ LINEAS = {
 }
 
 # Capturas reales de los sistemas (img/sistema/, renderizadas desde el canvas de diseño)
-TAM = {"stock-escritorio": (2880, 1640), "corp-escritorio": (2880, 1680), "go-escritorio": (2880, 1540), "pro-escritorio": (2880, 1720)}
+TAM = {"stock-escritorio": (2880, 1640), "corp-escritorio": (2880, 1440), "go-escritorio": (2880, 1540), "pro-escritorio": (2880, 1720)}
 
 
 def telefono(img, alt, clase=""):
@@ -126,12 +126,64 @@ GALERIA = [
 PRECIOS = {
     "go": ("Go", "lite", "celular-go", "Llega en Q2 2027", "$19", "al mes", "Al lanzamiento: dos meses de prueba, sin costo de implementación.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Go.")),
     "stock": ("Stock", "stock", "caja-stock", "Próximamente · Plan Base", "$49", "al mes", "1 sede y hasta 300 productos. + implementación $100.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Stock.")),
-    "corporate": ("Corporate", "corp", "organigrama-corporate", "Próximamente · desde", "$29", "al mes", "Lite $29 · Pro $79 · Frontier desde $149. + implementación desde $100.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Corporate.")),
+    "corporate": ("Corporate", "corp", "organigrama-corporate", "Próximamente", "", "", "Accesos por cargo, documentos, mensajes de Gerencia, cierres y pendientes. Precio al lanzamiento.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale AEY Corporate.")),
     "professional": ("Professional", "pro", "grafica", "Próximamente · licencia perpetua", "$3.500", "pago único o en cuotas", "+ arranque desde $250 y horas a $35. Sin suscripción.", "Conocer Professional", "professional.html"),
 }
 
-# Planes de Corporate (brief): nombre, mensualidad, implementación, alcance
+# Planes de Corporate (brief): nombre, mensualidad, implementación, alcance.
+# shortcut: por ahora no se muestran en el sitio (Corporate va como «próximamente»); para mostrarlos, volver a llamar planes_corp() en linea().
 PLANES_CORP = [("Lite", "$29", "$100", "5 usuarios · 1 sede"), ("Pro", "$79", "$200", "15 usuarios · 3 sedes"), ("Frontier", "desde $149", "desde $350", "Según su empresa")]
+# Para quién es cada plan de Corporate y qué incluye (S = incluido, "" = no incluido; otro texto = alcance)
+PARA_CORP = [("Lite", "El negocio con su primer equipo: un local, el dueño y hasta 4 personas."),
+             ("Pro", "La empresa con áreas y sucursales: hasta 3 sedes y 15 personas que se coordinan."),
+             ("Frontier", "El grupo de empresas: muchas sedes, directorio y control de cada movimiento.")]
+FUNC_CORP = [
+    ("Lo de todos los días", [
+        ("Portada por cargo", "S", "S", "S"),
+        ("Cierre diario por forma de pago", "1 caja", "Por sede", "Por sede y empresa"),
+        ("Pendientes con semáforo y recordatorios", "S", "S", "S"),
+        ("Documentos y manuales, siempre la versión vigente", "S", "S", "S"),
+        ("Mensajes de Gerencia con «Enterado»", "S", "S", "S"),
+        ("Finanzas del mes: ventas, gastos, por cobrar y por pagar", "S", "S", "S"),
+        ("Personal: fichas, contratos y vencimientos", "S", "S", "S"),
+        ("Imprimibles en PDF", "S", "Con su logo", "Con su logo")]),
+    ("Para crecer", [
+        ("Cargos y permisos", "3 cargos", "Los que necesite", "Con organigrama"),
+        ("Sedes", "1", "Hasta 3, comparadas", "Según uso"),
+        ("Aprobaciones de cierres, gastos y compras", "", "Un nivel", "Varios niveles"),
+        ("Tablero de tareas por proyecto", "", "S", "S"),
+        ("Metas e indicadores por sede", "", "S", "S"),
+        ("Solicitudes del personal: vacaciones y permisos", "", "S", "S"),
+        ("Conexión con AEY Stock", "", "S", "S"),
+        ("Exportar a Excel y Google Sheets", "", "S", "S")]),
+    ("Para grupos", [
+        ("Varias empresas y consolidado del grupo", "", "", "S"),
+        ("Registro de auditoría: quién hizo qué y cuándo", "", "", "S"),
+        ("Informes para el directorio", "", "", "S"),
+        ("Conexión con otros sistemas", "", "", "S")]),
+    ("Servicio", [
+        ("Usuarios", "5", "15", "Según uso"),
+        ("Soporte", "WhatsApp, horario laboral", "Prioritario", "Responsable asignado")])]
+
+
+def celda_corp(v):
+    if v == "S":
+        return '<td><span class="si" aria-hidden="true"></span><span class="sr">Incluido</span></td>'
+    return f'<td>{v}</td>' if v else '<td><span class="no" aria-hidden="true">—</span><span class="sr">No incluido</span></td>'
+
+
+def planes_corp():
+    cards = "".join(panel(plogo_plan("corporate", n, n == "Pro"), para, f'<p class="monto">{m}<small>al mes · implementación {i}</small></p>', "plan")
+                    for (n, para), (_, m, i, _) in zip(PARA_CORP, PLANES_CORP))
+    filas = "".join(f'<tr class="grupo"><th scope="rowgroup" colspan="4">{g}</th></tr>'
+                    + "".join(f'<tr><th scope="row">{f}</th>{celda_corp(a)}{celda_corp(b)}{celda_corp(c)}</tr>' for f, a, b, c in fs)
+                    for g, fs in FUNC_CORP)
+    return f'''<div class="titulo planes-t">{tag('Planes')}<h2>Tres niveles. <span class="gris">Cada uno, para un tamaño de empresa.</span></h2></div>
+    <div class="tres">{cards}</div>
+    <div class="tabla funciones rise"><table>
+      <caption>Qué incluye cada plan de AEY Corporate</caption>
+      <thead><tr><th scope="col">Función</th><th scope="col">Lite</th><th scope="col">Pro</th><th scope="col">Frontier</th></tr></thead>
+      <tbody>{filas}</tbody></table></div>'''
 
 # Licencia perpetua: un sistema diseñado para su empresa.
 TARIFAS = [("Arranque del proyecto", "desde $250", "pago único", "Levantamiento de su operación, diseño de pantallas con su marca y puesta en marcha."),
@@ -165,6 +217,11 @@ def enlace(h, pagina):
 def plogo(k, claro=False):
     """Logo de producto en texto vivo (Switzer): «AEY» en el degradado del logo, el nombre en navy o blanco."""
     return f'<span class="plogo {k}{" claro" if claro else ""}"><b>AEY</b>{NOMBRE[k]}</span>'
+
+
+def plogo_plan(k, plan, claro=False):
+    """Logo de producto con el plan debajo del nombre (AEY Corporate / Lite)."""
+    return f'<span class="plogo {k} plan{" claro" if claro else ""}"><b>AEY</b><span>{NOMBRE[k]}<i>{plan}</i></span></span>'
 
 
 def cabecera(pagina):
@@ -251,7 +308,7 @@ def precio_card(k):
     head, clase, _, desde, monto, per, det, boton, href = PRECIOS[k]
     return f'''<article class="precio {clase} rise">
       {plogo(k, k == "professional")}
-      <p class="desde">{desde}</p><p class="monto">{monto}<small>{per}</small></p>
+      <p class="desde">{desde}</p>{f'<p class="monto">{monto}<small>{per}</small></p>' if monto else ""}
       <p class="det">{det}</p>
       {btn(boton, href, "claro" if k == "professional" else "")}
     </article>'''
@@ -369,7 +426,7 @@ def inicio():
   <div class="wrap">
     <div class="titulo">{tag('Qué hacemos')}<h2>Todo lo que su gestión necesita. <span class="gris">De un sistema listo a uno hecho para usted.</span></h2></div>
     <div class="tres">
-      {panel('Sistemas listos', 'Inventario, intranet y ventas desde el celular, por suscripción: la serie Home.', '<span class="num">01</span>')}
+      {panel('Sistemas listos', 'Inventario, ERP corporativo y ventas desde el celular, por suscripción: la serie Home.', '<span class="num">01</span>')}
       {panel('Sistemas a medida', 'Stock, Corporate o software nuevo, con su marca y sus reglas: la serie Professional.', '<span class="num">02</span>')}
       {panel('Implementación', 'Procesos definidos y responsables claros: configuramos, cargamos sus datos y dejamos a su equipo trabajando.', '<span class="num">03</span>')}
       {panel('Capacitación', 'Sesiones para que cada cargo use lo suyo con confianza.', '<span class="num">04</span>')}
@@ -433,6 +490,16 @@ def home():
 # AEY Go lleva su propio tema (el de la app): celular en la portada y un charm por función.
 GO_LADO = f'<div class="go-lado">{telefono("go-main", "AEY Go en el celular: la caja del día con lo vendido hoy")}{charm("go", "charm c1")}{charm("stock", "charm c2")}{charm("encebollado", "charm c3")}{charm("billete", "charm c4")}</div>'
 GO_ICONOS = ["recibo", "stock", "campana", "billete", "camion", "go"]
+# AEY Corporate lleva el tema sobrio de su app: portada navy con el motivo de planos y paneles numerados.
+CORP_LADO = '<div class="planos izq" aria-hidden="true"><i></i><i></i><i></i></div><div class="planos der" aria-hidden="true"><i></i><i></i><i></i></div>'
+CORP_TITULO = f'<div class="titulo corp-t">{tag("Qué hace")}<h2>Seis funciones. <span class="gris">Una sola empresa, en orden.</span></h2></div>'
+LADO = {"go": GO_LADO, "corporate": CORP_LADO}
+
+
+def extra_panel(clave, i):
+    if clave == "go":
+        return charm(GO_ICONOS[i], 'ico')
+    return f'<span class="num">{i + 1:02d}</span>' if clave == "corporate" else ""
 
 
 def linea(clave):
@@ -440,12 +507,13 @@ def linea(clave):
     otras = [k for k in LINEAS if k != clave]
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema'], '', l['sub'],
                  btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
-                 GO_LADO if clave == "go" else "")}
+                 LADO.get(clave, ""))}
 <section class="sec">
   <div class="wrap">
     <div class="vitrina {clave} rise">{maqueta(*l['capturas'])}{charm(clave)}</div>
-    <div class="tres">{''.join(panel(t, d, charm(GO_ICONOS[i], 'ico') if clave == "go" else "") for i, (t, d) in enumerate(l['feats']))}</div>
-    {banda(l['precio'], l['precio_det'] + ' Más impuestos de ley.', l['precio_cta'], wa(l['precio_msg']))}
+    {CORP_TITULO if clave == "corporate" else ""}
+    <div class="tres">{''.join(panel(t, d, extra_panel(clave, i)) for i, (t, d) in enumerate(l['feats']))}</div>
+    {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], wa(l['precio_msg']))}
     {faq(l['faq'])}
     <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{k}.html">{plogo(k)}</a>' for k in otras)}<a href="professional.html">{plogo('professional')}</a></div>
   </div>
@@ -488,14 +556,13 @@ def professional():
 
 # ---------- Precios ----------
 def precios():
-    preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. Stock: $100. Corporate: $100 en Lite, $200 en Pro y desde $350 en Frontier. Go no tiene implementación."),
+    preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. Stock: $100. Go no tiene implementación. Corporate tendrá su precio al lanzamiento."),
                  ("¿Con licencia perpetua el sistema es mío?", "El sistema es parte de AEY y le pertenece a AEY. Usted recibe la licencia para usarlo en su empresa sin plazo ni mensualidad. Sus datos sí son suyos, siempre."),
                  ("¿Puedo pasar de Home a Professional?", "Sí. Lo que ya tiene en AEY sirve de punto de partida, y sus datos se mantienen."),
                  ("¿La licencia se puede pagar en cuotas?", "Sí, mensuales o anuales. Son cuotas de la licencia, no una suscripción: cuando termina de pagarla, no hay mensualidad."),
                  ("¿AEY reemplaza mi sistema contable o de facturación?", "No. AEY ordena la gestión; la facturación electrónica y la contabilidad para el SRI siguen en el sistema que ya usa."),
                  ("¿Hay permanencia en la serie Home?", "No. La suscripción se paga mes a mes."),
                  ("¿Los precios incluyen impuestos?", "No. Son más impuestos de ley.")]
-    planes = "".join(f'<tr><th scope="row">{n}</th><td>{m}</td><td>{i}</td><td>{a}</td></tr>' for n, m, i, a in PLANES_CORP)
     cuerpo = f'''{encabezado(tag('Precios'), 'Tarifas claras.', 'Lo que ve es lo que paga.',
                  'Dos series que no se mezclan. Home es un terno hecho, por suscripción. Professional es ir al sastre: un proyecto con licencia perpetua. AEY Go llega en el segundo trimestre de 2027; el resto, próximamente.',
                  btn('Serie Home', '#suscripcion') + btn('Serie Professional', '#licencia', 'borde'))}
@@ -503,10 +570,6 @@ def precios():
   <div class="wrap">
     <div class="titulo">{tag('Serie Home · suscripción')}<h2>Listo para usar. <span class="gris">Configuramos, cargamos sus datos y le enseñamos a usarlo.</span></h2></div>
     <div class="precios tres-col">{''.join(precio_card(k) for k in ("go", "stock", "corporate"))}</div>
-    <div class="tabla rise"><table>
-      <caption>Planes de AEY Corporate</caption>
-      <thead><tr><th scope="col">Plan</th><th scope="col">Al mes</th><th scope="col">Implementación</th><th scope="col">Incluye</th></tr></thead>
-      <tbody>{planes}</tbody></table></div>
   </div>
 </section>
 <section class="sec gris-fondo" id="licencia">
@@ -529,7 +592,7 @@ def precios():
   </div>
 </section>'''
     return documento("precios", "Precios · AEY Enterprise Solutions",
-                     "Precios de AEY: serie Home por suscripción (Go $19, Stock $49, Corporate desde $29) y serie Professional con licencia perpetua de $3.500, en cuotas si lo prefiere.", cuerpo)
+                     "Precios de AEY: serie Home por suscripción (Go $19, Stock $49; Corporate, próximamente) y serie Professional con licencia perpetua de $3.500, en cuotas si lo prefiere.", cuerpo)
 
 
 # ---------- Nosotros ----------

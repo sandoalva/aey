@@ -560,3 +560,77 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
   .go-lado .charm { width: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .p-go .panel .ico { transition: none; } }
+
+/* AEY Corporate: tema sobrio de la app (navy, azul profundo y un toque turquesa); cabecera y pie siguen siendo AEY */
+.p-corporate { --c-tinta: #0E2552; --c-azul: #014CAE; --c-turq: #5CDEE5; --c-fondo: #F3F7FB; background: var(--c-fondo); }
+.p-corporate main h1, .p-corporate main h2, .p-corporate main h3 { color: var(--c-tinta); }
+.p-corporate .cabeza { position: relative; overflow: hidden; padding: 96px 0 210px; background: radial-gradient(55% 90% at 100% 0%, rgba(5,130,236,.75), rgba(5,130,236,0) 65%), radial-gradient(40% 70% at 0% 100%, rgba(92,222,229,.22), rgba(92,222,229,0) 65%), #0B1630; }
+.p-corporate .cabeza h1 { color: #fff; font-weight: 400; letter-spacing: -0.05em; }
+.p-corporate .cabeza .gris { color: #9FB3D6; }
+.p-corporate .cabeza .sub { color: #C9D5E8; }
+.p-corporate .cabeza .tag { background: #fff; }
+.p-corporate .cabeza .btn { background: #fff; color: var(--c-tinta); }
+.p-corporate .cabeza .btn:hover { background: #E6EEFA; }
+.p-corporate .cabeza .btn.borde { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+.p-corporate .cabeza .btn.borde:hover { background: rgba(255,255,255,.08); }
+.planos { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; margin-right: -12vw; }
+.planos i { display: block; height: 40px; border-radius: 999px; }
+.planos i:nth-child(1) { width: 420px; background: rgba(92,222,229,.18); }
+.planos i:nth-child(2) { width: 310px; background: rgba(42,143,214,.3); }
+.planos i:nth-child(3) { width: 200px; background: var(--c-azul); }
+.p-corporate .cabeza + .sec { padding-top: 0; }
+.p-corporate .vitrina.corporate { margin-top: -170px; background: #fff; box-shadow: 0 0 0 1px #E3E9F1, 0 40px 80px -40px rgba(14,37,82,.35); }
+.p-corporate .vitrina .phone { background: #0B1830; }
+.p-corporate .panel { background: #fff; border-radius: 20px; box-shadow: inset 0 0 0 1px #E3E9F1; }
+.p-corporate .panel .num { color: var(--c-azul); }
+.p-corporate .panel p { color: #5B6770; }
+@media (min-width: 961px) { .p-corporate .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.p-corporate .banda { background: radial-gradient(60% 160% at 92% 0%, rgba(92,222,229,.35), rgba(92,222,229,0) 70%), var(--c-tinta); }
+.p-corporate .banda b { color: #fff; font-weight: 700; }
+.p-corporate .faq details { border-color: #DCE4EE; }
+.p-corporate .faq summary::after { color: var(--c-azul); font-weight: 600; }
+.p-corporate .otras a { background: #fff; }
+@media (max-width: 960px) {
+  .p-corporate .cabeza { padding: 56px 0 150px; }
+  .planos { display: none; }
+  .p-corporate .vitrina.corporate { margin-top: -110px; }
+}
+/* Corporate: planes Lite, Pro y Frontier con su tabla de funciones */
+.p-corporate .planes-t { margin-top: 72px; }
+.p-corporate .panel.plan .monto { margin: 6px 0 10px; font-size: 34px; font-weight: 400; letter-spacing: -0.04em; color: var(--c-tinta); }
+.p-corporate .panel.plan .monto small { display: block; font-size: 13px; letter-spacing: 0; color: #5B6770; }
+.p-corporate .panel.plan:nth-child(2) { background: linear-gradient(150deg, #64B4F8 0%, #2E86F2 55%, #0B6FE8 100%); box-shadow: 0 24px 48px -28px rgba(11,111,232,.8); }
+.p-corporate .panel.plan:nth-child(2) h3, .p-corporate .panel.plan:nth-child(2) .monto, .p-corporate .panel.plan:nth-child(2) p, .p-corporate .panel.plan:nth-child(2) .monto small { color: #fff; }
+.p-corporate .funciones th[scope="col"]:not(:first-child), .p-corporate .funciones td { text-align: center; }
+.p-corporate .funciones tbody th[scope="row"] { font-weight: 400; }
+.p-corporate .funciones .grupo th { padding-top: 22px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #5B6770; background: #F6F9FC; }
+.p-corporate .funciones .si { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #E3F0FD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230470D4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; vertical-align: middle; }
+.p-corporate .funciones .no { color: #B7C2CF; }
+.p-corporate .funciones tbody th[scope="row"] { min-width: 210px; }
+/* Logo con plan: el nombre del plan va justo debajo del nombre del producto */
+.plogo.plan > span { display: inline-flex; flex-direction: column; }
+.plogo.plan i { font-style: normal; line-height: 1.05; background: var(--g-corp); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.plogo.plan.claro b, .plogo.plan.claro i { background: none; color: #fff; }
+.p-corporate .panel.plan h3 { font-size: 22px; margin-bottom: 6px; }
+
+/* Corporate: portada centrada y simétrica, con más peso y jerarquía */
+.p-corporate .cabeza { text-align: center; padding: 120px 0 230px; }
+.p-corporate .cabeza-dos { grid-template-columns: 1fr; justify-items: center; }
+.p-corporate .cabeza-dos > div:first-child { display: flex; flex-direction: column; align-items: center; }
+.p-corporate .cabeza .tag { align-self: center; }
+.p-corporate .cabeza h1 { font-weight: 700; font-size: clamp(48px, 8vw, 116px); letter-spacing: -0.055em; margin-inline: auto; }
+.p-corporate .cabeza .sub { margin-inline: auto; max-width: 660px; }
+.p-corporate .cabeza .acts { justify-content: center; }
+.p-corporate .planos { position: absolute; top: 50%; transform: translateY(-50%); margin: 0; pointer-events: none; }
+.p-corporate .planos.der { right: -60px; align-items: flex-end; }
+.p-corporate .planos.izq { left: -60px; align-items: flex-start; }
+.p-corporate .planos i:nth-child(1) { width: 300px; } .p-corporate .planos i:nth-child(2) { width: 220px; } .p-corporate .planos i:nth-child(3) { width: 140px; }
+.p-corporate main h2 { font-weight: 700; } .p-corporate main h3 { font-weight: 600; }
+.p-corporate .corp-t { text-align: center; margin: 88px auto 36px; display: flex; flex-direction: column; align-items: center; }
+.p-corporate .corp-t .tag { align-self: center; }
+.p-corporate .panel .num { font-weight: 800; }
+.p-corporate .banda { text-align: left; }
+.p-corporate .banda b { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.04em; }
+@media (max-width: 1200px) { .p-corporate .planos { display: none; } }
+@media (max-width: 960px) { .p-corporate .cabeza { padding: 64px 0 150px; } .p-corporate .corp-t { margin-top: 56px; } }
+.p-corporate .cabeza { background: radial-gradient(50% 70% at 50% 0%, rgba(5,130,236,.7), rgba(5,130,236,0) 70%), radial-gradient(30% 60% at 0% 100%, rgba(92,222,229,.16), rgba(92,222,229,0) 70%), radial-gradient(30% 60% at 100% 100%, rgba(92,222,229,.16), rgba(92,222,229,0) 70%), #0B1630; }
