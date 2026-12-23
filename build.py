@@ -62,11 +62,11 @@ LINEAS = {
                            ("¿Reemplaza a mi sistema contable?", "No. incor ordena la gestión interna y da seguimiento; la facturación electrónica y la contabilidad oficial siguen en su sistema actual.")]),
     "go": dict(nombre="pixi", clase="lite", foto="tienda", badge="Para la EPS",
                  lema="Lo simple, bien hecho.", lema_html="Lo simple, <em>bien hecho.</em>",
-                 corto="Ventas, fiado, metas y stock desde el celular para la economía popular y solidaria, tiendas y emprendimientos.",
-                 sub="Ventas, fiado, metas y stock desde el celular para tiendas, emprendimientos y la economía popular y solidaria.",
+                 corto="El ERP de la economía popular: ventas, fiado, metas y stock desde el celular para tiendas, comedores, huecas y emprendimientos.",
+                 sub="El ERP de la economía popular. Ventas, fiado, metas y stock desde el celular para tiendas, comedores, huecas y todo emprendimiento: herramientas de gestión empresarial, al alcance de todos.",
                  cta="Avíseme cuando salga", cta_msg="Hola AEY, quiero saber cuándo sale pixi.",
                  feats=[("Vender en segundos", "Registre cada venta desde el celular."),
-                        ("Stock al día", "Se descuenta solo con cada venta."),
+                        ("Stock al día", "Mercadería o ingredientes: se descuenta solo."),
                         ("Por reponer", "Le avisa qué se está acabando."),
                         ("Caja del día", "Cuánto vendió hoy, sin sumar a mano."),
                         ("Compras", "Anote lo que compra y a quién."),
@@ -74,7 +74,8 @@ LINEAS = {
                  precio="$19 al mes", precio_det="Llega en el segundo trimestre de 2027. Al lanzamiento: dos meses de prueba, sin costo de implementación.",
                  capturas=("go-escritorio", "pixi en la computadora: productos a la izquierda y la venta por cobrar a la derecha", "go-vender", "pixi en el celular: nueva venta con productos y botón Cobrar"),
                  precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale pixi.",
-                 faq=[("¿Necesito computadora?", "No. pixi funciona en el celular; si tiene computadora, también la puede usar."),
+                 faq=[("¿Sirve para mi comedor o mi hueca?", "Sí. Usted le dice cuánto rinde su olla y con qué ingredientes la hace; pixi calcula el costo de cada porción y descuenta los ingredientes cuando cocina."),
+                      ("¿Necesito computadora?", "No. pixi funciona en el celular; si tiene computadora, también la puede usar."),
                       ("¿Hay contrato de permanencia?", "No. Se paga mes a mes y puede dejarlo cuando quiera."),
                       ("¿Y si mi negocio crece?", "Pasa a abas con sus datos, sin empezar de cero.")]),
 }
@@ -707,7 +708,7 @@ EQUIPO_AEY = [("Christian Sandoval Alvarado", "Chief Operations Officer (COO)", 
 def miembro(n, c, foto):
     img = (f'<img src="img/equipo/{foto}.jpg" alt="{n}" width="480" height="480" loading="lazy">' if foto
            else '<img src="charms/retrato.svg" alt="" width="200" height="200" loading="lazy">')
-    return f'<div class="panel miembro rise"><div><h3>{n}</h3><p>{c}</p></div><span class="retrato">{img}</span></div>'
+    return f'<div class="panel miembro rise"><div class="m-cab"><div><h3>{n}</h3><p class="cargo">{c}</p></div><span class="retrato">{img}</span></div></div>'
 
 def nosotros():
     principios = [("Del Excel al sistema", "No miramos sus cifras: miramos su operación. Lo que hoy se copia a mano en Excel pasa a formularios y documentos que se generan solos: menos fricción, menos errores, y cada dato queda medido y convertido en estadística."),
@@ -717,7 +718,7 @@ def nosotros():
                   ("Cerca de usted", "Soporte por WhatsApp, con nombre y apellido, esté donde esté."),
                   ("Crecer por etapas", "Empiece con lo que necesita hoy; el resto se suma cuando haga falta."),
                   ("Del incendio al proceso", "Lo que hoy se resuelve como contingencia queda ordenado en un proceso, con responsable y seguimiento.")]
-    bio = '<p class="bio">Diseña soluciones de gestión con una mirada transversal: los números, los procesos y las personas que hacen el trabajo todos los días. Antes de escribir una sola pantalla, se sienta a entender cómo funciona la operación: qué entra, qué sale, quién decide y dónde se pierde el tiempo.</p><p class="bio">Piensa la gestión como la transmisión de un motor: recibe la dirección, la reparte entre las áreas y la convierte en ejecución coordinada. Su meta es que cada empresa pase de apagar incendios a trabajar con procesos, responsables y seguimiento.</p>'
+    bio = '<div class="bios"><p class="bio">Diseña soluciones de gestión con una mirada transversal: los números, los procesos y las personas que hacen el trabajo todos los días. Antes de escribir una sola pantalla, se sienta a entender cómo funciona la operación: qué entra, qué sale, quién decide y dónde se pierde el tiempo.</p><p class="bio">Piensa la gestión como la transmisión de un motor: recibe la dirección, la reparte entre las áreas y la convierte en ejecución coordinada. Su meta es que cada empresa pase de apagar incendios a trabajar con procesos, responsables y seguimiento.</p></div>'
     cuerpo = f'''{encabezado(tag('Nosotros'), 'Somos AEY.', 'Ingeniería aplicada a que su negocio funcione.',
                  'AEY Enterprise Management Solutions diseña sistemas de gestión para empresas, emprendimientos y la economía popular y solidaria.',
                  btn('Escribir por WhatsApp', wa('Hola AEY, quiero conversar sobre mi empresa.')), '<div class="cuadro grano"><img src="logos/aey-isotipo-blanco.png" alt="" width="1162" height="496" loading="lazy"><p>The Business Engineering Company</p></div>')}
@@ -732,16 +733,16 @@ def nosotros():
 <section class="sec">
   {cita(bio)}
 </section>
-<section class="sec">
+<section class="sec gris-fondo">
   <div class="wrap">
-    <div class="titulo">{tag('Equipo')}<h2>Quiénes hacen AEY.</h2></div>
+    <div class="titulo">{tag('Equipo')}<h2>Quiénes hacen AEY. <span class="gris">Tres áreas, un mismo objetivo: que su empresa funcione.</span></h2></div>
     <div class="tres">{''.join(miembro(*m) for m in EQUIPO_AEY)}</div>
   </div>
 </section>
-<section class="sec gris-fondo">
+<section class="sec">
   <div class="wrap">
     <div class="titulo">{tag('Cómo pensamos')}<h2>Que su empresa no dependa de esfuerzos individuales. <span class="gris">Así diseñamos cada sistema.</span></h2></div>
-    <div class="tres">{''.join(panel(t, d) for t, d in principios)}</div>
+    <div class="principios">{''.join(panel(t, d, f'<span class="num">{i:02d}</span>', 'p-ancho' if i == 1 else '') for i, (t, d) in enumerate(principios, 1))}</div>
   </div>
 </section>
 <section class="sec">

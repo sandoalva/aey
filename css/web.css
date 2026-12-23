@@ -742,6 +742,23 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .esc-rot span { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #0E3B2E; background: #B9E58E; border-radius: 999px; padding: 4px 10px; }
 .escena.estrella .esc-txt > p:last-child { color: rgba(255,255,255,.78); }
 /* Equipo: retrato en círculo a la derecha; fondo celeste oficial de los retratos de AEY */
-.panel.miembro { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.panel.miembro { gap: 0; }
 .miembro .retrato { flex: none; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: linear-gradient(#3A9BEA, #86C9F9 48%, #E0F0FC); }
 .miembro .retrato img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Nosotros: bio a dos columnas, equipo con lo que lleva cada uno, principios numerados */
+.cita .bios { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-top: 1px solid #DCE4EF; padding-top: 28px; }
+.cita .bios .bio { max-width: none; margin: 0; }
+.miembro .m-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.miembro .cargo { font-size: 14px; color: var(--suave); margin-top: 4px; }
+.miembro .retrato { width: 96px; height: 96px; }
+.principios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.principios .panel .num { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--suave); margin-bottom: 18px; }
+.principios .p-ancho { grid-column: 1 / -1; background: var(--tinta); color: #fff; display: grid; grid-template-columns: auto 1fr 1.3fr; align-items: center; gap: 32px; padding: 40px; }
+.principios .p-ancho .num { margin: 0; color: #7FA7E8; }
+.principios .p-ancho h3 { font-size: clamp(26px, 2.6vw, 36px); color: #fff; margin: 0; }
+.principios .p-ancho p { color: rgba(255,255,255,.75); font-size: 17px; }
+@media (max-width: 860px) {
+  .cita .bios { grid-template-columns: 1fr; gap: 14px; }
+  .principios { grid-template-columns: 1fr; }
+  .principios .p-ancho { grid-template-columns: 1fr; gap: 10px; padding: 30px; }
+}
