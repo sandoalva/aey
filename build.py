@@ -709,7 +709,7 @@ def precios():
 # ---------- Nosotros ----------
 # (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
 EQUIPO_AEY = [("Christian Sandoval Alvarado", "Chief Operations Officer (COO)", "sandoval"),
-              ("Jay Raul", "Chief Commercial Officer (CCO)", None),
+              ("Jay Raul Luzuriaga Guerrero", "Chief Commercial Officer (CCO)", "luzuriaga"),
               ("Lucas", "Chief Technology Officer (CTO)", None)]
 
 
