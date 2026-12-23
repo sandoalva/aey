@@ -84,7 +84,7 @@ LINEAS = {
 # De frente en la página de cada sistema; inclinados solo en el inicio (y el monitor de Professional).
 # Tamaños de cada tipo de render (ancho, alto) para reservar espacio y evitar saltos.
 TAM = {"laptop": (1600, 957), "monitor": (1600, 1233), "monitor-angulo": (1600, 1563), "tel": (700, 1431), "tel-angulo": (900, 1122)}
-EQUIPO = {"corp-escritorio": "monitor", "pro-escritorio": "monitor-angulo"}  # el resto, portátil
+EQUIPO = {"pro-escritorio": "monitor-angulo"}  # el resto, portátil (MacBook 1512×982)
 
 
 def _equipo(clase, img, tipo, alt):
