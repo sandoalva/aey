@@ -746,11 +746,7 @@ def nosotros():
   <div class="wrap">
     <div class="titulo">{tag('Cómo pensamos')}<h2>Que su empresa no dependa de esfuerzos individuales. <span class="gris">Así diseñamos cada sistema.</span></h2></div>
     <div class="principios">{''.join(panel(t, d, f'<span class="num">{i:02d}</span>', 'p-ancho' if i == 1 else '') for i, (t, d) in enumerate(principios, 1))}</div>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    {banda('Hablemos de su negocio', 'Cuéntenos qué quiere ordenar y le decimos cómo.', 'Escribir por WhatsApp', wa('Hola AEY, quiero conversar sobre mi empresa.'))}
+    <div class="cierre">{banda('Hablemos de su negocio', 'Cuéntenos qué quiere ordenar y le decimos cómo.', 'Escribir por WhatsApp', wa('Hola AEY, quiero conversar sobre mi empresa.'))}</div>
   </div>
 </section>'''
     return documento("nosotros", "Nosotros · AEY Enterprise Solutions",

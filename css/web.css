@@ -762,3 +762,4 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
   .principios { grid-template-columns: 1fr; }
   .principios .p-ancho { grid-template-columns: 1fr; gap: 10px; padding: 30px; }
 }
+.principios + .cierre { margin-top: 56px; }
