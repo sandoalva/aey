@@ -79,31 +79,30 @@ LINEAS = {
                       ("¿Y si mi negocio crece?", "Pasa a AEY Stock con sus datos, sin empezar de cero.")]),
 }
 
-# Equipos: mockups de Canva con la captura ya puesta, fondo transparente (img/equipos/).
+# Equipos: mockups de Canva con la captura original nítida compuesta encima (img/equipos/<captura>-<tipo>.webp).
+# De frente en la página de cada sistema; inclinados solo en el inicio (y el monitor de Professional).
 # Tamaños de cada tipo de render (ancho, alto) para reservar espacio y evitar saltos.
-TAM = {"laptop": (1400, 1389), "monitor": (1400, 1368), "tel": (620, 1267), "tel-angulo": (800, 997)}
-SISTEMA = {"stock-inicio": "stock", "stock-escritorio": "stock", "corp-portada": "corp", "corp-escritorio": "corp",
-           "go-main": "go", "go-vender": "go", "go-escritorio": "go", "pro-inicio": "pro", "pro-escritorio": "pro"}
-EQUIPO = {"corp-escritorio": "monitor", "pro-escritorio": "monitor"}  # el resto, portátil
+TAM = {"laptop": (1600, 957), "monitor": (1600, 1233), "monitor-angulo": (1600, 1563), "tel": (700, 1431), "tel-angulo": (900, 1122)}
+EQUIPO = {"corp-escritorio": "monitor", "pro-escritorio": "monitor-angulo"}  # el resto, portátil
 
 
-def _equipo(clase, archivo, tipo, alt):
+def _equipo(clase, img, tipo, alt):
     w, h = TAM[tipo]
-    return f'<figure class="{clase}"><img src="img/equipos/{archivo}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
+    return f'<figure class="{clase}"><img src="img/equipos/{img}-{tipo}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
 
 
 def telefono(img, alt, clase="", tipo="tel"):
-    """iPhone con la captura del sistema (de frente, o inclinado en las maquetas)."""
-    return _equipo(f"phone {tipo} {clase}".strip(), f"{SISTEMA[img]}-{tipo}", tipo, alt)
+    """iPhone con la captura del sistema (de frente, o inclinado en el inicio)."""
+    return _equipo(f"phone {tipo} {clase}".strip(), img, tipo, alt)
 
 
 def computadora(img, alt):
     tipo = EQUIPO.get(img, "laptop")
-    return _equipo(f"equipo {tipo}", f"{SISTEMA[img]}-{tipo}", tipo, alt)
+    return _equipo(f"equipo {tipo}", img, tipo, alt)
 
 
-def maqueta(esc, alt_esc, tel, alt_tel):
-    return f'<div class="mock rise">{computadora(esc, alt_esc)}{telefono(tel, alt_tel, tipo="tel-angulo")}</div>'
+def maqueta(esc, alt_esc, tel, alt_tel, tel_tipo="tel"):
+    return f'<div class="mock rise">{computadora(esc, alt_esc)}{telefono(tel, alt_tel, tipo=tel_tipo)}</div>'
 
 
 def charm(nombre, clase="charm"):
@@ -475,7 +474,7 @@ def inicio():
 <section class="pantallas grano" aria-label="AEY Professional en uso">
   <div class="wrap">
     <div class="pant-txt rise"><h2>Una sola intranet. <span class="gris">Cada cargo ve lo suyo.</span></h2><p>AEY Professional reúne inventario, administración, órdenes y documentos en un solo lugar, con la marca de su empresa.</p>{btn('Conocer AEY Professional', 'professional.html', 'claro')}</div>
-    <div class="rise">{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención", "pro-inicio", "AEY Professional en el celular: ventas del mes y avisos de todos los sistemas")}</div>
+    <div class="rise">{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con el comunicado del día, sus sistemas y la agenda", "pro-inicio", "AEY Professional en el celular: comunicados por confirmar y acceso a sus sistemas", "tel-angulo")}</div>
   </div>
 </section>
 
@@ -593,7 +592,7 @@ def professional():
                  btn('Conversar sobre mi proyecto', wa('Hola AEY, quiero conversar sobre un proyecto AEY Professional.')) + btn('Cómo se paga', '#paga', 'borde'))}
 <section class="sec">
   <div class="wrap">
-    <div class="vitrina professional rise">{charm("professional")}{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con las cifras de la empresa, sus sistemas y lo que pide atención", "pro-inicio", "AEY Professional en el celular: ventas del mes y avisos de todos los sistemas")}</div>
+    <div class="vitrina professional rise">{charm("professional")}{maqueta("pro-escritorio", "AEY Professional en la computadora: intranet con el comunicado del día, sus sistemas y la agenda", "pro-inicio", "AEY Professional en el celular: comunicados por confirmar y acceso a sus sistemas")}</div>
     <div class="titulo">{tag('Qué hacemos')}<h2>Partimos de lo que AEY ya sabe hacer. <span class="gris">Y lo llevamos a su forma de trabajar.</span></h2></div>
     <div class="tres">{''.join(panel(t, d) for t, d in ofrece)}</div>
   </div>
