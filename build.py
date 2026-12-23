@@ -261,6 +261,11 @@ MODOS = [("Para quién", "Micro y pequeña empresa: pocas sedes, operación simp
 
 
 # ======================= Sitio v3: Suno para la página, GenToo para la comunicación, la pieza de AEY para el tono =======================
+# Dirección pública de cada línea (la clave interna sigue siendo go/corporate/stock).
+URL = {"go": "pixi", "corporate": "incor", "stock": "abas"}
+def url(k): return URL.get(k, k) + ".html"
+
+
 NAV = [("Series", "index.html#series", "grid"), ("Home", "home.html", "home"), ("Professional", "professional.html", "pro"),
        ("Precios", "precios.html", "tag"), ("Nosotros", "nosotros.html", "user")]
 ICON["pro"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>'
@@ -310,7 +315,7 @@ def pie(pagina):
       </div>
     </div>
     <nav class="pie-links" aria-label="Pie">
-      <div><b>Serie Home</b><a href="home.html">La serie</a><a href="go.html">pixi</a><a href="corporate.html">incor</a><a href="stock.html">abas</a></div>
+      <div><b>Serie Home</b><a href="home.html">La serie</a><a href="pixi.html">pixi</a><a href="incor.html">incor</a><a href="abas.html">abas</a></div>
       <div><b>Serie Professional</b><a href="professional.html">La serie</a><a href="professional.html#inbis">inbis</a><a href="professional.html#sastre">AEY sastre</a></div>
       <div><b>AEY</b><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a></div>
     </nav>
@@ -408,7 +413,7 @@ def tarjetas_home():
     home = [("go", "go-main", "pixi en el celular: la caja del día", "Llega en Q2 2027"),
             ("corporate", "corp-portada", "incor en el celular: ventas del mes y mensaje de Gerencia", "Próximamente"),
             ("stock", "stock-inicio", "abas en el celular: valor en bodega y productos por atender", "Próximamente")]
-    return "".join(f'''<a class="prod {k} rise" href="{k}.html">
+    return "".join(f'''<a class="prod {k} rise" href="{url(k)}">
         <div class="prod-vis">{telefono(img, alt)}{charm(k)}</div>
         <div class="prod-txt">{plogo(k)}<h3>{L[k]['lema']}</h3><p>{L[k]['corto']}</p><span class="prod-pie"><b>{precio}</b><span class="flecha">Conocer</span></span></div>
       </a>''' for k, img, alt, precio in home)
@@ -441,7 +446,7 @@ def inicio():
     <h2 id="h-go">{plogo('go')}</h2>
     <p class="go-lema">Lo simple, bien hecho.</p>
     <p class="go-txt">Ventas y stock de su tienda, desde el celular. Nuestro primer lanzamiento.</p>
-    <div class="acts">{btn('Conocer pixi', 'go.html', '')}{btn('Avíseme cuando salga', wa('Hola AEY, quiero saber cuándo sale pixi.'), 'borde')}</div>
+    <div class="acts">{btn('Conocer pixi', 'pixi.html', '')}{btn('Avíseme cuando salga', wa('Hola AEY, quiero saber cuándo sale pixi.'), 'borde')}</div>
     <div class="go-tel">{telefono('go-main', 'pixi en el celular: la caja del día')}</div>
     <p class="go-resto">incor, abas e inbis: próximamente.</p>
   </div>
@@ -618,7 +623,7 @@ def linea(clave):
     {planes(clave) if clave in ("corporate", "stock") else ""}
     {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], wa(l['precio_msg']))}
     {faq(l['faq'])}
-    <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{k}.html">{plogo(k)}</a>' for k in otras)}<a href="professional.html#inbis">{plogo('inbis')}</a><a href="professional.html#sastre">{plogo('sastre')}</a></div>
+    <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{url(k)}">{plogo(k)}</a>' for k in otras)}<a href="professional.html#inbis">{plogo('inbis')}</a><a href="professional.html#sastre">{plogo('sastre')}</a></div>
   </div>
 </section>'''
     return documento(clave, f"{l['nombre']} · {l['lema']}", l["sub"], cuerpo)
@@ -756,7 +761,9 @@ def nosotros():
 if __name__ == "__main__":
     (AQUI / "index.html").write_text(inicio(), encoding="utf-8")
     for k in LINEAS:
-        (AQUI / f"{k}.html").write_text(linea(k), encoding="utf-8")
+        (AQUI / url(k)).write_text(linea(k), encoding="utf-8")
+        # la dirección vieja (go.html, stock.html…) manda a la nueva, para no romper enlaces ya compartidos
+        (AQUI / f"{k}.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>{URL[k]}</title><link rel="canonical" href="{url(k)}"><meta http-equiv="refresh" content="0; url={url(k)}"><script>location.replace("{url(k)}" + location.hash)</script><a href="{url(k)}">{URL[k]}</a>', encoding="utf-8")
     for nombre, f in (("home", home), ("professional", professional), ("precios", precios), ("nosotros", nosotros)):
         (AQUI / f"{nombre}.html").write_text(f(), encoding="utf-8")
-    print("Listo: index, home, stock, corporate, go, professional, precios, nosotros")
+    print("Listo: index, home, pixi, incor, abas, professional, precios, nosotros")
