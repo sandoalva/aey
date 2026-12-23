@@ -7,8 +7,8 @@
 :root {
   --tinta: #0E1A33; --navy: #132C61; --azul: #1F7AE0; --gris: #56637C; --suave: #9AA6BA; --linea: #E6EBF1;
   --panel: #F3F5F8; --blanco: #fff; --r: 32px; --wrap: 1280px;
-  --g-stock: linear-gradient(90deg, #FF3131, #FF914D); --g-corp: linear-gradient(90deg, #5DE0E6, #004AAD);
-  --g-go: linear-gradient(90deg, #89D957, #C5E264); --g-pro: linear-gradient(90deg, #FF5757, #8C52FF);
+  --g-stock: linear-gradient(90deg, #FF2A2A, #FF8C42); --g-corp: linear-gradient(90deg, #4DD8E0, #0039A6);
+  --g-go: linear-gradient(90deg, #7ED44B, #C4E05A); --g-pro: linear-gradient(90deg, #FF4A4A, #8A44FF); --g-home: linear-gradient(90deg, #3AA4F2, #0B7BE8);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -47,7 +47,10 @@ a:hover .flecha::after { transform: translateX(4px); }
 .plogo { display: inline-flex; align-items: baseline; gap: .22em; font-weight: 500; color: var(--navy); white-space: nowrap; letter-spacing: -0.01em; }
 .plogo b { font-weight: 800; font-size: 1.45em; letter-spacing: -0.02em; background: var(--g-pro); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .plogo.stock b { background-image: var(--g-stock); } .plogo.corporate b { background-image: var(--g-corp); }
-.plogo.go b { background-image: var(--g-go); } .plogo.professional b { background-image: var(--g-pro); }
+.plogo.go b { background-image: var(--g-go); } .plogo.professional b, .plogo.inbis b, .plogo.sastre b { background-image: var(--g-pro); }
+.plogo.home b { background-image: var(--g-home); }
+/* Productos (pixi, abas, incor, inbis): el nombre solo, en minúscula y Bold */
+.plogo.go b, .plogo.stock b, .plogo.corporate b, .plogo.inbis b { font-weight: 700; letter-spacing: -0.03em; }
 .plogo.claro { color: #fff; }
 .tag .plogo { font-size: 14px; }
 
@@ -661,9 +664,7 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .p-stock .a-medida { max-width: 760px; margin: 18px auto 0; text-align: center; }
 .precio.stock .monto, .precio.corp .monto { font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; color: #34497A; }
 /* Logo con plan: «AEY Corporate lite», el plan en la misma línea. Solo el plan destacado (tarjeta oscura) lleva el plan en color; los demás, en navy */
-.plogo.plan i { font-style: normal; }
-.plogo.plan.claro b { background: none; color: #fff; } .plogo.plan.claro > span { color: #fff; }
-.plogo.plan.claro i { -webkit-background-clip: text; background-clip: text; color: transparent; background-image: linear-gradient(90deg, #5DE0E6, #6FAEFF); }
-.plogo.stock.plan.claro i { background-image: var(--g-stock); }
+.plogo.plan > span { font-weight: 400; }  /* el plan va en navy (o blanco), peso normal: «abas base» */
+.plogo.plan.claro > span { color: #fff; }
 /* Precio sin monto: «Próximamente» toma el lugar del número */
 @media (max-width: 600px) { .p-corporate .funciones tbody th[scope="row"] { min-width: 150px; } .p-corporate .funciones th, .p-corporate .funciones td { padding-inline: 8px; font-size: 14px; } }
