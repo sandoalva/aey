@@ -117,6 +117,8 @@ def stk(nombre, clase, alt=""):
     return f'<img class="stk {clase}" src="stickers/{nombre}.svg" alt="{alt}" width="160" height="160" loading="lazy">'
 
 
+# Orden de la serie Home: de menor a mayor costo y complejidad.
+ORDEN = ("go", "corporate", "stock")
 STK_LINEA = {"stock": "caja-stock", "corporate": "organigrama-corporate", "go": "celular-go"}
 
 
@@ -230,22 +232,29 @@ def planes(clave):
         pie = f'<p class="fino a-medida"><b>A medida, con AEY sastre:</b> {FUERA_STOCK.lower()[0] + FUERA_STOCK[1:]}.</p>'
     cols = [n for n, _, _ in tarjetas]
     cards = "".join(panel(plogo_plan(clave, n, n == "pro"), para, f'<p class="alcance">{a}</p>', "plan") for n, para, a in tarjetas)
-    filas = "".join(f'<tr class="grupo"><th scope="rowgroup" colspan="{len(cols) + 1}">{g}</th></tr>'
-                    + "".join(f'<tr><th scope="row">{f}</th>{"".join(celda_corp(v) for v in vals)}</tr>' for f, *vals in fs)
-                    for g, fs in func)
+    def grupo(i, g, fs):
+        # Cada grupo plegable: su nombre y cuántas funciones trae, para leer la tabla por partes.
+        iguales = sum(len(set(v)) == 1 for _, *v in fs)
+        resumen = f"{len(fs)} funciones" + (" · en todos los planes" if iguales == len(fs) else f" · {len(fs) - iguales} cambian entre planes")
+        filas = "".join(f'<tr class="{"igual" if len(set(v)) == 1 else "dif"}"><th scope="row">{f}</th>{"".join(celda_corp(x) for x in v)}</tr>' for f, *v in fs)
+        return f'''<details class="fgrupo"{" open" if i == 0 else ""}><summary><b>{g}</b><span>{resumen}</span></summary>
+        <table><caption class="sr">{g}</caption><thead class="fcols"><tr><th scope="col">Función</th>{"".join(f'<th scope="col">{c}</th>' for c in cols)}</tr></thead><tbody>{filas}</tbody></table></details>'''
+    total = sum(len(fs) for _, fs in func)
     return f'''<div class="titulo planes-t">{tag('Planes')}<h2>{h2}</h2></div>
     <div class="tres planes-{len(cols)}">{cards}</div>
-    <div class="tabla funciones rise"><table>
-      <caption>Qué incluye cada plan de {LINEAS[clave]['nombre']}</caption>
-      <thead><tr><th scope="col">Función</th>{"".join(f'<th scope="col">{c}</th>' for c in cols)}</tr></thead>
-      <tbody>{filas}</tbody></table></div>
+    <div class="tabla funciones plegable rise">
+      <div class="f-cab"><p>Qué incluye cada plan de {LINEAS[clave]['nombre']} <small>{total} funciones en {len(func)} grupos</small></p>
+        <label class="solo-dif"><input type="checkbox"> Ver solo lo que cambia</label></div>
+      <div class="f-planes" aria-hidden="true" style="--n:{len(cols)}"><span></span>{"".join(f'<span>{c}</span>' for c in cols)}</div>
+      {"".join(grupo(i, g, fs) for i, (g, fs) in enumerate(func))}
+    </div>
     {pie}'''
 
 # Las tres formas de trabajar con AEY: serie Home, inbis y AEY sastre (sin montos para inbis y sastre por ahora).
 MODOS = [("Para quién", "Micro y pequeña empresa: pocas sedes, operación simple.", "Medianas empresas y cadenas con varias sedes.", "Empresas con procesos que ningún sistema cubre."),
-         ("Qué recibe", "pixi, abas o incor, listos para usar.", "Un solo sistema que une inventario y administración de todas sus sedes.", "Una intranet o un ERP diseñado desde cero para su empresa."),
+         ("Qué recibe", "pixi, incor o abas, listos para usar.", "Un solo sistema que une inventario y administración de todas sus sedes.", "Un sistema diseñado desde cero para su operación."),
          ("Cómo se parece", "Un terno hecho: le ajustamos las mangas y el ancho.", "Un terno de línea, con muchos más ajustes.", "Ir al sastre: un terno hecho a su medida."),
-         ("Quién se adapta", "Su empresa a AEY; ajustamos lo justo.", "inbis se configura para su operación, sin crear sistemas nuevos.", "El sistema a su empresa."),
+         ("Quién se adapta", "Su empresa a AEY; ajustamos lo justo.", "inbis se configura para su operación; los módulos nuevos se cotizan aparte.", "El sistema a su empresa."),
          ("Cómo se paga", "Mensualidad + implementación. pixi no tiene implementación.", "Licencia renovable, con contrato a largo plazo.", "Proyecto cotizado según lo que se construye."),
          ("Sus datos", "Son suyos, en la cuenta de Google de su empresa.", "Son suyos, en la cuenta de Google de su empresa.", "Son suyos, en la cuenta de Google de su empresa.")]
 
@@ -300,7 +309,7 @@ def pie(pagina):
       </div>
     </div>
     <nav class="pie-links" aria-label="Pie">
-      <div><b>Serie Home</b><a href="home.html">La serie</a><a href="go.html">pixi</a><a href="stock.html">abas</a><a href="corporate.html">incor</a></div>
+      <div><b>Serie Home</b><a href="home.html">La serie</a><a href="go.html">pixi</a><a href="corporate.html">incor</a><a href="stock.html">abas</a></div>
       <div><b>Serie Professional</b><a href="professional.html">La serie</a><a href="professional.html#inbis">inbis</a><a href="professional.html#sastre">AEY sastre</a></div>
       <div><b>AEY</b><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a></div>
     </nav>
@@ -316,7 +325,7 @@ def documento(pagina, titulo, descripcion, cuerpo, color="#132C61"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(titulo)}</title>
-<meta name="claude:search" content="Sitio web de AEY Enterprise Solutions, que ofrece sistemas de gestión en dos series: AEY Home (pixi, abas e incor, por suscripción, para la micro y pequeña empresa) y AEY Professional (inbis, con licencia renovable, y AEY sastre, a medida, para la mediana empresa). Muestra precios, el equipo y contacto por WhatsApp.">
+<meta name="claude:search" content="Sitio web de AEY Enterprise Solutions, que ofrece sistemas de gestión en dos series: AEY Home (pixi, incor y abas, por suscripción, para la micro y pequeña empresa) y AEY Professional (inbis, con licencia renovable, y AEY sastre, a medida, para la mediana empresa). Muestra precios, el equipo y contacto por WhatsApp.">
 <meta name="description" content="{escape(descripcion)}">
 <meta name="theme-color" content="{color}">
 <meta property="og:title" content="{escape(titulo)}">
@@ -368,7 +377,7 @@ def tabla_modos():
     filas = "".join(f"<tr><th scope=\"row\">{q}</th><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for q, a, b, c in MODOS)
     return f'''<div class="tabla rise"><table>
       <caption>Serie Home, inbis o AEY sastre: en qué se diferencian</caption>
-      <thead><tr><th scope="col"><span class="sr">Tema</span></th><th scope="col">Serie Home<small>Suscripción</small></th><th scope="col">inbis<small>Licencia renovable</small></th><th scope="col">AEY sastre<small>Proyecto a medida</small></th></tr></thead>
+      <thead><tr><th scope="col"><span class="sr">Tema</span></th><th scope="col">{plogo('home')}<small>Suscripción</small></th><th scope="col">{plogo('inbis')}<small>Licencia renovable</small></th><th scope="col">{plogo('sastre')}<small>Proyecto a medida</small></th></tr></thead>
       <tbody>{filas}</tbody></table></div>'''
 
 
@@ -395,9 +404,9 @@ def encabezado(etiqueta, h1, gris, sub, acciones, lado=""):
 
 def tarjetas_home():
     L = LINEAS
-    home = [("stock", "stock-inicio", "abas en el celular: valor en bodega y productos por atender", "Próximamente"),
+    home = [("go", "go-main", "pixi en el celular: la caja del día", "Llega en Q2 2027"),
             ("corporate", "corp-portada", "incor en el celular: ventas del mes y mensaje de Gerencia", "Próximamente"),
-            ("go", "go-main", "pixi en el celular: la caja del día", "Llega en Q2 2027")]
+            ("stock", "stock-inicio", "abas en el celular: valor en bodega y productos por atender", "Próximamente")]
     return "".join(f'''<a class="prod {k} rise" href="{k}.html">
         <div class="prod-vis">{telefono(img, alt)}{charm(k)}</div>
         <div class="prod-txt">{plogo(k)}<h3>{L[k]['lema']}</h3><p>{L[k]['corto']}</p><span class="prod-pie"><b>{precio}</b><span class="flecha">Conocer</span></span></div>
@@ -433,7 +442,7 @@ def inicio():
     <p class="go-txt">Ventas y stock de su tienda, desde el celular. Nuestro primer lanzamiento.</p>
     <div class="acts">{btn('Conocer pixi', 'go.html', '')}{btn('Avíseme cuando salga', wa('Hola AEY, quiero saber cuándo sale pixi.'), 'borde')}</div>
     <div class="go-tel">{telefono('go-main', 'pixi en el celular: la caja del día')}</div>
-    <p class="go-resto">abas, incor e inbis: próximamente.</p>
+    <p class="go-resto">incor, abas e inbis: próximamente.</p>
   </div>
 </section>
 
@@ -441,8 +450,8 @@ def inicio():
   <a class="mitad home" href="home.html">
     <p class="tag">Serie Home · micro y pequeña empresa</p>
     <h2>El terno hecho.</h2>
-    <p class="mitad-txt">pixi, abas e incor vienen listos, por suscripción. Les ajustamos las mangas y el ancho, y arrancan en días.</p>
-    <span class="serie-logos">{plogo('go')}{plogo('stock')}{plogo('corporate')}</span>
+    <p class="mitad-txt">pixi, incor y abas vienen listos, por suscripción. Les ajustamos las mangas y el ancho, y arrancan en días.</p>
+    <span class="serie-logos">{plogo('go')}{plogo('corporate')}{plogo('stock')}</span>
     <span class="flecha">Ver la serie Home</span>
   </a>
   <a class="mitad pro grano" href="professional.html">
@@ -467,7 +476,7 @@ def inicio():
 
 <section class="pantallas grano" aria-label="inbis en uso">
   <div class="wrap">
-    <div class="pant-txt rise"><h2>Una sola intranet. <span class="gris">Cada cargo ve lo suyo.</span></h2><p>inbis reúne el inventario, la administración, los comunicados y los documentos de todas sus sedes en un solo lugar, con la marca de su empresa.</p>{btn('Conocer inbis', 'professional.html#inbis', 'claro')}</div>
+    <div class="pant-txt rise"><p class="pant-logo">{plogo('inbis')}</p><h2>Una sola intranet. <span class="gris">Cada cargo ve lo suyo.</span></h2><p>inbis reúne el inventario, la administración, los comunicados y los documentos de todas sus sedes en un solo lugar, con la marca de su empresa.</p>{btn('Conocer inbis', 'professional.html#inbis', 'claro')}</div>
     <div class="rise">{maqueta("pro-escritorio", "inbis en la computadora: intranet con el comunicado del día, sus sistemas y la agenda", "pro-inicio", "inbis en el celular: comunicados por confirmar y acceso a sus sistemas", "tel-angulo")}</div>
   </div>
 </section>
@@ -502,7 +511,7 @@ def inicio():
       <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
       <label>Empresa o negocio<input name="empresa" autocomplete="organization" maxlength="100"></label>
       <label>WhatsApp o correo<input name="contacto" autocomplete="tel" required maxlength="100" inputmode="text"></label>
-      <label>¿Qué le interesa?<select name="solucion"><option>pixi</option><option>abas</option><option>incor</option><option>inbis</option><option>AEY sastre</option><option>Aún no sé</option></select></label>
+      <label>¿Qué le interesa?<select name="solucion"><option>pixi</option><option>incor</option><option>abas</option><option>inbis</option><option>AEY sastre</option><option>Aún no sé</option></select></label>
       <label>Cuéntenos de su negocio<textarea name="mensaje" maxlength="1000"></textarea></label>
       <input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Enviar mis datos</button>
@@ -511,14 +520,14 @@ def inicio():
   </div>
 </section>'''
     return documento("index", "AEY Enterprise Solutions · Engineering Business Success.",
-                     "Sistemas de gestión en dos series: AEY Home (pixi, abas e incor, por suscripción) y AEY Professional (inbis y AEY sastre, para la mediana empresa).", cuerpo)
+                     "Sistemas de gestión en dos series: AEY Home (pixi, incor y abas, por suscripción) y AEY Professional (inbis y AEY sastre, para la mediana empresa).", cuerpo)
 
 
 # ---------- Serie Home ----------
 def home():
     tarjetas = tarjetas_home()
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo("home")} · suscripción</p>', 'El terno hecho.', 'Para la micro y pequeña empresa.',
-                 'pixi, abas e incor vienen listos para la despensa, el local o la empresa con pocas sedes. Le ajustamos las mangas y el ancho: configuramos, cargamos sus datos y le enseñamos a usarlo. pixi llega en el segundo trimestre de 2027; abas e incor, próximamente.',
+                 'pixi, incor y abas vienen listos para la despensa, el local o la empresa con pocas sedes. Le ajustamos las mangas y el ancho: configuramos, cargamos sus datos y le enseñamos a usarlo. pixi llega en el segundo trimestre de 2027; incor y abas, próximamente.',
                  btn('Avíseme cuando salgan', wa('Hola AEY, quiero saber cuándo salen los sistemas de la serie Home.')) + btn('Ver precios', '#precios', 'borde'))}
 <section class="sec">
   <div class="wrap">
@@ -528,12 +537,12 @@ def home():
 <section class="sec gris-fondo" id="precios">
   <div class="wrap">
     <div class="titulo">{tag('Precios')}<h2>Una mensualidad clara. <span class="gris">Más una implementación baja; pixi no la tiene.</span></h2>{charm('grafica', 'charm charm-titulo')}</div>
-    <div class="precios tres-col">{''.join(precio_card(k) for k in ("go", "stock", "corporate"))}</div>
+    <div class="precios tres-col">{''.join(precio_card(k) for k in ORDEN)}</div>
     <p class="fino">En dólares, más impuestos de ley. Detalle completo en <a href="precios.html">Precios</a>.</p>
     {banda('¿Su empresa tiene varias sedes?', 'Eso es la serie Professional: inbis une todo en un solo sistema, y AEY sastre lo hace a su medida.', 'Conocer la serie Professional', 'professional.html')}
   </div>
 </section>'''
-    return documento("home", "AEY Home · pixi, abas e incor", "Serie AEY Home: pixi, abas e incor, listos para usar por suscripción, para la micro y pequeña empresa.", cuerpo)
+    return documento("home", "AEY Home · pixi, incor y abas", "Serie AEY Home: pixi, incor y abas, listos para usar por suscripción, para la micro y pequeña empresa.", cuerpo)
 
 
 # ---------- Productos de la serie Home ----------
@@ -545,6 +554,39 @@ TITULOS = {"corporate": f'<div class="titulo corp-t">{tag("Qué hace")}<h2>Seis 
 LADO = {"go": GO_LADO}
 
 
+# pixi presenta cada función como una escena: texto grande y el celular con sus pantallas, que se van pasando solas.
+# (charm, rótulo, titular, gris, texto, capturas, alt de la primera, equipo)
+ESCENAS_GO = [
+    ("recibo", "Vender", "Toque, cobre, listo.", "Una venta en tres pasos.",
+     "Elija los productos o escriba un monto suelto, cobre en efectivo o por transferencia y mande el recibo por WhatsApp.",
+     ["go-vender", "go-rapida", "go-recibo"], "pixi: nueva venta, monto suelto y venta lista con su recibo", "tel"),
+    ("stock", "Stock", "El stock se cuida solo.", "Cada venta lo descuenta.",
+     "Vea qué tiene, cuánto vale a precio de costo y qué está por acabarse, con un botón para comprarlo.",
+     ["go-stock"], "pixi: stock con el valor a precio de costo y los productos por reponer", "tel"),
+    ("campana", "Avisos", "Le avisa antes de que se acabe.", "Y cuando pasa algo fuera de lo común.",
+     "Productos bajo el mínimo, ventas grandes y compras guardadas, en un solo lugar.",
+     ["go-avisos"], "pixi: avisos de productos por acabarse y de una venta grande", "tel"),
+    ("billete", "Caja e informe", "¿Cuánto vendí hoy?", "La respuesta, apenas abre.",
+     "La caja del día por efectivo y transferencia, y la semana con lo que más se vende. Sin sumar a mano.",
+     ["go-main", "go-semana"], "pixi: la caja del día y el informe de la semana", "tel"),
+    ("camion", "Compras", "Anote lo que compra.", "Y a quién se lo compra.",
+     "Registre la compra y cómo la pagó: el stock sube solo al guardarla.",
+     ["go-compras"], "pixi: nueva compra a un proveedor", "tel"),
+    ("go", "En la computadora", "Y en pantalla grande, también.", "La misma cuenta, sin instalar nada.",
+     "Hecho para el celular. Si tiene computadora, abra pixi en el navegador y siga donde se quedó.",
+     ["go-escritorio-inicio"], "pixi en la computadora: la caja del día, la semana y las últimas ventas", "laptop"),
+]
+
+
+def escenas_go():
+    def equipo(caps, alt, tipo):
+        figs = "".join(_equipo(f"{'phone ' if tipo == 'tel' else 'equipo '}{tipo}", c, tipo, alt if i == 0 else "") for i, c in enumerate(caps))
+        return f'<div class="pase n{len(caps)}">{figs}</div>'
+    return "".join(f'''<article class="escena {tipo} rise">
+      <div class="esc-txt">{charm(ico, "ico")}<p class="esc-rot">{rot}</p><h2>{t} <span class="gris">{g}</span></h2><p>{p}</p></div>
+      {equipo(caps, alt, tipo)}</article>''' for ico, rot, t, g, p, caps, alt, tipo in ESCENAS_GO)
+
+
 def extra_panel(clave, i):
     if clave == "go":
         return charm(GO_ICONOS[i], 'ico')
@@ -553,7 +595,7 @@ def extra_panel(clave, i):
 
 def linea(clave):
     l = LINEAS[clave]
-    otras = [k for k in LINEAS if k != clave]
+    otras = [k for k in ORDEN if k != clave]
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema_html'] if clave in ("corporate", "stock") else l['lema'], '', l['sub'],
                  btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
                  LADO.get(clave, ""))}
@@ -561,7 +603,7 @@ def linea(clave):
   <div class="wrap">
     <div class="vitrina {clave} rise">{maqueta(*l['capturas'])}{charm(clave)}</div>
     {TITULOS.get(clave, "")}
-    <div class="tres">{''.join(panel(t, d, extra_panel(clave, i)) for i, (t, d) in enumerate(l['feats']))}</div>
+    {f'<div class="escenas">{escenas_go()}</div>' if clave == "go" else f'<div class="tres">{"".join(panel(t, d, extra_panel(clave, i)) for i, (t, d) in enumerate(l["feats"]))}</div>'}
     {planes(clave) if clave in ("corporate", "stock") else ""}
     {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], wa(l['precio_msg']))}
     {faq(l['faq'])}
@@ -577,11 +619,11 @@ def professional():
              ("Administración centralizada", "Lo de incor, en un solo lugar: cierres, finanzas, personal y pendientes de cada sede."),
              ("Una intranet para todos", "Comunicados, directorio, documentos y capacitación: cada cargo entra y ve lo suyo."),
              ("Con su marca", "Su logo y sus colores al frente. AEY firma discreto."),
-             ("Más ajustes que la serie Home", "Cargos, flujos, módulos y reportes se configuran para su operación."),
+             ("Más ajustes que la serie Home", "Cargos, flujos y reportes se configuran para su operación. ¿Necesita un módulo nuevo? Lo cotizamos aparte."),
              ("Licencia renovable", "Un contrato a largo plazo, con soporte y actualizaciones.")]
     sastre = [("Intranet a medida", "La casa digital de su empresa, pensada desde su organigrama y sus procesos."),
               ("ERP a medida", "Inventario, administración y los procesos propios de su industria, diseñados desde cero."),
-              ("Software para lo suyo", "El control que hoy vive en una hoja o en un cuaderno, convertido en sistema.")]
+              ("Para una operación única", "Cuando su operación no se parece a ninguna otra, el sistema se piensa desde cero para ella.")]
     pasos = [("Levantamiento", "Entendemos su operación y estimamos el trabajo."), ("Diseño", "Le mostramos las pantallas, con su marca, antes de construirlas."),
              ("Construcción", "Avances que usted prueba por etapas."), ("Entrega", "Puesta en marcha, capacitación y soporte.")]
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo("professional")} · mediana empresa</p>', 'Para la empresa que ya creció.', 'Varias sedes, un solo sistema.',
@@ -590,7 +632,7 @@ def professional():
 <section class="sec" id="inbis">
   <div class="wrap">
     <div class="vitrina professional rise">{charm("professional")}{maqueta("pro-escritorio", "inbis en la computadora: intranet con el comunicado del día, sus sistemas y la agenda", "pro-inicio", "inbis en el celular: comunicados por confirmar y acceso a sus sistemas")}</div>
-    <div class="titulo">{tag(plogo('inbis') + ' · licencia renovable')}<h2>Todo su negocio, en un solo sistema. <span class="gris">abas e incor, unidos para muchas sedes.</span></h2></div>
+    <div class="titulo">{tag(plogo('inbis') + ' · licencia renovable')}<h2>Todo su negocio, en un solo sistema. <span class="gris">incor y abas, unidos para muchas sedes.</span></h2></div>
     <div class="tres">{''.join(panel(t, d) for t, d in inbis)}</div>
     {banda('¿Conversamos sobre su empresa?', 'Le mostramos inbis con datos parecidos a los suyos.', 'Agendar una demostración', wa('Hola AEY, quiero una demostración de inbis.'))}
   </div>
@@ -610,9 +652,9 @@ def professional():
 
 # ---------- Precios ----------
 def precios():
-    preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. pixi no tiene implementación. abas e incor tendrán su precio al lanzamiento."),
+    preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. pixi no tiene implementación. incor y abas tendrán su precio al lanzamiento."),
                  ("¿Cuánto cuestan inbis y AEY sastre?", "Depende de sus sedes y de lo que necesite. Le enviamos una cotización por WhatsApp."),
-                 ("¿Puedo pasar de la serie Home a inbis?", "Sí. Lo que ya tiene en abas o incor sirve de punto de partida, y sus datos se mantienen."),
+                 ("¿Puedo pasar de la serie Home a inbis?", "Sí. Lo que ya tiene en incor o abas sirve de punto de partida, y sus datos se mantienen."),
                  ("¿AEY reemplaza mi sistema contable o de facturación?", "No. AEY ordena la gestión; la facturación electrónica y la contabilidad para el SRI siguen en el sistema que ya usa."),
                  ("¿Hay permanencia en la serie Home?", "No. La suscripción se paga mes a mes."),
                  ("¿Los precios incluyen impuestos?", "No. Son más impuestos de ley.")]
@@ -622,7 +664,7 @@ def precios():
 <section class="sec" id="suscripcion">
   <div class="wrap">
     <div class="titulo">{tag(plogo('home') + ' · suscripción')}<h2>Listo para usar. <span class="gris">Configuramos, cargamos sus datos y le enseñamos a usarlo.</span></h2></div>
-    <div class="precios tres-col">{''.join(precio_card(k) for k in ("go", "stock", "corporate"))}</div>
+    <div class="precios tres-col">{''.join(precio_card(k) for k in ORDEN)}</div>
   </div>
 </section>
 <section class="sec gris-fondo" id="licencia">
@@ -645,7 +687,7 @@ def precios():
   </div>
 </section>'''
     return documento("precios", "Precios · AEY Enterprise Solutions",
-                     "Precios de AEY: serie Home por suscripción (pixi $19; abas e incor, próximamente) y serie Professional (inbis y AEY sastre) por cotización.", cuerpo)
+                     "Precios de AEY: serie Home por suscripción (pixi $19; incor y abas, próximamente) y serie Professional (inbis y AEY sastre) por cotización.", cuerpo)
 
 
 # ---------- Nosotros ----------
