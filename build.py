@@ -62,8 +62,8 @@ LINEAS = {
                            ("¿Reemplaza a mi sistema contable?", "No. incor ordena la gestión interna y da seguimiento; la facturación electrónica y la contabilidad oficial siguen en su sistema actual.")]),
     "go": dict(nombre="pixi", clase="lite", foto="tienda", badge="Para la EPS",
                  lema="Lo simple, bien hecho.", lema_html="Lo simple, <em>bien hecho.</em>",
-                 corto="Ventas y stock desde el celular para la economía popular y solidaria, tiendas y emprendimientos.",
-                 sub="Ventas y stock desde el celular para tiendas, emprendimientos y la economía popular y solidaria.",
+                 corto="Ventas, fiado, metas y stock desde el celular para la economía popular y solidaria, tiendas y emprendimientos.",
+                 sub="Ventas, fiado, metas y stock desde el celular para tiendas, emprendimientos y la economía popular y solidaria.",
                  cta="Avíseme cuando salga", cta_msg="Hola AEY, quiero saber cuándo sale pixi.",
                  feats=[("Vender en segundos", "Registre cada venta desde el celular."),
                         ("Stock al día", "Se descuenta solo con cada venta."),
@@ -560,6 +560,12 @@ ESCENAS_GO = [
     ("recibo", "Vender", "Toque, cobre, listo.", "Una venta en tres pasos.",
      "Elija los productos o escriba un monto suelto, cobre en efectivo o por transferencia y mande el recibo por WhatsApp.",
      ["go-vender", "go-rapida", "go-recibo"], "pixi: nueva venta, monto suelto y venta lista con su recibo", "tel"),
+    ("encebollado", "Fiado", "El fiado, sin cuaderno.", "Sepa quién le debe y cuánto.",
+     "Venda al fiado con un toque. pixi junta lo que debe cada cliente y, cuando le paga, lo cobra en efectivo o por transferencia y entra a la caja del día.",
+     ["go-fiado"], "pixi: quién le debe y cuánto, con el botón para cobrar", "tel estrella"),
+    ("grafica", "Meta", "Póngase una meta. Y llegue.", "pixi le dice cuánto le falta.",
+     "Una meta para el día y otra para el mes. Cada venta mueve el medidor, y el informe le muestra los días que la cumplió.",
+     ["go-meta"], "pixi: la meta de hoy y la del mes, con lo que falta para llegar", "tel estrella"),
     ("stock", "Stock", "El stock se cuida solo.", "Cada venta lo descuenta.",
      "Vea qué tiene, cuánto vale a precio de costo y qué está por acabarse, con un botón para comprarlo.",
      ["go-stock"], "pixi: stock con el valor a precio de costo y los productos por reponer", "tel"),
@@ -580,10 +586,11 @@ ESCENAS_GO = [
 
 def escenas_go():
     def equipo(caps, alt, tipo):
+        tipo = tipo.split()[0]
         figs = "".join(_equipo(f"{'phone ' if tipo == 'tel' else 'equipo '}{tipo}", c, tipo, alt if i == 0 else "") for i, c in enumerate(caps))
         return f'<div class="pase n{len(caps)}">{figs}</div>'
     return "".join(f'''<article class="escena {tipo} rise">
-      <div class="esc-txt">{charm(ico, "ico")}<p class="esc-rot">{rot}</p><h2>{t} <span class="gris">{g}</span></h2><p>{p}</p></div>
+      <div class="esc-txt">{charm(ico, "ico")}<p class="esc-rot">{rot}{"<span>Lo mejor de pixi</span>" if "estrella" in tipo else ""}</p><h2>{t} <span class="gris">{g}</span></h2><p>{p}</p></div>
       {equipo(caps, alt, tipo)}</article>''' for ico, rot, t, g, p, caps, alt, tipo in ESCENAS_GO)
 
 
@@ -691,7 +698,16 @@ def precios():
 
 
 # ---------- Nosotros ----------
-EQUIPO_AEY = [("Christian Sandoval Alvarado", "COO"), ("Jay Raul", "CCO"), ("Lucas", "CTO")]
+# (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
+EQUIPO_AEY = [("Christian Sandoval Alvarado", "Chief Operations Officer (COO)", "sandoval"),
+              ("Jay Raul", "Chief Commercial Officer (CCO)", None),
+              ("Lucas", "Chief Technology Officer (CTO)", None)]
+
+
+def miembro(n, c, foto):
+    img = (f'<img src="img/equipo/{foto}.jpg" alt="{n}" width="480" height="480" loading="lazy">' if foto
+           else '<img src="charms/retrato.svg" alt="" width="200" height="200" loading="lazy">')
+    return f'<div class="panel miembro rise"><div><h3>{n}</h3><p>{c}</p></div><span class="retrato">{img}</span></div>'
 
 def nosotros():
     principios = [("Del Excel al sistema", "No miramos sus cifras: miramos su operación. Lo que hoy se copia a mano en Excel pasa a formularios y documentos que se generan solos: menos fricción, menos errores, y cada dato queda medido y convertido en estadística."),
@@ -719,7 +735,7 @@ def nosotros():
 <section class="sec">
   <div class="wrap">
     <div class="titulo">{tag('Equipo')}<h2>Quiénes hacen AEY.</h2></div>
-    <div class="tres">{''.join(panel(n, c) for n, c in EQUIPO_AEY)}</div>
+    <div class="tres">{''.join(miembro(*m) for m in EQUIPO_AEY)}</div>
   </div>
 </section>
 <section class="sec gris-fondo">
