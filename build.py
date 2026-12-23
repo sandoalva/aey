@@ -337,7 +337,10 @@ def documento(pagina, titulo, descripcion, cuerpo, color="#132C61"):
 <meta property="og:title" content="{escape(titulo)}">
 <meta property="og:description" content="{escape(descripcion)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/malecon.jpg">
+<meta property="og:image" content="https://sandoalva.github.io/aey/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="iconos/aey-64.png">
 <link rel="apple-touch-icon" href="iconos/aey-180.png">
 <link rel="manifest" href="manifest.webmanifest">
