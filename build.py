@@ -84,7 +84,7 @@ LINEAS = {
 # De frente en la página de cada sistema; inclinados solo en el inicio (y el monitor de Professional).
 # Tamaños de cada tipo de render (ancho, alto) para reservar espacio y evitar saltos.
 TAM = {"laptop": (1600, 957), "monitor": (1600, 1233), "monitor-angulo": (1600, 1563), "tel": (700, 1431), "tel-angulo": (900, 1122)}
-EQUIPO = {"pro-escritorio": "monitor-angulo"}  # el resto, portátil (MacBook 1512×982)
+EQUIPO = {"pro-escritorio": "monitor-angulo", "corp-escritorio": "monitor"}  # el resto, portátil (MacBook 1512×982)
 
 
 def _equipo(clase, img, tipo, alt):
@@ -712,7 +712,7 @@ def precios():
 # ---------- Nosotros ----------
 # (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
 EQUIPO_AEY = [("Christian Sandoval Alvarado", "Chief Operations Officer (COO)", "sandoval"),
-              ("Jay Raul Luzuriaga Guerrero", "Chief Commercial Officer (CCO)", "luzuriaga"),
+              ("Jay Raul L. Guerrero", "Chief Commercial Officer (CCO)", "luzuriaga"),
               ("Lucas", "Chief Technology Officer (CTO)", None)]
 
 
