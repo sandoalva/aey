@@ -763,3 +763,10 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
   .principios .p-ancho { grid-template-columns: 1fr; gap: 10px; padding: 30px; }
 }
 .principios + .cierre { margin-top: 56px; }
+/* redes en el pie: discretas, junto al aviso legal */
+.pie-fin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+.pie-fin .legal { margin: 0; }
+.redes { display: flex; gap: 18px; }
+.redes a { color: #9FB0CF; display: inline-flex; transition: color .2s; }
+.redes a:hover { color: #fff; }
+.redes svg { width: 18px; height: 18px; }

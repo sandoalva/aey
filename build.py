@@ -269,6 +269,8 @@ def url(k): return URL.get(k, k) + ".html"
 NAV = [("Series", "index.html#series", "grid"), ("Home", "home.html", "home"), ("Professional", "professional.html", "pro"),
        ("Precios", "precios.html", "tag"), ("Nosotros", "nosotros.html", "user")]
 ICON["pro"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>'
+ICON["ig"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'
+ICON["in"] = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.78-2.06 4.05 0 4.8 2.66 4.8 6.12V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>'
 ICON["user"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
 NOMBRE = {"stock": "abas", "corporate": "incor", "go": "pixi", "inbis": "inbis", "professional": "Professional", "sastre": "sastre", "home": "Home"}
 SERIE = ("professional", "sastre", "home")  # logos de serie: «AEY» en degradado + nombre en navy; los productos van solos, en minúscula
@@ -319,7 +321,10 @@ def pie(pagina):
       <div><b>Serie Professional</b><a href="professional.html">La serie</a><a href="professional.html#inbis">inbis</a><a href="professional.html#sastre">AEY sastre</a></div>
       <div><b>AEY</b><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a></div>
     </nav>
-    <p class="legal">© 2026 Christian N. Sandoval Alvarado, con el nombre comercial AEY Enterprise Management Solutions · Guayaquil.</p>
+    <div class="pie-fin">
+      <p class="legal">© 2026 Christian N. Sandoval Alvarado, con el nombre comercial AEY Enterprise Management Solutions · Guayaquil.</p>
+      <div class="redes"><a href="https://www.instagram.com/aeycorporate/" target="_blank" rel="noopener" aria-label="AEY en Instagram">{ICON['ig']}</a><a href="https://www.linkedin.com/company/aeyenterprisesolutions/" target="_blank" rel="noopener" aria-label="AEY en LinkedIn">{ICON['in']}</a></div>
+    </div>
   </div>
 </footer>'''
 
