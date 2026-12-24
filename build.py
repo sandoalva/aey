@@ -427,7 +427,7 @@ def cita(bio=""):
     return f'''<div class="wrap cita rise">
     {tag('Fundador')}
     <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
-    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval Alvarado</b>Fundador y COO de AEY</span></p>
+    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval-Alvarado</b>Fundador y COO de AEY</span></p>
     {bio}
   </div>'''
 
@@ -711,7 +711,7 @@ def precios():
 
 # ---------- Nosotros ----------
 # (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
-EQUIPO_AEY = [("Christian Sandoval Alvarado", "Chief Operations Officer (COO)", "sandoval"),
+EQUIPO_AEY = [("Christian N. Sandoval Alvarado", "Chief Operations Officer (COO)", "sandoval"),
               ("Jay Raul L. Guerrero", "Chief Commercial Officer (CCO)", "luzuriaga"),
               ("Lucas", "Chief Technology Officer (CTO)", None)]
 
@@ -758,7 +758,7 @@ def nosotros():
   </div>
 </section>'''
     return documento("nosotros", "Nosotros · AEY Enterprise Solutions",
-                     "AEY, The Business Engineering Company, fundada en Guayaquil por Christian Sandoval Alvarado: sistemas de gestión para empresas y emprendimientos.", cuerpo)
+                     "AEY, The Business Engineering Company, fundada en Guayaquil por Christian N. Sandoval Alvarado: sistemas de gestión para empresas y emprendimientos.", cuerpo)
 
 
 if __name__ == "__main__":
