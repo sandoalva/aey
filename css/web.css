@@ -763,15 +763,19 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
   .principios .p-ancho { grid-template-columns: 1fr; gap: 10px; padding: 30px; }
 }
 .principios + .cierre { margin-top: 56px; }
-/* cierre del pie: redes y aviso legal centrados */
-.pie-fin { display: flex; flex-direction: column-reverse; align-items: center; gap: 22px; text-align: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.14); }
-.pie-fin .legal { margin: 0; }
-.redes { display: flex; gap: 30px; }
-.redes a { color: #fff; display: inline-flex; opacity: .85; transition: opacity .2s; }
-.redes a:hover { opacity: 1; }
-.redes svg { width: 24px; height: 24px; }
-/* marca del pie: firma, frase y llamada con flecha */
+/* marca del pie: firma, lema, llamada con flecha y teléfono */
 .pie-marca { display: flex; flex-direction: column; gap: 26px; max-width: 420px; }
-.pie-texto { margin: 0; font-size: 17px; line-height: 1.5; color: #C9D5EA; }
 .pie-cta { color: #fff; text-decoration: none; }
 .pie-cta .flecha { flex-direction: row-reverse; }
+/* v6: menús junto a la firma; datos abajo; legal a la izquierda y redes en la esquina */
+.pie-a { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; gap: 48px 64px; }
+.pie-links b { white-space: nowrap; }
+.pie-a .pie-links { padding: 6px 0 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { .pie-a .pie-links { grid-template-columns: 1fr; } }
+.pie-fin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; padding-top: 28px; }
+.pie-fin .legal { margin: 0; }
+.redes { display: flex; gap: 26px; }
+.redes a { color: #fff; display: inline-flex; opacity: .85; transition: opacity .2s; }
+.redes a:hover { opacity: 1; }
+.redes svg { width: 22px; height: 22px; }
+@media (max-width: 960px) { .pie-a { grid-template-columns: 1fr; } }

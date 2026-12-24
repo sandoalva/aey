@@ -312,19 +312,16 @@ def pie(pagina):
     <div class="pie-a">
       <div class="pie-marca">
         <div class="firma-aey"><img src="logos/aey-icono-azul.png" alt="AEY" width="448" height="446" loading="lazy"><p>the<br>business<br>engineering<br>company.</p></div>
-        <p class="pie-texto">Su empresa no necesita que alguien lo haga todo. Necesita que todo funcione como un mismo sistema.</p>
-        <a class="pie-cta" href="{wa('Hola AEY, quiero una demostración.')}" target="_blank" rel="noopener"><span class="flecha">Agendar una demostración</span></a>
-      </div>
-      <div class="pie-id">
         <p class="pie-lema"><b>AEY Enterprise Management Solutions</b>Engineering Business Success.</p>
+        <a class="pie-cta" href="{wa('Hola AEY, quiero una demostración.')}" target="_blank" rel="noopener"><span class="flecha">Agendar una demostración</span></a>
         <div class="pie-tel"><a href="{wa()}" target="_blank" rel="noopener">{ICON['wa']}{WA_VISIBLE}</a><a href="tel:+{WA_NUM}">{ICON['phone']}Llamar</a></div>
       </div>
+      <nav class="pie-links" aria-label="Pie">
+        <div><b>Serie Home</b><a href="home.html">La serie</a><a href="pixi.html">pixi</a><a href="incor.html">incor</a><a href="abas.html">abas</a></div>
+        <div><b>Serie Professional</b><a href="professional.html">La serie</a><a href="professional.html#inbis">inbis</a><a href="professional.html#sastre">AEY sastre</a></div>
+        <div><b>AEY</b><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a></div>
+      </nav>
     </div>
-    <nav class="pie-links" aria-label="Pie">
-      <div><b>Serie Home</b><a href="home.html">La serie</a><a href="pixi.html">pixi</a><a href="incor.html">incor</a><a href="abas.html">abas</a></div>
-      <div><b>Serie Professional</b><a href="professional.html">La serie</a><a href="professional.html#inbis">inbis</a><a href="professional.html#sastre">AEY sastre</a></div>
-      <div><b>AEY</b><a href="precios.html">Precios</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a></div>
-    </nav>
     <div class="pie-fin">
       <p class="legal">© 2026 Christian N. Sandoval Alvarado, con el nombre comercial AEY Enterprise Management Solutions · Guayaquil.</p>
       <div class="redes"><a href="https://www.instagram.com/aeycorporate/" target="_blank" rel="noopener" aria-label="AEY en Instagram">{ICON['ig']}</a><a href="https://www.linkedin.com/company/aeyenterprisesolutions/" target="_blank" rel="noopener" aria-label="AEY en LinkedIn">{ICON['in']}</a></div>
