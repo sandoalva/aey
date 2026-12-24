@@ -310,7 +310,11 @@ def pie(pagina):
     return f'''<footer class="pie">
   <div class="wrap">
     <div class="pie-a">
-      <div class="firma-aey"><img src="logos/aey-icono-azul.png" alt="AEY" width="448" height="446" loading="lazy"><p>the<br>business<br>engineering<br>company.</p></div>
+      <div class="pie-marca">
+        <div class="firma-aey"><img src="logos/aey-icono-azul.png" alt="AEY" width="448" height="446" loading="lazy"><p>the<br>business<br>engineering<br>company.</p></div>
+        <p class="pie-texto">Su empresa no necesita que alguien lo haga todo. Necesita que todo funcione como un mismo sistema.</p>
+        <a class="pie-cta" href="{wa('Hola AEY, quiero una demostración.')}" target="_blank" rel="noopener"><span class="flecha">Agendar una demostración</span></a>
+      </div>
       <div class="pie-id">
         <p class="pie-lema"><b>AEY Enterprise Management Solutions</b>Engineering Business Success.</p>
         <div class="pie-tel"><a href="{wa()}" target="_blank" rel="noopener">{ICON['wa']}{WA_VISIBLE}</a><a href="tel:+{WA_NUM}">{ICON['phone']}Llamar</a></div>

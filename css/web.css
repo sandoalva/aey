@@ -763,10 +763,15 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
   .principios .p-ancho { grid-template-columns: 1fr; gap: 10px; padding: 30px; }
 }
 .principios + .cierre { margin-top: 56px; }
-/* redes en el pie: discretas, junto al aviso legal */
-.pie-fin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+/* cierre del pie: redes y aviso legal centrados */
+.pie-fin { display: flex; flex-direction: column-reverse; align-items: center; gap: 22px; text-align: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.14); }
 .pie-fin .legal { margin: 0; }
-.redes { display: flex; gap: 18px; }
-.redes a { color: #9FB0CF; display: inline-flex; transition: color .2s; }
-.redes a:hover { color: #fff; }
-.redes svg { width: 18px; height: 18px; }
+.redes { display: flex; gap: 30px; }
+.redes a { color: #fff; display: inline-flex; opacity: .85; transition: opacity .2s; }
+.redes a:hover { opacity: 1; }
+.redes svg { width: 24px; height: 24px; }
+/* marca del pie: firma, frase y llamada con flecha */
+.pie-marca { display: flex; flex-direction: column; gap: 26px; max-width: 420px; }
+.pie-texto { margin: 0; font-size: 17px; line-height: 1.5; color: #C9D5EA; }
+.pie-cta { color: #fff; text-decoration: none; }
+.pie-cta .flecha { flex-direction: row-reverse; }
