@@ -1,6 +1,6 @@
 /**
  * AEY · receptor del formulario de contacto del sitio web.
- * Cada solicitud queda en la hoja «Solicitudes» y llega un aviso por correo a quien implementa el script.
+ * Cada solicitud queda en la hoja «Solicitudes» y llega un aviso a infoaey@proton.me.
  * La hoja se crea sola la primera vez y su id se guarda en las propiedades del script.
  */
 const HOJA = 'Solicitudes';
@@ -22,7 +22,7 @@ function doPost(e) {
     lock.releaseLock();
   }
   try {
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'AEY · nueva solicitud: ' + d.nombre,
+    MailApp.sendEmail('infoaey@proton.me', 'AEY · nueva solicitud: ' + d.nombre,
       `${d.nombre}${d.empresa ? ' (' + d.empresa + ')' : ''}\nContacto: ${d.contacto}\nLe interesa: ${d.solucion}\n\n${d.mensaje}\n\nHoja: ${libro().getUrl()}`);
   } catch (err) { console.warn('No se pudo enviar el aviso: ' + err); } // la fila ya quedó guardada
   return respuesta({ ok: true });

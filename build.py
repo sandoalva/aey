@@ -6,17 +6,16 @@ from pathlib import Path
 from urllib.parse import quote
 
 AQUI = Path(__file__).parent
-WA_NUM = "593995370855"
-WA_VISIBLE = "099 537 0855"
+CORREO = "infoaey@proton.me"
 
 
-def wa(texto=""):
-    return f"https://wa.me/{WA_NUM}" + (f"?text={quote(texto)}" if texto else "")
+def contacto(texto=""):
+    """Formulario de la portada, con el mensaje ya escrito (js/aey.js lo lee de la dirección)."""
+    return "index.html" + (f"?mensaje={quote(texto)}" if texto else "") + "#contacto"
 
 
 ICON = {
-    "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>',
-    "phone": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>',
+    "correo": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     "grid": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
     "tag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
     "steps": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg>',
@@ -36,7 +35,7 @@ LINEAS = {
                          ("Reponer", "Mínimos calculados con el consumo real y prioridad A, B y C."),
                          ("Informes", "Valor de bodega, rotación, sin movimiento y por vencer, siempre con su periodo.")],
                   precio="Próximamente",
-                  precio_det="Estamos terminando abas. Escríbanos y le avisamos por WhatsApp apenas esté listo.",
+                  precio_det="Estamos terminando abas. Escríbanos y le avisamos apenas esté listo.",
                   capturas=("stock-escritorio", "Pantalla de abas en la computadora: valor en bodega, productos bajo mínimo y movimientos del día", "stock-inicio", "abas en el celular: valor en bodega y productos por atender"),
                   precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale abas.",
                   faq=[("¿Sirve si tengo varias sedes?", "Sí. El plan base ordena una sede; el plan pro maneja varias, cada una con sus bodegas y el total de la empresa."),
@@ -44,22 +43,22 @@ LINEAS = {
                        ("¿Qué pasa con mis datos?", "Viven en la cuenta de Google de su empresa. Son suyos, aunque deje de usar el sistema.")]),
     "corporate": dict(nombre="incor", clase="corp", foto="oficina", badge="Para gerencia",
                       lema="La empresa, en orden.", lema_html="La empresa, <em>en orden.</em>",
-                      corto="ERP corporativo: accesos por cargo, documentos y manuales, mensajes de Gerencia con confirmación de lectura, finanzas, cierres y pendientes.",
-                      sub="El ERP corporativo de su empresa: cada cargo ve lo suyo, Gerencia se comunica con todos y los pendientes no se pierden.",
+                      corto="ERP corporativo: facturación electrónica, nómina con décimos y horas extra, contabilidad y estados financieros, impuestos, cierres y documentos por cargo.",
+                      sub="El ERP corporativo de su empresa: factura, calcula la nómina, lleva la contabilidad y arma los estados financieros. Lo que hoy se hace a mano, lo hace incor.",
                       cta="Quiero incor", cta_msg="Hola AEY, quiero el ERP incor.",
-                      feats=[("Portada por cargo", "Cada persona entra y ve lo que le toca hacer hoy."),
+                      feats=[("Facturación electrónica", "Autorizada por el SRI al instante y enviada al cliente por WhatsApp."),
+                             ("Nómina sin calculadora", "Sueldos, horas extra, décimos, IESS y liquidaciones, calculados."),
+                             ("Contabilidad al día", "Cada movimiento genera su asiento; balances y estados financieros, listos."),
+                             ("Portada por cargo", "Cada persona entra y ve lo que le toca hacer hoy."),
                              ("Documentos y manuales", "La versión vigente, en un solo lugar."),
-                             ("Mensajes de Gerencia", "Con confirmación de lectura: sabe quién se enteró."),
-                             ("Finanzas y cierres", "Cierres diarios y cifras del mes, ordenados."),
-                             ("Pendientes", "Con semáforo, para que nada quede olvidado."),
-                             ("A su medida", "Áreas, cargos y permisos los ajusta su empresa.")],
+                             ("Mensajes de Gerencia", "Con confirmación de lectura: sabe quién se enteró.")],
                       precio="Próximamente",
-                      precio_det="Estamos terminando incor. Escríbanos y le avisamos por WhatsApp apenas esté listo.",
+                      precio_det="Estamos terminando incor. Escríbanos y le avisamos apenas esté listo.",
                       capturas=("corp-escritorio", "Portada de incor en la computadora: ventas del mes, mensaje de Gerencia, pendientes y cierres por revisar", "corp-portada", "incor en el celular: ventas del mes y mensaje de Gerencia"),
                       precio_cta="Avíseme cuando salga", precio_msg="Hola AEY, quiero saber cuándo sale incor.",
-                      faq=[("¿Cuándo sale?", "Próximamente. Escríbanos por WhatsApp y le avisamos apenas esté listo."),
+                      faq=[("¿Cuándo sale?", "Próximamente. Escríbanos y le avisamos apenas esté listo."),
                            ("¿Se conecta con abas?", "Sí. Las compras y facturas de bodega pasan a Administración para su seguimiento y pago."),
-                           ("¿Reemplaza a mi sistema contable?", "No. incor ordena la gestión interna y da seguimiento; la facturación electrónica y la contabilidad oficial siguen en su sistema actual.")]),
+                           ("¿Reemplaza a mi sistema contable?", "Sí. incor emite sus facturas electrónicas, lleva la contabilidad, la nómina y las declaraciones, y arma los estados financieros. Su contador entra con su propio acceso para revisarlos y firmarlos.")]),
     "go": dict(nombre="pixi", clase="lite", foto="tienda", badge="Para la EPS",
                  lema="Lo simple, bien hecho.", lema_html="Lo simple, <em>bien hecho.</em>",
                  corto="El ERP de la economía popular: ventas, fiado, metas y stock desde el celular para tiendas, comedores, huecas y emprendimientos.",
@@ -136,11 +135,11 @@ GALERIA = [
 
 # Serie Home, por suscripción, y la entrada a Professional. (cabecera, clase, sticker, desde, monto, periodo, detalle, botón, enlace)
 PRECIOS = {
-    "go": ("pixi", "lite", "celular-go", "Llega en Q2 2027", "$19", "al mes", "Al lanzamiento: dos meses de prueba, sin costo de implementación.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale pixi.")),
-    "stock": ("abas", "stock", "caja-stock", "Inventario por lotes", "Próximamente", "precio al lanzamiento", "Stock por bodega y percha, caducidades, kárdex, despachos y reposición.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale abas.")),
-    "corporate": ("incor", "corp", "organigrama-corporate", "ERP corporativo", "Próximamente", "precio al lanzamiento", "Accesos por cargo, documentos, mensajes de Gerencia, cierres y pendientes.", "Avíseme cuando salga", wa("Hola AEY, quiero saber cuándo sale incor.")),
-    "inbis": ("inbis", "pro", "grafica", "Licencia renovable", "Cotización", "según sus sedes", "Inventario y administración de todas sus sedes en un solo sistema, con contrato a largo plazo.", "Pedir cotización", wa("Hola AEY, quiero una cotización de inbis.")),
-    "sastre": ("AEY sastre", "pro", "grafica", "Proyecto a medida", "Cotización", "según el proyecto", "Intranet y ERP diseñados para su empresa, desde cero.", "Conversar mi proyecto", wa("Hola AEY, quiero conversar sobre un proyecto con AEY sastre.")),
+    "go": ("pixi", "lite", "celular-go", "Llega en Q2 2027", "$19", "al mes", "Al lanzamiento: dos meses de prueba, sin costo de implementación.", "Avíseme cuando salga", contacto("Hola AEY, quiero saber cuándo sale pixi.")),
+    "stock": ("abas", "stock", "caja-stock", "Inventario por lotes", "Próximamente", "precio al lanzamiento", "Stock por bodega y percha, caducidades, kárdex, despachos y reposición.", "Avíseme cuando salga", contacto("Hola AEY, quiero saber cuándo sale abas.")),
+    "corporate": ("incor", "corp", "organigrama-corporate", "ERP corporativo", "Próximamente", "precio al lanzamiento", "Accesos por cargo, documentos, mensajes de Gerencia, cierres y pendientes.", "Avíseme cuando salga", contacto("Hola AEY, quiero saber cuándo sale incor.")),
+    "inbis": ("inbis", "pro", "grafica", "Licencia renovable", "Cotización", "según sus sedes", "Inventario y administración de todas sus sedes en un solo sistema, con contrato a largo plazo.", "Pedir cotización", contacto("Hola AEY, quiero una cotización de inbis.")),
+    "sastre": ("AEY sastre", "pro", "grafica", "Proyecto a medida", "Cotización", "según el proyecto", "Intranet y ERP diseñados para su empresa, desde cero.", "Conversar mi proyecto", contacto("Hola AEY, quiero conversar sobre un proyecto con AEY sastre.")),
 }
 
 # Planes de Corporate (brief): nombre, mensualidad, implementación, alcance.
@@ -172,11 +171,48 @@ FUNC_CORP = [
         ("Análisis financiero: punto de equilibrio, liquidez y flujo de caja", "", "S", "S"),
         ("Control del gasto por cuenta", "", "S", "S"),
         ("Activos de la empresa: custodio, mantenimiento y etiquetas", "", "S", "S")]),
-    ("Personal", [
-        ("Fichas y documentos del personal, con vencimientos", "S", "S", "S"),
-        ("Nómina y roles de pago", "S", "S", "S"),
-        ("Asistencia: atrasos, faltas, vacaciones y horas extra", "", "S", "S"),
-        ("Solicitudes del personal: vacaciones y permisos", "", "S", "S")]),
+    ("Facturación electrónica", [
+        ("Facturas autorizadas por el SRI al instante, con su firma electrónica", "S", "S", "S"),
+        ("Notas de crédito y de débito", "S", "S", "S"),
+        ("Envío al cliente por correo y WhatsApp, con su PDF (RIDE)", "S", "S", "S"),
+        ("Clientes y productos guardados, con su IVA", "S", "S", "S"),
+        ("Cada factura pasa sola a por cobrar, a la contabilidad y al IVA", "S", "S", "S"),
+        ("Puntos de emisión", "1", "Uno por sede", "Por sede y empresa"),
+        ("Comprobantes de retención y liquidaciones de compra", "", "S", "S"),
+        ("Guías de remisión", "", "S", "S"),
+        ("Facturas recurrentes: arriendos, mensualidades y contratos", "", "S", "S")]),
+    ("Nómina y personal", [
+        ("Fichas, contratos y documentos del personal, con vencimientos", "S", "S", "S"),
+        ("Rol de pagos calculado: sueldo, comisiones, bonos y descuentos", "Mensual", "Mensual o quincenal", "Mensual o quincenal"),
+        ("Horas extra: suplementarias al 50 % y extraordinarias al 100 %", "S", "S", "S"),
+        ("Décimo tercero y décimo cuarto, acumulados o mes a mes, según elija cada persona", "S", "S", "S"),
+        ("Aportes al IESS, fondos de reserva y planilla lista para subir", "S", "S", "S"),
+        ("Vacaciones: días ganados, tomados y su pago", "S", "S", "S"),
+        ("Descuentos en el rol: atrasos, faltas, préstamos del IESS, pensiones alimenticias y anticipos", "S", "S", "S"),
+        ("Liquidación al salir: proporcionales, desahucio, despido y acta de finiquito", "S", "S", "S"),
+        ("Utilidades del 15 %, repartidas por días y cargas", "S", "S", "S"),
+        ("Rol de cada persona en su celular, con firma de recibido", "S", "S", "S"),
+        ("Retención del impuesto a la renta del personal y formulario 107", "", "S", "S"),
+        ("Asistencia: atrasos, faltas y horas extra, directo al rol", "", "S", "S"),
+        ("Solicitudes del personal: vacaciones y permisos", "", "S", "S"),
+        ("Costo del personal por área y sede", "", "S", "S")]),
+    ("Contabilidad y estados financieros", [
+        ("Asientos automáticos: cada venta, compra, cierre y rol se contabiliza solo", "S", "S", "S"),
+        ("Plan de cuentas de la Superintendencia de Compañías, adaptable", "S", "S", "S"),
+        ("Libro diario, mayor y balance de comprobación", "S", "S", "S"),
+        ("Estado de resultados del mes y del año", "S", "S", "S"),
+        ("Balance general (estado de situación financiera)", "S", "S", "S"),
+        ("Conciliación bancaria con el estado de cuenta", "1 cuenta", "S", "S"),
+        ("Declaraciones del SRI listas para subir", "IVA", "IVA, retenciones y ATS", "IVA, retenciones y ATS"),
+        ("Acceso para su contador: revisa, ajusta y firma", "S", "S", "S"),
+        ("Flujo de efectivo y cambios en el patrimonio", "", "S", "S"),
+        ("Depreciación de activos fijos, mes a mes", "", "S", "S"),
+        ("Impuesto a la renta anual y conciliación tributaria", "", "S", "S"),
+        ("Estados financieros para la Superintendencia, con notas", "", "S", "S"),
+        ("Presupuesto contra lo real, por cuenta", "", "S", "S"),
+        ("Cierre del mes y del año, con períodos bloqueados", "", "S", "S"),
+        ("Centros de costo por área y sede", "", "S", "S"),
+        ("Estados financieros consolidados del grupo", "", "", "S")]),
     ("Gestión y control", [
         ("Pendientes con semáforo y recordatorios", "S", "S", "S"),
         ("Imprimibles en PDF", "S", "Con su logo", "Con su logo"),
@@ -198,7 +234,7 @@ FUNC_CORP = [
         ("Importar ventas desde Excel y exportar a Google Sheets", "", "S", "S"),
         ("Conexión con otros sistemas", "", "", "S"),
         ("Usuarios", "5", "15", "Según uso"),
-        ("Soporte", "WhatsApp, horario laboral", "Prioritario", "Responsable asignado")])]
+        ("Soporte", "Por correo, horario laboral", "Prioritario", "Responsable asignado")])]
 
 
 def celda_corp(v):
@@ -300,10 +336,10 @@ def cabecera(pagina):
   <div class="wrap">
     <a class="marca" href="index.html" aria-label="AEY Enterprise Solutions, inicio"><b>AEY</b><span>Enterprise Solutions</span></a>
     <nav aria-label="Principal">{enlaces}</nav>
-    <a class="btn" href="{wa('Hola AEY, quiero una cotización.')}" target="_blank" rel="noopener">Cotizar</a>
+    <a class="btn" href="{contacto('Hola AEY, quiero una cotización.')}">Cotizar</a>
   </div>
 </header>
-<nav class="isla" aria-label="Menú">{isla}<a class="wa" href="{wa()}" target="_blank" rel="noopener">{ICON['wa']}<span>WhatsApp</span></a></nav>'''
+<nav class="isla" aria-label="Menú">{isla}<a class="contacto" href="{contacto()}">{ICON['correo']}<span>Contacto</span></a></nav>'''
 
 
 def pie(pagina):
@@ -313,8 +349,8 @@ def pie(pagina):
       <div class="pie-marca">
         <div class="firma-aey"><img src="logos/aey-icono-azul.png" alt="AEY" width="448" height="446" loading="lazy"><p>the<br>business<br>engineering<br>company.</p></div>
         <p class="pie-lema"><b>AEY Enterprise Management Solutions</b>Engineering Business Success.</p>
-        <a class="pie-cta" href="{wa('Hola AEY, quiero una demostración.')}" target="_blank" rel="noopener"><span class="flecha">Agendar una demostración</span></a>
-        <div class="pie-tel"><a href="{wa()}" target="_blank" rel="noopener">{ICON['wa']}{WA_VISIBLE}</a><a href="tel:+{WA_NUM}">{ICON['phone']}Llamar</a></div>
+        <a class="pie-cta" href="{contacto('Hola AEY, quiero una demostración.')}"><span class="flecha">Agendar una demostración</span></a>
+        <div class="pie-tel"><a href="mailto:{CORREO}">{ICON['correo']}{CORREO}</a></div>
       </div>
       <nav class="pie-links" aria-label="Pie">
         <div><b>Serie Home</b><a href="home.html">La serie</a><a href="pixi.html">pixi</a><a href="incor.html">incor</a><a href="abas.html">abas</a></div>
@@ -337,7 +373,7 @@ def documento(pagina, titulo, descripcion, cuerpo, color="#132C61"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(titulo)}</title>
-<meta name="claude:search" content="Sitio web de AEY Enterprise Solutions, que ofrece sistemas de gestión en dos series: AEY Home (pixi, incor y abas, por suscripción, para la micro y pequeña empresa) y AEY Professional (inbis, con licencia renovable, y AEY sastre, a medida, para la mediana empresa). Muestra precios, el equipo y contacto por WhatsApp.">
+<meta name="claude:search" content="Sitio web de AEY Enterprise Solutions, que ofrece sistemas de gestión en dos series: AEY Home (pixi, incor y abas, por suscripción, para la micro y pequeña empresa) y AEY Professional (inbis, con licencia renovable, y AEY sastre, a medida, para la mediana empresa). Muestra precios, el equipo y contacto por formulario o correo.">
 <meta name="description" content="{escape(descripcion)}">
 <meta name="theme-color" content="{color}">
 <meta property="og:title" content="{escape(titulo)}">
@@ -455,7 +491,7 @@ def inicio():
     <h2 id="h-go">{plogo('go')}</h2>
     <p class="go-lema">Lo simple, bien hecho.</p>
     <p class="go-txt">Ventas y stock de su tienda, desde el celular. Nuestro primer lanzamiento.</p>
-    <div class="acts">{btn('Conocer pixi', 'pixi.html', '')}{btn('Avíseme cuando salga', wa('Hola AEY, quiero saber cuándo sale pixi.'), 'borde')}</div>
+    <div class="acts">{btn('Conocer pixi', 'pixi.html', '')}{btn('Avíseme cuando salga', contacto('Hola AEY, quiero saber cuándo sale pixi.'), 'borde')}</div>
     <div class="go-tel">{telefono('go-main', 'pixi en el celular: la caja del día')}</div>
     <p class="go-resto">incor, abas e inbis: próximamente.</p>
   </div>
@@ -504,7 +540,7 @@ def inicio():
       {panel('Para la empresa que crece', 'inbis para medianas empresas y cadenas; AEY sastre, intranet y ERP a medida: la serie Professional.', '<span class="num">02</span>')}
       {panel('Implementación', 'Procesos definidos y responsables claros: configuramos, cargamos sus datos y dejamos a su equipo trabajando.', '<span class="num">03</span>')}
       {panel('Capacitación', 'Sesiones para que cada cargo use lo suyo con confianza.', '<span class="num">04</span>')}
-      {panel('Acompañamiento', 'Soporte por WhatsApp, con nombre y apellido.', '<span class="num">05</span>')}
+      {panel('Acompañamiento', 'Soporte con nombre y apellido.', '<span class="num">05</span>')}
       {panel('Cifras con su periodo', 'Cada número dice qué mide, de qué fecha a qué fecha y de dónde sale.', '<span class="num">06</span>')}
     </div>
   </div>
@@ -518,14 +554,14 @@ def inicio():
   <div class="wrap">
     <div>
       {tag('Contacto')}
-      <h2>Hablemos de su negocio. <span class="gris">Le respondemos por WhatsApp, con un número y no con un folleto.</span></h2>
-      <div class="acts">{btn(ICON['wa'] + 'Escribir por WhatsApp', wa(), '')}</div>
+      <h2>Hablemos de su negocio. <span class="gris">Le respondemos con un número, no con un folleto.</span></h2>
+      <div class="acts">{btn(ICON['correo'] + CORREO, 'mailto:' + CORREO, '')}</div>
     </div>
     <form class="lead" novalidate>
       <h3>Le escribimos nosotros</h3>
       <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
       <label>Empresa o negocio<input name="empresa" autocomplete="organization" maxlength="100"></label>
-      <label>WhatsApp o correo<input name="contacto" autocomplete="tel" required maxlength="100" inputmode="text"></label>
+      <label>Correo o teléfono<input name="contacto" autocomplete="email" required maxlength="100" inputmode="text"></label>
       <label>¿Qué le interesa?<select name="solucion"><option>pixi</option><option>incor</option><option>abas</option><option>inbis</option><option>AEY sastre</option><option>Aún no sé</option></select></label>
       <label>Cuéntenos de su negocio<textarea name="mensaje" maxlength="1000"></textarea></label>
       <input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -543,7 +579,7 @@ def home():
     tarjetas = tarjetas_home()
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo("home")} · suscripción</p>', 'El terno hecho.', 'Para la micro y pequeña empresa.',
                  'pixi, incor y abas vienen listos para la despensa, el local o la empresa con pocas sedes. Le ajustamos las mangas y el ancho: configuramos, cargamos sus datos y le enseñamos a usarlo. pixi llega en el segundo trimestre de 2027; incor y abas, próximamente.',
-                 btn('Avíseme cuando salgan', wa('Hola AEY, quiero saber cuándo salen los sistemas de la serie Home.')) + btn('Ver precios', '#precios', 'borde'))}
+                 btn('Avíseme cuando salgan', contacto('Hola AEY, quiero saber cuándo salen los sistemas de la serie Home.')) + btn('Ver precios', '#precios', 'borde'))}
 <section class="sec">
   <div class="wrap">
     <div class="prods">{tarjetas}</div>
@@ -622,7 +658,7 @@ def linea(clave):
     l = LINEAS[clave]
     otras = [k for k in ORDEN if k != clave]
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo(clave)} · {"Llega en Q2 2027" if clave == "go" else "Próximamente"}</p>', l['lema_html'] if clave in ("corporate", "stock") else l['lema'], '', l['sub'],
-                 btn(l['cta'], wa(l['cta_msg'])) + btn('Agendar una demostración', wa('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
+                 btn(l['cta'], contacto(l['cta_msg'])) + btn('Agendar una demostración', contacto('Hola AEY, quiero una demostración de ' + l['nombre'] + '.'), 'borde'),
                  LADO.get(clave, ""))}
 <section class="sec">
   <div class="wrap">
@@ -630,7 +666,7 @@ def linea(clave):
     {TITULOS.get(clave, "")}
     {f'<div class="escenas">{escenas_go()}</div>' if clave == "go" else f'<div class="tres">{"".join(panel(t, d, extra_panel(clave, i)) for i, (t, d) in enumerate(l["feats"]))}</div>'}
     {planes(clave) if clave in ("corporate", "stock") else ""}
-    {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], wa(l['precio_msg']))}
+    {banda(l['precio'], l['precio_det'] + (' Más impuestos de ley.' if '$' in l['precio'] else ''), l['precio_cta'], contacto(l['precio_msg']))}
     {faq(l['faq'])}
     <div class="otras"><span>Otras soluciones</span>{''.join(f'<a href="{url(k)}">{plogo(k)}</a>' for k in otras)}<a href="professional.html#inbis">{plogo('inbis')}</a><a href="professional.html#sastre">{plogo('sastre')}</a></div>
   </div>
@@ -653,13 +689,13 @@ def professional():
              ("Construcción", "Avances que usted prueba por etapas."), ("Entrega", "Puesta en marcha, capacitación y soporte.")]
     cuerpo = f'''{encabezado(f'<p class="tag">{plogo("professional")} · mediana empresa</p>', 'Para la empresa que ya creció.', 'Varias sedes, un solo sistema.',
                  'Para medianas empresas y cadenas con una operación compleja y varias sedes. inbis une inventario y administración en un solo sistema; AEY sastre hace su intranet y su ERP a la medida.',
-                 btn('Conversar sobre mi empresa', wa('Hola AEY, quiero conversar sobre la serie AEY Professional.')) + btn('Conocer inbis', '#inbis', 'borde'))}
+                 btn('Conversar sobre mi empresa', contacto('Hola AEY, quiero conversar sobre la serie AEY Professional.')) + btn('Conocer inbis', '#inbis', 'borde'))}
 <section class="sec" id="inbis">
   <div class="wrap">
     <div class="vitrina professional rise">{charm("professional")}{maqueta("pro-escritorio", "inbis en la computadora: intranet con el comunicado del día, sus sistemas y la agenda", "pro-inicio", "inbis en el celular: comunicados por confirmar y acceso a sus sistemas")}</div>
     <div class="titulo">{tag(plogo('inbis') + ' · licencia renovable')}<h2>Todo su negocio, en un solo sistema. <span class="gris">incor y abas, unidos para muchas sedes.</span></h2></div>
     <div class="tres">{''.join(panel(t, d) for t, d in inbis)}</div>
-    {banda('¿Conversamos sobre su empresa?', 'Le mostramos inbis con datos parecidos a los suyos.', 'Agendar una demostración', wa('Hola AEY, quiero una demostración de inbis.'))}
+    {banda('¿Conversamos sobre su empresa?', 'Le mostramos inbis con datos parecidos a los suyos.', 'Agendar una demostración', contacto('Hola AEY, quiero una demostración de inbis.'))}
   </div>
 </section>
 <section class="sec gris-fondo" id="sastre">
@@ -668,7 +704,7 @@ def professional():
     <div class="tres">{''.join(panel(t, d) for t, d in sastre)}</div>
     <ol class="pasos">{''.join(f'<li class="rise"><b>{i:02d}</b><strong>{t}</strong><span>{d}</span></li>' for i, (t, d) in enumerate(pasos, 1))}</ol>
     {tabla_modos()}
-    {banda('¿Tiene un proyecto en mente?', 'Cuéntenos qué necesita y le decimos cómo lo haríamos.', 'Conversar mi proyecto', wa('Hola AEY, quiero conversar sobre un proyecto con AEY sastre.'))}
+    {banda('¿Tiene un proyecto en mente?', 'Cuéntenos qué necesita y le decimos cómo lo haríamos.', 'Conversar mi proyecto', contacto('Hola AEY, quiero conversar sobre un proyecto con AEY sastre.'))}
   </div>
 </section>'''
     return documento("professional", "AEY Professional · inbis y AEY sastre",
@@ -678,9 +714,9 @@ def professional():
 # ---------- Precios ----------
 def precios():
     preguntas = [("¿Qué es la implementación?", "Configurar el sistema para su empresa, cargar sus productos, usuarios y datos iniciales, y enseñarle a usarlo. pixi no tiene implementación. incor y abas tendrán su precio al lanzamiento."),
-                 ("¿Cuánto cuestan inbis y AEY sastre?", "Depende de sus sedes y de lo que necesite. Le enviamos una cotización por WhatsApp."),
+                 ("¿Cuánto cuestan inbis y AEY sastre?", "Depende de sus sedes y de lo que necesite. Le enviamos una cotización por correo."),
                  ("¿Puedo pasar de la serie Home a inbis?", "Sí. Lo que ya tiene en incor o abas sirve de punto de partida, y sus datos se mantienen."),
-                 ("¿AEY reemplaza mi sistema contable o de facturación?", "No. AEY ordena la gestión; la facturación electrónica y la contabilidad para el SRI siguen en el sistema que ya usa."),
+                 ("¿AEY reemplaza mi sistema contable o de facturación?", "incor sí: emite facturas electrónicas y lleva la contabilidad, la nómina y las declaraciones del SRI. pixi y abas ordenan ventas e inventario, y se conectan con incor."),
                  ("¿Hay permanencia en la serie Home?", "No. La suscripción se paga mes a mes."),
                  ("¿Los precios incluyen impuestos?", "No. Son más impuestos de ley.")]
     cuerpo = f'''{encabezado(tag('Precios'), 'Tarifas claras.', 'Lo que ve es lo que paga.',
@@ -708,7 +744,7 @@ def precios():
     </div>
     <p class="fino">Precios en dólares de los Estados Unidos de América, más impuestos de ley. El costo de Google Workspace, si lo tiene, lo paga su empresa.</p>
     {faq(preguntas)}
-    {banda('Pida su cotización', 'Le respondemos por WhatsApp con un número, no con un folleto.', 'Cotizar por WhatsApp', wa('Hola AEY, quiero una cotización.'))}
+    {banda('Pida su cotización', 'Le respondemos con un número, no con un folleto.', 'Pedir cotización', contacto('Hola AEY, quiero una cotización.'))}
   </div>
 </section>'''
     return documento("precios", "Precios · AEY Enterprise Solutions",
@@ -732,13 +768,13 @@ def nosotros():
                   ("Diseñar para quien lo usa", "La cajera, la bodega y la gerente ven lo suyo, con botones que dicen lo que hacen."),
                   ("Lo simple, bien hecho", "Pocas pantallas, claras, que su equipo entiende el primer día."),
                   ("Sus datos son suyos", "Viven en la cuenta de Google de su empresa. Si un día se va, se los lleva."),
-                  ("Cerca de usted", "Soporte por WhatsApp, con nombre y apellido, esté donde esté."),
+                  ("Cerca de usted", "Soporte con nombre y apellido, esté donde esté."),
                   ("Crecer por etapas", "Empiece con lo que necesita hoy; el resto se suma cuando haga falta."),
                   ("Del incendio al proceso", "Lo que hoy se resuelve como contingencia queda ordenado en un proceso, con responsable y seguimiento.")]
     bio = '<div class="bios"><p class="bio">Diseña soluciones de gestión con una mirada transversal: los números, los procesos y las personas que hacen el trabajo todos los días. Antes de escribir una sola pantalla, se sienta a entender cómo funciona la operación: qué entra, qué sale, quién decide y dónde se pierde el tiempo.</p><p class="bio">Piensa la gestión como la transmisión de un motor: recibe la dirección, la reparte entre las áreas y la convierte en ejecución coordinada. Su meta es que cada empresa pase de apagar incendios a trabajar con procesos, responsables y seguimiento.</p></div>'
     cuerpo = f'''{encabezado(tag('Nosotros'), 'Somos AEY.', 'Ingeniería aplicada a que su negocio funcione.',
                  'AEY Enterprise Management Solutions diseña sistemas de gestión para empresas, emprendimientos y la economía popular y solidaria.',
-                 btn('Escribir por WhatsApp', wa('Hola AEY, quiero conversar sobre mi empresa.')), '<div class="cuadro grano"><img src="logos/aey-isotipo-blanco.png" alt="" width="1162" height="496" loading="lazy"><p>The Business Engineering Company</p></div>')}
+                 btn('Escribirnos', contacto('Hola AEY, quiero conversar sobre mi empresa.')), '<div class="cuadro grano"><img src="logos/aey-isotipo-blanco.png" alt="" width="1162" height="496" loading="lazy"><p>The Business Engineering Company</p></div>')}
 <section class="sec orgullo-sec">
   <div class="wrap">
     <div class="orgullo grano rise">
@@ -760,7 +796,7 @@ def nosotros():
   <div class="wrap">
     <div class="titulo">{tag('Cómo pensamos')}<h2>Que su empresa no dependa de esfuerzos individuales. <span class="gris">Así diseñamos cada sistema.</span></h2></div>
     <div class="principios">{''.join(panel(t, d, f'<span class="num">{i:02d}</span>', 'p-ancho' if i == 1 else '') for i, (t, d) in enumerate(principios, 1))}</div>
-    <div class="cierre">{banda('Hablemos de su negocio', 'Cuéntenos qué quiere ordenar y le decimos cómo.', 'Escribir por WhatsApp', wa('Hola AEY, quiero conversar sobre mi empresa.'))}</div>
+    <div class="cierre">{banda('Hablemos de su negocio', 'Cuéntenos qué quiere ordenar y le decimos cómo.', 'Escribirnos', contacto('Hola AEY, quiero conversar sobre mi empresa.'))}</div>
   </div>
 </section>'''
     return documento("nosotros", "Nosotros · AEY Enterprise Solutions",
