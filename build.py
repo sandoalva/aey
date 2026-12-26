@@ -8,6 +8,9 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 AQUI = Path(__file__).parent
+# cambia con cada cambio de estilos o JS, para que el navegador no use la copia vieja
+import hashlib
+VERSION = hashlib.sha1((AQUI / "css/web.css").read_bytes() + (AQUI / "js/aey.js").read_bytes()).hexdigest()[:8]
 CORREO = "infoaey@proton.me"
 
 
@@ -390,7 +393,7 @@ def documento(pagina, titulo, descripcion, cuerpo, color="#132C61"):
 <link rel="apple-touch-icon" href="iconos/aey-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/Switzer-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="css/web.css">
+<link rel="stylesheet" href="css/web.css?v={VERSION}">
 </head>
 <body class="p-{pagina}">
 {cabecera(pagina)}
@@ -398,7 +401,7 @@ def documento(pagina, titulo, descripcion, cuerpo, color="#132C61"):
 {cuerpo}
 </main>
 {pie(pagina)}
-<script src="js/aey.js" defer></script>
+<script src="js/aey.js?v={VERSION}" defer></script>
 </body>
 </html>
 '''

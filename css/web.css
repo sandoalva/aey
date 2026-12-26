@@ -805,13 +805,18 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .redes .idioma svg { width: 18px; height: 18px; }
 .miembro .m-cab { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
 .miembro .retrato { width: 80px; height: 80px; }
-/* Tarjetas del liderazgo: mismo alto, nombre en dos líneas y «Ver responsabilidades» alineado abajo */
+/* Tarjetas del liderazgo: filas compartidas (subgrid) para que foto, textos y «Ver responsabilidades» queden alineados sin huecos */
 .tres:has(.miembro) { align-items: stretch; }
-.miembro h3 { min-height: 2.3em; }
-.miembro .cargo { line-height: 1.25; min-height: 2.5em; }
-.miembro .sigla { line-height: 1.25; }
-.miembro .m-areas { margin-top: auto; padding-top: 0; }
-.miembro .m-texto { margin-bottom: 20px; }
+.panel.miembro { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 20px; }
+.miembro .m-cab { align-self: start; }
+.miembro .cargo, .miembro .sigla { line-height: 1.25; }
+.miembro .m-texto { margin: 0; }
+.miembro .m-areas { margin-top: 0; align-self: end; }
 /* Etiquetas: siempre con burbuja visible; en fondo gris, burbuja blanca */
 .gris-fondo .tag { background: #fff; }
 .titulo .tag { font-size: 16px; padding: 9px 16px; }
+/* Nosotros: el bloque azul y la cita del fundador van seguidos, sin doble margen */
+.orgullo-sec { padding-bottom: 0; }
+.orgullo-sec + .sec { padding-top: 72px; }
+/* Cita del fundador: tres renglones (ancho en em, así se mantiene con cualquier tamaño de letra) */
+.cita blockquote { max-width: 12.5em; }
