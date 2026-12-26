@@ -473,9 +473,9 @@ def tarjetas_home():
 def cita(bio=""):
     """La frase del fundador como statement, con su foto pequeña y redonda."""
     return f'''<div class="wrap cita rise">
-    {tag('Fundador')}
+    {tag('Cofundador')}
     <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
-    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval-Alvarado</b>Founder &amp; COO · AEY</span></p>
+    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval-Alvarado</b>Co-founder &amp; COO · AEY</span></p>
     {bio}
   </div>'''
 
@@ -760,27 +760,20 @@ def precios():
 # ---------- Nosotros ----------
 # (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
 EQUIPO_AEY = [
-    ("Christian N. Sandoval Alvarado", "Founder &amp; Vice President, Operations", "Chief Operating Officer (COO)", "sandoval",
-     "Dirige las operaciones del negocio, la estrategia de producto y el desarrollo organizacional. Supervisa la concepción, el diseño y la implementación de los productos y soluciones de AEY.",
-     ["Estrategia y gestión de producto", "Operaciones y arquitectura de procesos", "Diseño de producto (UX/UI)", "Experiencia del cliente (CX)",
-      "Estrategia y desarrollo corporativo", "Gestión e implementación de proyectos", "Estrategia de marca y comunicación corporativa"]),
-    ("Jay Raul L. Guerrero", "Vice President, Commercial &amp; Marketing", "Chief Commercial Officer (CCO)", "luzuriaga",
-     "Dirige la estrategia comercial, el desarrollo de negocios y la relación con los clientes. Impulsa la expansión a nuevos mercados y establece alianzas estratégicas.",
-     ["Estrategia y desarrollo comercial", "Desarrollo de negocios", "Ventas y crecimiento de ingresos", "Relación con clientes y gestión de cuentas",
-      "Estrategia de marketing", "Alianzas estratégicas", "Investigación y expansión de mercados"]),
-    ("Lucas Ordoñez", "Vice President, Software Engineering", "Chief Technology Officer (CTO)", None,
-     "Dirige la ingeniería y el desarrollo tecnológico de las soluciones de AEY. Supervisa la arquitectura técnica, la infraestructura y los procesos de ingeniería que sostienen sus productos.",
-     ["Ingeniería y desarrollo de software", "Arquitectura de software", "Infraestructura en la nube y administración de sistemas", "DevOps y despliegue",
-      "Ciberseguridad y gestión de datos", "Integración de sistemas", "Investigación y desarrollo técnico"]),
+    ("Christian N. Sandoval Alvarado", "Co-founder &amp; VP, Operations", "Chief Operating Officer (COO)", "sandoval",
+     "Dirige las operaciones del negocio, la estrategia de producto y el desarrollo organizacional. Supervisa la concepción, el diseño y la implementación de los productos y soluciones de AEY."),
+    ("Jay Raul L. Guerrero", "Co-founder &amp; VP, Commercial &amp; Marketing", "Chief Commercial Officer (CCO)", "luzuriaga",
+     "Dirige la estrategia comercial, el desarrollo de negocios y la relación con los clientes. Impulsa la expansión a nuevos mercados y establece alianzas estratégicas."),
+    ("Lucas Ordoñez", "VP, Software Engineering", "Chief Technology Officer (CTO)", None,
+     "Dirige la ingeniería y el desarrollo tecnológico de las soluciones de AEY. Supervisa la arquitectura técnica, la infraestructura y los procesos de ingeniería que sostienen sus productos."),
 ]
 
 
-def miembro(n, vp, sigla, foto, texto, areas):
+def miembro(n, vp, sigla, foto, texto):
     img = (f'<img src="img/equipo/{foto}.jpg" alt="{n}" width="480" height="480" loading="lazy">' if foto
            else '<img src="charms/retrato.svg" alt="" width="200" height="200" loading="lazy">')
-    lista = "".join(f"<li>{x}</li>" for x in areas)
     return (f'<div class="panel miembro rise"><div class="m-cab"><div><h3>{n}</h3><p class="cargo">{vp}</p><p class="sigla">{sigla}</p></div><span class="retrato">{img}</span></div>'
-            f'<p class="m-texto">{texto}</p><details class="m-areas"><summary>Ver responsabilidades</summary><p class="m-tit">Áreas de responsabilidad</p><ul>{lista}</ul></details></div>')
+            f'<details class="m-desc" open><summary>Descripción</summary><p>{texto}</p></details></div>')
 
 def nosotros():
     principios = [("Del Excel al sistema", "No miramos sus cifras: miramos su operación. Lo que hoy se copia a mano en Excel pasa a formularios y documentos que se generan solos: menos fricción, menos errores, y cada dato queda medido y convertido en estadística."),
@@ -793,7 +786,7 @@ def nosotros():
     bio = '<div class="bios"><p class="bio">Diseña soluciones de gestión con una mirada transversal: los números, los procesos y las personas que hacen el trabajo todos los días. Antes de escribir una sola pantalla, se sienta a entender cómo funciona la operación: qué entra, qué sale, quién decide y dónde se pierde el tiempo.</p><p class="bio">Piensa la gestión como la transmisión de un motor: recibe la dirección, la reparte entre las áreas y la convierte en ejecución coordinada. Su meta es que cada empresa pase de apagar incendios a trabajar con procesos, responsables y seguimiento.</p></div>'
     cuerpo = f'''{encabezado(tag('Nosotros'), 'Somos AEY.', 'Ingeniería aplicada a que su negocio funcione.',
                  'AEY Enterprise Management Solutions diseña sistemas de gestión para empresas, emprendimientos y la economía popular y solidaria.',
-                 btn('Escribirnos', contacto('Hola AEY, quiero conversar sobre mi empresa.')), '<div class="cuadro grano"><img src="logos/aey-isotipo-blanco.png" alt="" width="1162" height="496" loading="lazy"><p>The Business Engineering Company</p></div>')}
+                 btn('Conversemos', contacto('Hola AEY, quiero conversar sobre mi empresa.')), '<div class="cuadro grano"><img src="logos/aey-isotipo-blanco.png" alt="" width="1162" height="496" loading="lazy"><p>The Business Engineering Company</p></div>')}
 <section class="sec orgullo-sec">
   <div class="wrap">
     <div class="orgullo grano rise">
@@ -819,11 +812,11 @@ def nosotros():
   <div class="wrap">
     <div class="titulo">{tag('Cómo pensamos')}<h2>Que su empresa no dependa de esfuerzos individuales. <span class="gris">Así diseñamos cada sistema.</span></h2></div>
     <div class="principios">{''.join(panel(t, d, f'<span class="num">{i:02d}</span>', 'p-ancho' if i == 1 else '') for i, (t, d) in enumerate(principios, 1))}</div>
-    <div class="cierre">{banda('Hablemos de su negocio', 'Cuéntenos qué quiere ordenar y le decimos cómo.', 'Escribirnos', contacto('Hola AEY, quiero conversar sobre mi empresa.'))}</div>
+    <div class="cierre">{banda('Hablemos de su negocio', 'Cuéntenos qué quiere ordenar y le decimos cómo.', 'Contáctenos', contacto('Hola AEY, quiero conversar sobre mi empresa.'))}</div>
   </div>
 </section>'''
     return documento("nosotros", "Nosotros · AEY Enterprise Solutions",
-                     "AEY, The Business Engineering Company, fundada en Guayaquil por Christian N. Sandoval Alvarado: sistemas de gestión para empresas y emprendimientos.", cuerpo)
+                     "AEY, The Business Engineering Company, fundada en Guayaquil por Christian N. Sandoval Alvarado y Jay Raul L. Guerrero: sistemas de gestión para empresas y emprendimientos.", cuerpo)
 
 
 # ---------- Inglés: /en/ se arma de las páginas en español con en.json (español → inglés) ----------

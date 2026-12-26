@@ -782,17 +782,14 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .titulo .t-intro { margin-top: 18px; max-width: 760px; font-size: 18px; color: var(--gris); }
 .miembro .sigla { font-size: 13px; color: var(--suave); margin-top: 2px; }
 .miembro .cargo { color: var(--tinta); font-weight: 500; font-size: 15px; }
-.miembro .m-texto { margin-top: 20px; }
-.m-areas { margin-top: 20px; border-top: 1px solid var(--linea); }
-.m-areas summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding-top: 16px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
-.m-areas summary::-webkit-details-marker { display: none; }
-.m-areas summary::after { content: "+"; font-size: 18px; line-height: 1; transition: rotate .2s; }
-.m-areas[open] summary::after { rotate: 45deg; }
-.m-areas .m-tit { margin-top: 14px; font-size: 14px; color: var(--suave); }
-.m-areas ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--gris); font-size: 15px; }
+.m-desc { margin-top: 20px; border-top: 1px solid var(--linea); }
+.m-desc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding-top: 16px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
+.m-desc summary::-webkit-details-marker { display: none; }
+.m-desc summary::after { content: "+"; font-size: 18px; line-height: 1; }
+.m-desc[open] summary::after { content: "–"; }
+.m-desc p { margin-top: 14px; }
 .modelo { margin-top: 16px; background: var(--tinta); color: #fff; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px 48px; align-items: start; }
-.modelo .tag { color: #BFD3F5; background: rgba(255,255,255,.08); }
-.tres:has(.miembro) { align-items: start; }
+.gris-fondo .modelo .tag { color: #BFD3F5; background: rgba(255,255,255,.08); }
 .modelo h3 { font-size: clamp(26px, 2.6vw, 36px); color: #fff; margin: 0; }
 .modelo h3 span { color: #7FA7E8; }
 .modelo .lema-modelo { margin-top: 22px; font-weight: 600; color: #fff; }
@@ -805,13 +802,10 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .redes .idioma svg { width: 18px; height: 18px; }
 .miembro .m-cab { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
 .miembro .retrato { width: 80px; height: 80px; }
-/* Tarjetas del liderazgo: filas compartidas (subgrid) para que foto, textos y «Ver responsabilidades» queden alineados sin huecos */
+/* Tarjetas del liderazgo: parejas si todas están abiertas; si alguna se cierra, cada una mide lo suyo y no queda hueco */
 .tres:has(.miembro) { align-items: stretch; }
-.panel.miembro { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 20px; }
-.miembro .m-cab { align-self: start; }
+.tres:has(.m-desc:not([open])) { align-items: start; }
 .miembro .cargo, .miembro .sigla { line-height: 1.25; }
-.miembro .m-texto { margin: 0; }
-.miembro .m-areas { margin-top: 0; align-self: end; }
 /* Etiquetas: siempre con burbuja visible; en fondo gris, burbuja blanca */
 .gris-fondo .tag { background: #fff; }
 .titulo .tag { font-size: 16px; padding: 9px 16px; }
