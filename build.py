@@ -760,11 +760,11 @@ def precios():
 # ---------- Nosotros ----------
 # (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
 EQUIPO_AEY = [
-    ("Christian N. Sandoval Alvarado", "Co-founder &amp; VP, Operations", "Chief Operating Officer (COO)", "sandoval",
+    ("Christian N. Sandoval Alvarado", "Vice President, Operations", "Co-founder · Chief Operating Officer (COO)", "sandoval",
      "Dirige las operaciones del negocio, la estrategia de producto y el desarrollo organizacional. Supervisa la concepción, el diseño y la implementación de los productos y soluciones de AEY."),
-    ("Jay Raul L. Guerrero", "Co-founder &amp; VP, Commercial &amp; Marketing", "Chief Commercial Officer (CCO)", "luzuriaga",
+    ("Jay Raul L. Guerrero", "Vice President, Commercial &amp; Marketing", "Co-founder · Chief Commercial Officer (CCO)", "luzuriaga",
      "Dirige la estrategia comercial, el desarrollo de negocios y la relación con los clientes. Impulsa la expansión a nuevos mercados y establece alianzas estratégicas."),
-    ("Lucas Ordoñez", "VP, Software Engineering", "Chief Technology Officer (CTO)", None,
+    ("Lucas Ordoñez", "Vice President, Software Engineering", "Chief Technology Officer (CTO)", None,
      "Dirige la ingeniería y el desarrollo tecnológico de las soluciones de AEY. Supervisa la arquitectura técnica, la infraestructura y los procesos de ingeniería que sostienen sus productos."),
 ]
 
