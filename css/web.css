@@ -778,3 +778,37 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .redes a:hover { opacity: 1; }
 .redes svg { width: 22px; height: 22px; }
 @media (max-width: 960px) { .pie-a { grid-template-columns: 1fr; } }
+/* Liderazgo ejecutivo (Nosotros): tres vicepresidencias y el modelo colaborativo */
+.titulo .t-intro { margin-top: 18px; max-width: 760px; font-size: 18px; color: var(--gris); }
+.miembro .sigla { font-size: 13px; color: var(--suave); margin-top: 2px; }
+.miembro .cargo { color: var(--tinta); font-weight: 500; font-size: 15px; }
+.miembro .m-texto { margin-top: 20px; }
+.m-areas { margin-top: 20px; border-top: 1px solid var(--linea); }
+.m-areas summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding-top: 16px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
+.m-areas summary::-webkit-details-marker { display: none; }
+.m-areas summary::after { content: "+"; font-size: 18px; line-height: 1; transition: rotate .2s; }
+.m-areas[open] summary::after { rotate: 45deg; }
+.m-areas .m-tit { margin-top: 14px; font-size: 14px; color: var(--suave); }
+.m-areas ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--gris); font-size: 15px; }
+.modelo { margin-top: 16px; background: var(--tinta); color: #fff; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px 48px; align-items: start; }
+.modelo .tag { color: #BFD3F5; background: rgba(255,255,255,.08); }
+.tres:has(.miembro) { align-items: start; }
+.modelo h3 { font-size: clamp(26px, 2.6vw, 36px); color: #fff; margin: 0; }
+.modelo h3 span { color: #7FA7E8; }
+.modelo .lema-modelo { margin-top: 22px; font-weight: 600; color: #fff; }
+.modelo p { color: rgba(255,255,255,.78); font-size: 17px; }
+.modelo p + p { margin-top: 12px; }
+@media (max-width: 860px) { .modelo { grid-template-columns: 1fr; padding: 28px; } }
+/* Selector de idioma en el pie, antes de las redes */
+.redes { align-items: center; }
+.redes .idioma { gap: 8px; align-items: center; font-size: 15px; font-weight: 500; text-decoration: none; margin-right: 6px; }
+.redes .idioma svg { width: 18px; height: 18px; }
+.miembro .m-cab { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+.miembro .retrato { width: 80px; height: 80px; }
+/* Tarjetas del liderazgo: mismo alto, nombre en dos líneas y «Ver responsabilidades» alineado abajo */
+.tres:has(.miembro) { align-items: stretch; }
+.miembro h3 { min-height: 2.3em; }
+.miembro .cargo { line-height: 1.25; min-height: 2.5em; }
+.miembro .sigla { line-height: 1.25; }
+.miembro .m-areas { margin-top: auto; padding-top: 0; }
+.miembro .m-texto { margin-bottom: 20px; }

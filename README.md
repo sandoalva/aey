@@ -19,7 +19,9 @@ Los textos están en `build.py` (una sola cabecera y un solo pie para las cuatro
 python3 build.py
 ```
 
-Estilos en `css/aey.css`; comportamiento (filtros, suscripción o licencia, formulario) en `js/aey.js`.
+El inglés (`en/`) se arma de las páginas en español con `en.json` (español → inglés). Si `build.py` avisa de textos sin inglés, quedan listados en `interno-fuente/en-faltan.json`: agréguelos a `en.json` y vuelva a correrlo.
+
+Estilos en `css/web.css`; comportamiento (filtros, suscripción o licencia, formulario) en `js/aey.js`.
 
 ## Ver en local
 

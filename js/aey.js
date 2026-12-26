@@ -5,6 +5,7 @@ const CLAVE = 'sb_publishable_g-snlJE9OGzeGSNvusBxkw_Qkb3fQHV';
 // AVISO: Apps Script (apps-script/). Avisa por correo y guarda copia en la hoja.
 const AVISO = 'https://script.google.com/macros/s/AKfycbxR0JzeDgT5mHG7qcDeeCs_yUZGFRI0j-596kkWpEeRRnzccS_difB-rknLGs-hVwyoQA/exec';
 const CORREO = 'infoaey@proton.me';
+const EN = document.documentElement.lang === 'en'; // /en/: mismos avisos en inglés
 
 // Filtro de soluciones
 document.querySelectorAll('[data-filtro]').forEach(chip => chip.addEventListener('click', () => {
@@ -35,7 +36,7 @@ if (form) {
     const ok = form.querySelector('.ok');
     if (d.sitio) return; // trampa para robots
     if (!d.nombre.trim() || !d.contacto.trim()) {
-      form.classList.add('sent'); ok.textContent = 'Escriba su nombre y un correo o teléfono para poder responderle.';
+      form.classList.add('sent'); ok.textContent = EN ? 'Please enter your name and an email or phone so we can reply.' : 'Escriba su nombre y un correo o teléfono para poder responderle.';
       (d.nombre.trim() ? form.contacto : form.nombre).focus(); return;
     }
     const boton = form.querySelector('button[type=submit]');
@@ -49,13 +50,13 @@ if (form) {
     ]);
     form.classList.add('sent');
     if (envios.some(x => x.status === 'fulfilled')) {
-      ok.textContent = '¡Gracias! Ya recibimos sus datos y le responderemos pronto.';
+      ok.textContent = EN ? 'Thank you! We received your details and will reply soon.' : '¡Gracias! Ya recibimos sus datos y le responderemos pronto.';
       form.reset();
     } else {
       const a = document.createElement('a');
       a.href = `mailto:${CORREO}?subject=${encodeURIComponent('Solicitud de ' + d.nombre)}&body=${encodeURIComponent(`${d.mensaje}\n\n${d.nombre}${d.empresa ? ' · ' + d.empresa : ''}\nMe interesa: ${d.solucion}\nMi contacto: ${d.contacto}`)}`;
       a.textContent = CORREO;
-      ok.textContent = 'No se pudo enviar. Escríbanos a '; ok.append(a);
+      ok.textContent = EN ? 'It couldn’t be sent. Write to us at ' : 'No se pudo enviar. Escríbanos a '; ok.append(a);
     }
     boton.disabled = false;
   });
@@ -83,5 +84,5 @@ const pausa = document.querySelector('.apertura .pausa');
 if (pausa) pausa.addEventListener('click', () => {
   const quieta = apertura.classList.toggle('quieta');
   pausa.setAttribute('aria-pressed', quieta);
-  pausa.setAttribute('aria-label', quieta ? 'Reanudar la animación' : 'Pausar la animación');
+  pausa.setAttribute('aria-label', EN ? (quieta ? 'Resume the animation' : 'Pause the animation') : (quieta ? 'Reanudar la animación' : 'Pausar la animación'));
 });

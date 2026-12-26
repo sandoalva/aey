@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Arma las páginas del sitio de AEY con una sola cabecera y un solo pie.
 Uso: python3 build.py   → escribe los .html en esta carpeta. Editar los textos aquí, no en los .html."""
+import json
+import re
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 AQUI = Path(__file__).parent
 CORREO = "infoaey@proton.me"
@@ -307,6 +309,7 @@ NAV = [("Series", "index.html#series", "grid"), ("Home", "home.html", "home"), (
 ICON["pro"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>'
 ICON["ig"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'
 ICON["in"] = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.78-2.06 4.05 0 4.8 2.66 4.8 6.12V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>'
+ICON["globo"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>'
 ICON["user"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
 NOMBRE = {"stock": "abas", "corporate": "incor", "go": "pixi", "inbis": "inbis", "professional": "Professional", "sastre": "sastre", "home": "Home"}
 SERIE = ("professional", "sastre", "home")  # logos de serie: «AEY» en degradado + nombre en navy; los productos van solos, en minúscula
@@ -360,7 +363,7 @@ def pie(pagina):
     </div>
     <div class="pie-fin">
       <p class="legal">© 2026 Christian N. Sandoval Alvarado, con el nombre comercial AEY Enterprise Management Solutions · Guayaquil.</p>
-      <div class="redes"><a href="https://www.instagram.com/aeycorporate/" target="_blank" rel="noopener" aria-label="AEY en Instagram">{ICON['ig']}</a><a href="https://www.linkedin.com/company/aeyenterprisesolutions/" target="_blank" rel="noopener" aria-label="AEY en LinkedIn">{ICON['in']}</a></div>
+      <div class="redes"><a class="idioma" href="#idioma">IDIOMA</a><a href="https://www.instagram.com/aeycorporate/" target="_blank" rel="noopener" aria-label="AEY en Instagram">{ICON['ig']}</a><a href="https://www.linkedin.com/company/aeyenterprisesolutions/" target="_blank" rel="noopener" aria-label="AEY en LinkedIn">{ICON['in']}</a></div>
     </div>
   </div>
 </footer>'''
@@ -469,7 +472,7 @@ def cita(bio=""):
     return f'''<div class="wrap cita rise">
     {tag('Fundador')}
     <blockquote>«Lo que no se mide no se gestiona, y lo que no se gestiona no se controla.»</blockquote>
-    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval-Alvarado</b>Fundador y COO de AEY</span></p>
+    <p class="firma"><img src="img/christian.jpg" alt="" width="720" height="720" loading="lazy"><span><b>Christian Sandoval-Alvarado</b>Founder &amp; COO · AEY</span></p>
     {bio}
   </div>'''
 
@@ -753,15 +756,28 @@ def precios():
 
 # ---------- Nosotros ----------
 # (nombre, cargo, foto en img/equipo/ o None: sin foto va el retrato ilustrado sobre el celeste de AEY)
-EQUIPO_AEY = [("Christian N. Sandoval Alvarado", "Chief Operations Officer (COO)", "sandoval"),
-              ("Jay Raul L. Guerrero", "Chief Commercial Officer (CCO)", "luzuriaga"),
-              ("Lucas", "Chief Technology Officer (CTO)", None)]
+EQUIPO_AEY = [
+    ("Christian N. Sandoval Alvarado", "Founder &amp; Vice President, Operations", "Chief Operating Officer (COO)", "sandoval",
+     "Dirige las operaciones del negocio, la estrategia de producto y el desarrollo organizacional. Supervisa la concepción, el diseño y la implementación de los productos y soluciones de AEY.",
+     ["Estrategia y gestión de producto", "Operaciones y arquitectura de procesos", "Diseño de producto (UX/UI)", "Experiencia del cliente (CX)",
+      "Estrategia y desarrollo corporativo", "Gestión e implementación de proyectos", "Estrategia de marca y comunicación corporativa"]),
+    ("Jay Raul L. Guerrero", "Vice President, Commercial &amp; Marketing", "Chief Commercial Officer (CCO)", "luzuriaga",
+     "Dirige la estrategia comercial, el desarrollo de negocios y la relación con los clientes. Impulsa la expansión a nuevos mercados y establece alianzas estratégicas.",
+     ["Estrategia y desarrollo comercial", "Desarrollo de negocios", "Ventas y crecimiento de ingresos", "Relación con clientes y gestión de cuentas",
+      "Estrategia de marketing", "Alianzas estratégicas", "Investigación y expansión de mercados"]),
+    ("Lucas Ordoñez", "Vice President, Software Engineering", "Chief Technology Officer (CTO)", None,
+     "Dirige la ingeniería y el desarrollo tecnológico de las soluciones de AEY. Supervisa la arquitectura técnica, la infraestructura y los procesos de ingeniería que sostienen sus productos.",
+     ["Ingeniería y desarrollo de software", "Arquitectura de software", "Infraestructura en la nube y administración de sistemas", "DevOps y despliegue",
+      "Ciberseguridad y gestión de datos", "Integración de sistemas", "Investigación y desarrollo técnico"]),
+]
 
 
-def miembro(n, c, foto):
+def miembro(n, vp, sigla, foto, texto, areas):
     img = (f'<img src="img/equipo/{foto}.jpg" alt="{n}" width="480" height="480" loading="lazy">' if foto
            else '<img src="charms/retrato.svg" alt="" width="200" height="200" loading="lazy">')
-    return f'<div class="panel miembro rise"><div class="m-cab"><div><h3>{n}</h3><p class="cargo">{c}</p></div><span class="retrato">{img}</span></div></div>'
+    lista = "".join(f"<li>{x}</li>" for x in areas)
+    return (f'<div class="panel miembro rise"><div class="m-cab"><div><h3>{n}</h3><p class="cargo">{vp}</p><p class="sigla">{sigla}</p></div><span class="retrato">{img}</span></div>'
+            f'<p class="m-texto">{texto}</p><details class="m-areas"><summary>Ver responsabilidades</summary><p class="m-tit">Áreas de responsabilidad</p><ul>{lista}</ul></details></div>')
 
 def nosotros():
     principios = [("Del Excel al sistema", "No miramos sus cifras: miramos su operación. Lo que hoy se copia a mano en Excel pasa a formularios y documentos que se generan solos: menos fricción, menos errores, y cada dato queda medido y convertido en estadística."),
@@ -788,8 +804,12 @@ def nosotros():
 </section>
 <section class="sec gris-fondo">
   <div class="wrap">
-    <div class="titulo">{tag('Equipo')}<h2>Quiénes hacen AEY. <span class="gris">Tres áreas, un mismo objetivo: que su empresa funcione.</span></h2></div>
+    <div class="titulo">{tag('Liderazgo ejecutivo')}<h2>Tres vicepresidencias. <span class="gris">Una misma visión.</span></h2><p class="t-intro">AEY funciona con una estructura de liderazgo colaborativa, formada por tres vicepresidencias equivalentes. Cada una dirige un área distinta de la organización y juntas reúnen estrategia de negocio, desarrollo de producto, ingeniería tecnológica y crecimiento comercial.</p></div>
     <div class="tres">{''.join(miembro(*m) for m in EQUIPO_AEY)}</div>
+    <div class="modelo rise">
+      <div>{tag('Un modelo de liderazgo colaborativo')}<h3>Tres mandatos distintos. <span>Una sola dirección.</span></h3><p class="lema-modelo">Engineering Business Success.</p></div>
+      <div><p>La estructura ejecutiva de AEY se basa en la autonomía funcional, la responsabilidad compartida y las decisiones colectivas.</p><p>Cada vicepresidencia lidera su área y aporta a la dirección estratégica de la empresa. Las tres trabajan como pares: no hay una presidencia ni un director ejecutivo por encima de ellas.</p></div>
+    </div>
   </div>
 </section>
 <section class="sec">
@@ -803,12 +823,85 @@ def nosotros():
                      "AEY, The Business Engineering Company, fundada en Guayaquil por Christian N. Sandoval Alvarado: sistemas de gestión para empresas y emprendimientos.", cuerpo)
 
 
+# ---------- Inglés: /en/ se arma de las páginas en español con en.json (español → inglés) ----------
+SITIO = "https://sandoalva.github.io/aey/"
+PAGINAS = ["index", "home", "pixi", "incor", "abas", "professional", "precios", "nosotros"]
+EN = json.loads((AQUI / "en.json").read_text(encoding="utf-8"))
+FALTAN = {}
+
+
+def _t(texto):
+    k = " ".join(texto.split())
+    if k in EN:
+        return EN[k]
+    if re.search(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]", k):
+        FALTAN[k] = ""
+    return texto
+
+
+def _texto(m):
+    t = m.group(1)
+    if not t.strip():
+        return m.group(0)
+    lead, trail = t[:len(t) - len(t.lstrip())], t[len(t.rstrip()):]
+    return ">" + lead + _t(t) + trail + "<"
+
+
+def _revela(m):
+    palabras = _t(" ".join(re.findall(r'<span style="--i:\d+">(.*?)</span>', m.group(2)))).split()
+    return m.group(1) + " ".join(f'<span style="--i:{i}">{w}</span>' for i, w in enumerate(palabras)) + "</p>"
+
+
+def _enlace(nombre):
+    def f(m):
+        pag, msj, ancla = m.group(1), m.group(2), m.group(3) or ""
+        if pag is None:
+            return f'href="en/{nombre}.html{ancla}"'
+        q = f"?mensaje={quote(_t(unquote(msj)))}" if msj else ""
+        return f'href="en/{pag}.html{q}{ancla}"'
+    return f
+
+
+def idiomas(nombre, html):
+    """Devuelve (español, inglés) de una página: selector de idioma en el pie y enlaces hreflang."""
+    alt = (f'<link rel="alternate" hreflang="es" href="{SITIO}{nombre}.html">\n'
+           f'<link rel="alternate" hreflang="en" href="{SITIO}en/{nombre}.html">\n</head>')
+    html = html.replace("</head>", alt, 1)
+    es = html.replace('<a class="idioma" href="#idioma">IDIOMA</a>',
+                      f'<a class="idioma" href="en/{nombre}.html" hreflang="en" lang="en">{ICON["globo"]}English</a>')
+    en = html.replace('<a class="idioma" href="#idioma">IDIOMA</a>',
+                      f'<a class="idioma" href="{nombre}.html" hreflang="es" lang="es">{ICON["globo"]}Español</a>')
+    en = en.replace('<html lang="es">', '<html lang="en">', 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
+    en = re.sub(r'(<p class="revela">)(.*?)</p>', _revela, en, flags=re.S)
+    partes = re.split(r"(<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<a class=\"idioma\".*?</a>|<p class=\"revela\">.*?</p>)", en, flags=re.S)
+    for i in range(0, len(partes), 2):
+        x = partes[i]
+        x = re.sub(r'(<meta (?:name="(?:description|claude:search)"|property="og:(?:title|description)") content=")([^"]*)"',
+                   lambda m: m.group(1) + _t(m.group(2)) + '"', x)
+        x = re.sub(r'\b(alt|aria-label|placeholder|title)="([^"]+)"', lambda m: f'{m.group(1)}="{_t(m.group(2))}"', x)
+        x = re.sub(r">([^<>]*)<", _texto, x)
+        x = re.sub(r'href="(?:(' + "|".join(PAGINAS) + r')\.html(?:\?mensaje=([^#"]*))?)?(#[^"]*)?"', _enlace(nombre), x)
+        partes[i] = x
+    return es, "".join(partes)
+
+
+def guardar(nombre, html):
+    es, en = idiomas(nombre, html)
+    (AQUI / f"{nombre}.html").write_text(es, encoding="utf-8")
+    (AQUI / "en").mkdir(exist_ok=True)
+    (AQUI / "en" / f"{nombre}.html").write_text(en, encoding="utf-8")
+
+
 if __name__ == "__main__":
-    (AQUI / "index.html").write_text(inicio(), encoding="utf-8")
+    guardar("index", inicio())
     for k in LINEAS:
-        (AQUI / url(k)).write_text(linea(k), encoding="utf-8")
+        guardar(URL.get(k, k), linea(k))
         # la dirección vieja (go.html, stock.html…) manda a la nueva, para no romper enlaces ya compartidos
         (AQUI / f"{k}.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>{URL[k]}</title><link rel="canonical" href="{url(k)}"><meta http-equiv="refresh" content="0; url={url(k)}"><script>location.replace("{url(k)}" + location.hash)</script><a href="{url(k)}">{URL[k]}</a>', encoding="utf-8")
     for nombre, f in (("home", home), ("professional", professional), ("precios", precios), ("nosotros", nosotros)):
-        (AQUI / f"{nombre}.html").write_text(f(), encoding="utf-8")
-    print("Listo: index, home, pixi, incor, abas, professional, precios, nosotros")
+        guardar(nombre, f())
+    (AQUI / "interno-fuente" / "en-faltan.json").unlink(missing_ok=True)
+    if FALTAN:
+        (AQUI / "interno-fuente" / "en-faltan.json").write_text(json.dumps(FALTAN, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Aviso: {len(FALTAN)} textos sin inglés (interno-fuente/en-faltan.json)")
+    print("Listo: index, home, pixi, incor, abas, professional, precios, nosotros (español y /en/)")
