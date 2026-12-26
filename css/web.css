@@ -812,3 +812,6 @@ form.lead .ok { font-size: 15px; color: #1D6B3F; }
 .miembro .sigla { line-height: 1.25; }
 .miembro .m-areas { margin-top: auto; padding-top: 0; }
 .miembro .m-texto { margin-bottom: 20px; }
+/* Etiquetas: siempre con burbuja visible; en fondo gris, burbuja blanca */
+.gris-fondo .tag { background: #fff; }
+.titulo .tag { font-size: 16px; padding: 9px 16px; }

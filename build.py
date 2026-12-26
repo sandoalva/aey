@@ -804,7 +804,7 @@ def nosotros():
 </section>
 <section class="sec gris-fondo">
   <div class="wrap">
-    <div class="titulo">{tag('Liderazgo ejecutivo')}<h2>Tres vicepresidencias. <span class="gris">Una misma visión.</span></h2><p class="t-intro">AEY funciona con una estructura de liderazgo colaborativa, formada por tres vicepresidencias equivalentes. Cada una dirige un área distinta de la organización y juntas reúnen estrategia de negocio, desarrollo de producto, ingeniería tecnológica y crecimiento comercial.</p></div>
+    <div class="titulo">{tag('Dirección ejecutiva')}<h2>Tres vicepresidencias. <span class="gris">Una misma visión.</span></h2><p class="t-intro">AEY funciona con una estructura de liderazgo colaborativa, formada por tres vicepresidencias equivalentes. Cada una dirige un área distinta de la organización y juntas reúnen estrategia de negocio, desarrollo de producto, ingeniería tecnológica y crecimiento comercial.</p></div>
     <div class="tres">{''.join(miembro(*m) for m in EQUIPO_AEY)}</div>
     <div class="modelo rise">
       <div>{tag('Un modelo de liderazgo colaborativo')}<h3>Tres mandatos distintos. <span>Una sola dirección.</span></h3><p class="lema-modelo">Engineering Business Success.</p></div>
